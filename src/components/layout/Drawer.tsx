@@ -8,7 +8,7 @@ import { useEffect, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import {
     BarChart3, BookOpen, ChevronRight, Compass, ExternalLink, Github, Home, Info,
-    Moon, Sun, Terminal, X, type LucideIcon,
+    Moon, Newspaper, Sun, Terminal, X, type LucideIcon,
 } from 'lucide-react';
 import logo from '../../assets/brewlens_logo.png';
 import { useDrawerBehavior } from '../../hooks/useDrawerBehavior';
@@ -24,6 +24,7 @@ const PAGES: { label: string; to: string; icon: LucideIcon; end?: boolean }[] = 
     { label: 'Discover', to: '/', icon: Home, end: true },
     { label: 'Explore', to: '/all', icon: Compass },
     { label: 'Charts', to: '/analytics', icon: BarChart3 },
+    { label: 'News', to: '/news', icon: Newspaper },
     { label: 'About', to: '/about', icon: Info },
 ];
 

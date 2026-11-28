@@ -16,6 +16,7 @@ import FormulaeDetail from './components/page/FormulaeDetail';
 import About from './components/page/About';
 import Analytics from './components/page/Analytics';
 import Discover from './components/page/Discover';
+import News from './components/page/News';
 import { CACHE_MAX_AGE, persistOptions } from './lib/queryPersister';
 
 // Shared defaults for every query: the Homebrew API itself caches for 10 minutes
@@ -55,6 +56,7 @@ function Shell() {
                         <Route path="/formula/:token" element={<FormulaeDetail />} />
                         <Route path="/about" element={<About />} />
                         <Route path="/analytics" element={<Analytics />} />
+                        <Route path="/news" element={<News />} />
                     </Routes>
                 </main>
             </div>
