@@ -110,3 +110,22 @@ export interface NewsItem {
     comments: number;
     author?: string;
 }
+
+/** One comment on a story, with its replies. */
+export interface NewsComment {
+    id: string;
+    author?: string;
+    /** Unix time in milliseconds */
+    publishedAt: number;
+    /** Hacker News HTML, shown only through `parseHnHtml`; empty when the comment was deleted */
+    html: string;
+    replies: NewsComment[];
+}
+
+/** A story with its discussion, for the news detail page. */
+export interface NewsStory extends NewsItem {
+    /** Body of a text post, as Hacker News HTML */
+    html?: string;
+    /** Top-level comments, in Hacker News order when it is available */
+    thread: NewsComment[];
+}

@@ -39,6 +39,16 @@ export function timeAgo(time: number, now = Date.now()): string {
     return RELATIVE_TIME.format(Math.trunc(diff / ms), unit);
 }
 
+/** The URL if it is a web link, so outside data can't hand us `javascript:` and the like. */
+export function webUrl(value: string | null | undefined): string | undefined {
+    try {
+        const url = new URL(value ?? '');
+        return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : undefined;
+    } catch {
+        return undefined;
+    }
+}
+
 /** `https://www.typora.io/dl` → `typora.io`. Returns the input if it isn't a URL. */
 export function hostName(url: string): string {
     try {
