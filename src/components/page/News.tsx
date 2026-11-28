@@ -3,7 +3,7 @@
  * Hacker News stories (macOS, new Mac apps, front page) and Homebrew blog posts,
  * one tab per feed. The open tab lives in the `?tab=` search param.
  */
-import { ArrowUpRight, MessageSquare, Newspaper } from 'lucide-react';
+import { ArrowBigUp, ArrowUpRight, MessageSquare, Newspaper } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
 import { useNews } from '../../hooks/useNews';
@@ -25,6 +25,13 @@ function NewsRow({ item }: { item: NewsItem }) {
     const published = new Date(item.publishedAt);
     return (
         <li className="relative flex items-start gap-3.5 border-b border-line px-4 py-4 transition-colors last:border-b-0 hover:bg-surface sm:px-6">
+            {item.points !== undefined && (
+                <div className="flex h-11 w-9 shrink-0 flex-col items-center justify-center text-[13px] font-bold text-ink-soft">
+                    <ArrowBigUp size={20} aria-hidden="true" className="text-muted" />
+                    {item.points}
+                    <span className="sr-only">{item.points === 1 ? ' point' : ' points'}</span>
+                </div>
+            )}
             <AppIcon name={hostName(item.url)} homepage={new URL(item.url).origin} size={44} />
             <div className="flex min-w-0 flex-1 flex-col gap-1.5">
                 <a
@@ -39,7 +46,6 @@ function NewsRow({ item }: { item: NewsItem }) {
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] text-muted">
                     <span className="max-w-full truncate">{hostName(item.url)}</span>
                     <time dateTime={published.toISOString()} title={published.toLocaleString()}>{timeAgo(item.publishedAt)}</time>
-                    {item.points !== undefined && <span>{item.points} {item.points === 1 ? 'point' : 'points'}</span>}
                     {item.discussionUrl && (
                         <a
                             href={item.discussionUrl}
@@ -85,7 +91,6 @@ export default function News() {
             <SectionHead
                 level={1}
                 id="news-title"
-                eyebrow="Hacker News and the Homebrew blog"
                 title="News"
                 action={
                     <Segmented
