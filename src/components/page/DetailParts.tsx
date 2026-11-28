@@ -4,18 +4,19 @@
  */
 import { useMemo, useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowUpRight, Braces, Check, ChevronLeft, Copy, Share, Info } from 'lucide-react';
+import { ArrowUpRight, Braces, Check, ChevronLeft, Share, Info } from 'lucide-react';
 import type { BrewItem } from '../../types';
 import { AppIcon } from '../ui/AppIcon';
 import { FaviconGlow, StretchLink } from '../ui/AppCards';
 import { BookmarkButton } from '../ui/BookmarkButton';
+import { InstallCommand } from '../ui/InstallCommand';
 import { Chip, EmptyState, IconButton, PillLink, Card, CardTitle, Eyebrow } from '../ui/kit';
 import { useBrewData } from '../../hooks/useBrewData';
 import { useCopy } from '../../hooks/useCopy';
 import { useScreenshots } from '../../hooks/useScreenshots';
 import { formatCount } from '../../lib/format';
 import { getCategoryForToken, getCategoryStyle, CASK_CATEGORIES, FORMULA_CATEGORIES } from '../../data/categories';
-import { cn } from '../../lib/utils';
+import { cn, installCount } from '../../lib/utils';
 import { useModal } from '../contexts/ModalContexts';
 import ScreenshotsModal from '../ui/ScreenshotsModal';
 import SkeletonDetails from './SkeletonDetails';
@@ -40,13 +41,10 @@ export function DetailFallback({ isLoading, error, token }: { isLoading: boolean
 
 /** Install analytics for the 30/90/365-day windows, tolerant of missing data. */
 function installStats(item: BrewItem) {
-    const install = item.raw?.analytics?.install ?? {};
-    const rawName = typeof item.raw?.name === 'string' ? item.raw.name : undefined;
-    const pick = (p: string) => install[p]?.[item.token] ?? (rawName ? install[p]?.[rawName] : undefined);
     return [
-        { label: '1 month', value: pick('30d') },
-        { label: '3 months', value: pick('90d') },
-        { label: '1 year', value: pick('365d') },
+        { label: '1 month', value: installCount(item, '30d') },
+        { label: '3 months', value: installCount(item, '90d') },
+        { label: '1 year', value: installCount(item, '365d') },
     ];
 }
 
@@ -94,7 +92,6 @@ const TINT: Record<string, string> = {
 export function Hero({
     item, kicker, categoryId, links,
 }: { item: BrewItem; kicker: string; categoryId: string; links: ReactNode }) {
-    const { copy, isCopied } = useCopy();
     const cats = item.type === 'cask' ? CASK_CATEGORIES : FORMULA_CATEGORIES;
     const cat = categoryId !== 'all' ? cats.find((c) => c.id === categoryId) : undefined;
     const status = item.deprecated ? 'Deprecated' : item.disabled ? 'Disabled' : null;
@@ -124,18 +121,7 @@ export function Hero({
                 <h1 className="m-0 text-5xl font-extrabold leading-none tracking-[-0.04em] max-sm:text-4xl">{item.name}</h1>
                 <p className="m-0 text-lg text-ink-soft">{item.desc}</p>
                 <div className="mt-1.5 flex flex-wrap items-center gap-2.5">
-                    <div className="flex h-[52px] max-w-full items-center gap-2.5 rounded-full bg-term py-0 pl-[18px] pr-1.5 text-white">
-                        <span className="font-mono text-[#6EE7B7]">$</span>
-                        <code className="overflow-hidden text-ellipsis whitespace-nowrap font-mono text-[15px]">{item.installCmd}</code>
-                        <button
-                            type="button"
-                            onClick={() => copy(item.installCmd, 'cmd')}
-                            aria-label="Copy install command"
-                            className="flex h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border-0 bg-accent px-4 text-sm font-bold text-[#111114] transition hover:bg-emerald-400 active:scale-[0.97]"
-                        >
-                            <Copy size={16} />{isCopied('cmd') ? 'Copied' : 'Copy'}
-                        </button>
-                    </div>
+                    <InstallCommand command={item.installCmd} />
                     {links}
                 </div>
             </div>

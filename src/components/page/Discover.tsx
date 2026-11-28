@@ -7,7 +7,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
     Bot, ChevronLeft, ChevronRight, Code, Cpu, Database, Film, GitBranch, Globe, Network, Palette,
-    Rocket, Sparkles, Terminal, Trash2, Zap, type LucideIcon,
+    Rocket, Sparkles, Terminal, Trash2, TrendingUp, Zap, type LucideIcon,
 } from 'lucide-react';
 import { useBrewData } from '../../hooks/useBrewData';
 import { useBrewItems } from '../../hooks/useBrewItems';
@@ -19,12 +19,13 @@ import { useRecentlyViewed } from '../contexts/RecentlyViewedContext';
 import { useModal } from '../contexts/ModalContexts';
 import BookmarksModal from '../ui/BookmarksModal';
 import { AppIcon } from '../ui/AppIcon';
+import { InstallCommand } from '../ui/InstallCommand';
 import { AppCard, CompactRow, CompactRowSkeleton, InstallsChip, StretchLink } from '../ui/AppCards';
-import { Chip, EmptyState, PillButton, Segmented, SectionHead } from '../ui/kit';
+import { Chip, EmptyState, IconButton, PillButton, PillLink, Segmented, SectionHead } from '../ui/kit';
 import { EDITORS_PICKS_TOKENS, FEATURED_CASKS } from '../../data/curated';
 import { CASK_CATEGORIES, getCategoryForToken, getCategoryStyle } from '../../data/categories';
-import { formatCount, toNumber } from '../../lib/format';
-import { cn } from '../../lib/utils';
+import { formatCount, hostName, toNumber } from '../../lib/format';
+import { cn, installCount, minMacosLabel } from '../../lib/utils';
 import type { BrewItem } from '../../types';
 
 const CATEGORIES: { id: string; label: string; desc: string; icon: LucideIcon; ink: string; type: 'cask' | 'formula' }[] = [
@@ -66,7 +67,7 @@ const SHELF_LIMIT = 10;
 const PICKS_PER_PAGE = 4;
 const PICKS_PAGES = 3;
 
-/** Round arrow button shared by the featured carousel and Editor's Picks. */
+/** Round arrow button for Editor's Picks. */
 const arrowBtn = 'relative z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-line bg-raised/70 text-ink backdrop-blur-md hover:bg-raised';
 
 /** Still installable: not deprecated or disabled by Homebrew. */
@@ -95,20 +96,27 @@ function Hero({ items }: { items: BrewItem[] }) {
         return () => clearInterval(t);
     }, [paused, total]);
 
-    const wrap = 'min-h-[380px] lg:min-h-[300px] flex-[1_1_100%] lg:flex-[0_0_65%]';
+    const wrap = 'min-h-[392px] flex-[1_1_100%] lg:flex-[0_0_65%]';
     const item = slides[active];
     if (!item) {
+        const bone = 'animate-pulse bg-line-strong';
         return (
-            <div className={`relative ${wrap} overflow-hidden rounded-[28px] border border-line bg-chip`} aria-hidden="true">
-                <div className="absolute left-4 top-4 h-8 w-36 animate-pulse rounded-full bg-line-strong" />
-                <div className="absolute right-4 top-4 flex gap-2"><div className="h-9 w-9 animate-pulse rounded-full bg-line-strong" /><div className="h-9 w-9 animate-pulse rounded-full bg-line-strong" /></div>
-                <div className="absolute inset-x-0 bottom-0 flex flex-col gap-3 px-4 pb-4">
-                    <div className="flex flex-col gap-2.5 px-2">
-                        <div className="flex gap-2"><div className="h-8 w-24 animate-pulse rounded-full bg-line-strong" /><div className="h-8 w-48 animate-pulse rounded-full bg-line-strong" /></div>
-                        <div className="h-[30px] w-3/5 animate-pulse rounded-lg bg-line-strong" />
+            <div className={`flex ${wrap} flex-col gap-4 overflow-hidden rounded-[28px] border border-line bg-chip px-5 py-7 sm:px-8`} aria-hidden="true">
+                <div className="flex h-11 items-center justify-between gap-3">
+                    <div className={`h-8 w-36 rounded-full ${bone}`} />
+                    <div className="flex gap-2"><div className={`h-11 w-11 rounded-full ${bone}`} /><div className={`h-11 w-11 rounded-full ${bone}`} /></div>
+                </div>
+                <div className="mt-auto flex flex-col gap-6 pt-2 sm:flex-row sm:items-center">
+                    <div className={`h-[124px] w-[124px] rounded-[28px] ${bone}`} />
+                    <div className="flex flex-col gap-3 sm:flex-1">
+                        <div className={`h-7 w-44 rounded-full ${bone}`} />
+                        <div className={`h-12 w-1/2 rounded-lg ${bone}`} />
+                        <div className={`h-6 w-4/5 rounded-lg ${bone}`} />
                     </div>
-                    <div className="h-[84px] animate-pulse rounded-[20px] bg-line-strong" />
-                    <div className="flex justify-center gap-1.5">{Array.from({ length: 5 }).map((_, i) => <div key={i} className="h-1.5 w-1.5 rounded-full bg-line-strong" />)}</div>
+                </div>
+                <div className="flex flex-wrap gap-2.5">
+                    <div className={`h-[52px] w-[360px] max-w-full rounded-full ${bone}`} />
+                    <div className={`h-11 w-[150px] self-center rounded-full ${bone}`} />
                 </div>
             </div>
         );
@@ -120,6 +128,8 @@ function Hero({ items }: { items: BrewItem[] }) {
     };
     const cat = categoryOf(item);
     const catStyle = getCategoryStyle(cat?.color ?? 'zinc');
+    const installs = installCount(item, '30d');
+    const macos = minMacosLabel(item.raw);
     const step = (d: 1 | -1) => {
         setDirection(d);
         setActive((a) => (a + d + total) % total);
@@ -130,6 +140,7 @@ function Hero({ items }: { items: BrewItem[] }) {
     };
     // Applied to elements keyed by slide, so it replays on every change.
     const slideIn = direction === 1 ? 'motion-safe:animate-slide-next' : 'motion-safe:animate-slide-prev';
+    const arrow = 'bg-raised/60 backdrop-blur-md hover:bg-raised';
 
     return (
         <article
@@ -137,7 +148,7 @@ function Hero({ items }: { items: BrewItem[] }) {
             aria-label={`Featured app: ${item.name}`}
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
-            className={`relative isolate ${wrap} overflow-hidden rounded-[28px] border border-line bg-chip transition-transform hover:scale-[1.005]`}
+            className={`relative isolate flex ${wrap} flex-col gap-4 overflow-hidden rounded-[28px] border border-line bg-chip px-5 py-7 sm:px-8`}
         >
             {/* One tint per slide, so the old colour fades out while the new one slides in. */}
             {slides.map((s, i) => (
@@ -153,7 +164,7 @@ function Hero({ items }: { items: BrewItem[] }) {
             ))}
             {item.homepage && (
                 <img
-                    key={item.token}
+                    key={`glow-${item.token}`}
                     src={`https://www.google.com/s2/favicons?domain=${encodeURIComponent(item.homepage)}&sz=128`}
                     alt=""
                     aria-hidden="true"
@@ -161,39 +172,56 @@ function Hero({ items }: { items: BrewItem[] }) {
                 />
             )}
 
-            <div className="absolute left-4 top-4 flex h-8 items-center gap-2 rounded-full border border-line bg-raised/70 px-3 text-[13px] font-semibold text-ink backdrop-blur-md">
-                <Sparkles size={14} fill="#FFB547" stroke="#FFB547" />Featured app
-            </div>
-            <div className="absolute right-4 top-4 flex gap-2">
-                <button type="button" onClick={() => step(-1)} aria-label="Previous featured app" className={arrowBtn}><ChevronLeft size={18} /></button>
-                <button type="button" onClick={() => step(1)} aria-label="Next featured app" className={arrowBtn}><ChevronRight size={18} /></button>
+            <div className="flex items-center justify-between gap-3">
+                <div className="flex min-w-0 flex-wrap gap-2">
+                    <Chip tone="raised" className="h-8 border border-line bg-raised/70 px-3.5 text-sm backdrop-blur-md">
+                        <Sparkles size={14} fill="#FFB547" stroke="#FFB547" />Featured app
+                    </Chip>
+                    {cat && (
+                        <Chip key={item.token} className={cn('h-8 px-3.5 text-sm', catStyle.badgeBg, catStyle.badgeColor, slideIn)}>{cat.label}</Chip>
+                    )}
+                </div>
+                <div className="flex gap-2">
+                    <IconButton onClick={() => step(-1)} aria-label="Previous featured app" className={arrow}><ChevronLeft size={18} /></IconButton>
+                    <IconButton onClick={() => step(1)} aria-label="Next featured app" className={arrow}><ChevronRight size={18} /></IconButton>
+                </div>
             </div>
 
-            <div className="absolute inset-x-0 bottom-0 flex flex-col gap-3 px-4 pb-4">
-                <div key={item.token} className={`flex flex-col gap-2.5 px-2 ${slideIn}`}>
-                    <div className="flex flex-wrap gap-2">
-                        <span className={`flex h-8 items-center rounded-full px-3 text-[13px] font-semibold ${catStyle.badgeBg} ${catStyle.badgeColor}`}>{cat?.label ?? 'Featured'}</span>
-                        {item.package.isFoss && (
-                            <span className="flex h-8 items-center rounded-full bg-accent-soft px-3 text-[13px] font-semibold text-accent-ink">Open Source</span>
+            <div key={`info-${item.token}`} className="mt-auto flex flex-col items-start gap-6 pt-2 sm:flex-row sm:items-center">
+                <div className={slideIn}>
+                    <AppIcon name={item.name} homepage={item.homepage} size={124} radius={28} shadow />
+                </div>
+                <div className={cn('flex w-full min-w-0 flex-col items-start gap-2.5 sm:flex-1 motion-safe:[animation-delay:80ms]', slideIn)}>
+                    {/* Keeps its height while the install count is loading. */}
+                    <div className="flex min-h-7 flex-wrap gap-2">
+                        {installs !== undefined && (
+                            <Chip tone="oss"><TrendingUp size={15} />{formatCount(installs)} installs last month</Chip>
                         )}
-                        <span className="flex h-8 items-center rounded-full border border-line bg-raised/70 px-3 font-mono text-[13px] font-semibold text-ink">{item.installCmd}</span>
+                        {item.package.isFoss && <Chip tone="oss">Open Source</Chip>}
                     </div>
-                    <h2 className="m-0 line-clamp-2 text-[clamp(22px,2.6vw,30px)] font-extrabold leading-[1.1] tracking-[-0.03em] text-ink">
-                        {item.desc}
-                    </h2>
-                </div>
-                <div className="flex items-center gap-3.5 rounded-[20px] border border-line bg-raised/70 px-4 py-3.5 backdrop-blur-xl">
-                    {/* The card stays put and only its contents move, so its backdrop blur doesn't flicker. */}
-                    <div key={item.token} className={`flex min-w-0 flex-1 items-center gap-3.5 motion-safe:[animation-delay:80ms] ${slideIn}`}>
-                        <AppIcon name={item.name} homepage={item.homepage} size={56} blend />
-                        <div className="min-w-0 flex-1">
-                            <StretchLink to={`/cask/${item.token}`} className="block truncate text-[17px] font-bold">{item.name}</StretchLink>
-                            <div className="truncate font-mono text-[13px] text-muted">v{item.version}</div>
-                        </div>
+                    <h2 className="m-0 max-w-full truncate text-[clamp(34px,4vw,50px)] font-extrabold leading-[1.1] tracking-[-0.04em] text-ink">{item.name}</h2>
+                    <p className="m-0 line-clamp-2 text-[19px] font-medium leading-snug text-ink-soft">{item.desc}</p>
+                    <div className="flex max-w-full flex-wrap items-center gap-x-2 text-sm font-medium text-muted">
+                        <span className="max-w-[12rem] truncate">v{item.version}</span>
+                        {macos && <><span aria-hidden="true">·</span><span>{macos}</span></>}
+                        {item.homepage && (
+                            <>
+                                <span aria-hidden="true">·</span>
+                                <a href={item.homepage} target="_blank" rel="noopener noreferrer" className="min-w-0 truncate text-muted underline underline-offset-2 hover:text-ink">
+                                    {hostName(item.homepage)}
+                                </a>
+                            </>
+                        )}
                     </div>
-                    <ChevronRight size={20} className="text-muted" />
                 </div>
-                <div className="relative z-10 flex justify-center gap-1.5" role="tablist" aria-label="Featured apps">
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5">
+                <InstallCommand command={item.installCmd} subtle />
+                <PillLink to={`/cask/${item.token}`} className="border-line bg-raised/70 backdrop-blur-md hover:bg-raised hover:text-ink">
+                    View details<ChevronRight size={16} strokeWidth={2.4} />
+                </PillLink>
+                <div className="ml-auto flex gap-1.5 py-2" role="tablist" aria-label="Featured apps">
                     {slides.map((s, i) => (
                         <button
                             key={s.token}
@@ -202,7 +230,7 @@ function Hero({ items }: { items: BrewItem[] }) {
                             aria-selected={i === active}
                             aria-label={`Show ${s.name}`}
                             onClick={() => show(i)}
-                            className={`h-1.5 cursor-pointer rounded-full border-0 transition-all ${i === active ? 'w-5 bg-ink' : 'w-1.5 bg-ink/25'}`}
+                            className={`h-1.5 cursor-pointer rounded-full border-0 p-0 transition-all ${i === active ? 'w-5 bg-ink' : 'w-1.5 bg-ink/25'}`}
                         />
                     ))}
                 </div>
@@ -249,7 +277,7 @@ export default function Discover() {
     // Featured and picks are fetched on their own, so they render without waiting for the full lists.
     // Each section appears once all of its items have settled, so rows don't reorder as they arrive.
     // Deprecated and disabled casks are left out; the curated draws include spares for that.
-    const featured = useBrewItems('cask', FEATURED_CASKS);
+    const featured = useBrewItems('cask', FEATURED_CASKS, { details: true });
     const pickItems = useBrewItems('cask', EDITORS_PICKS_TOKENS);
     const slides = useMemo(() => (featured.isLoading ? [] : featured.items.filter(isAvailable).slice(0, 5)), [featured]);
     const allPicks = useMemo(

@@ -86,7 +86,7 @@ useBrewData(type: BrewType, url?: string)
 ## `src/hooks/useBrewItems.ts`
 
 ```ts
-useBrewItems(type: BrewType, tokens: string[]) // → { items: BrewItem[], isLoading: boolean }
+useBrewItems(type: BrewType, tokens: string[], { details }?) // → { items: BrewItem[], isLoading: boolean }
 ```
 
 A few packages by token, for Discover's featured carousel and Editor's Picks.
@@ -94,6 +94,7 @@ A few packages by token, for Discover's featured carousel and Editor's Picks.
 - If the full list is cached (repeat visit), items come from it, with no extra requests
 - Otherwise each package is fetched from `/api/{type}/{token}.json`, all in parallel (a few KB each), so Discover renders long before the multi-MB lists arrive
 - Uses the same query key as the detail page (`['brew', type, itemUrl(type, token)]`), so opening one of these packages is instant
+- With `details: true` (the featured carousel) each package is fetched on its own even when the list is cached, for the fields only those responses carry (install counts, macOS requirement); list items stand in until they arrive
 - Unknown tokens (404) are dropped; `isLoading` stays true until every request has settled, so rows don't reorder
 - `fetchBrewData` sends single-package requests with `priority: 'high'` and the full lists with `priority: 'low'`
 

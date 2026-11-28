@@ -19,6 +19,15 @@ export function formatCount(value: string | number | undefined | null): string {
     return String(n);
 }
 
+/** `https://www.typora.io/dl` → `typora.io`. Returns the input if it isn't a URL. */
+export function hostName(url: string): string {
+    try {
+        return new URL(url).hostname.replace(/^www\./, '');
+    } catch {
+        return url;
+    }
+}
+
 /** Tile colours for the letter fallback when a package has no favicon. */
 const TILE_COLORS = [
     '#1D8FB8', '#C8643F', '#6D4BD8', '#4A5160', '#E0861A', '#2E7D4F',

@@ -16,11 +16,13 @@ interface AppIconProps {
     size?: number;
     className?: string;
     shadow?: boolean;
+    /** Corner radius of the tile in px; the default suits list and card sizes. */
+    radius?: number;
     /** Let the favicon sit directly on the surrounding card (no tile fill, ring or shadow). */
     blend?: boolean;
 }
 
-export const AppIcon = memo(({ name, homepage, size = 56, className = '', shadow = false, blend = false }: AppIconProps) => {
+export const AppIcon = memo(({ name, homepage, size = 56, className = '', shadow = false, blend = false, radius }: AppIconProps) => {
     const url = homepage
         ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(homepage)}&sz=128`
         : null;
@@ -37,7 +39,7 @@ export const AppIcon = memo(({ name, homepage, size = 56, className = '', shadow
     const base: React.CSSProperties = {
         width: size,
         height: size,
-        borderRadius: '0.5rem',
+        borderRadius: radius ?? '0.5rem',
         boxShadow: shadow && !blend ? '0 12px 32px rgba(17,17,20,0.18)' : undefined,
     };
 

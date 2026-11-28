@@ -198,6 +198,7 @@ When unsure, ask:
 | Copy with "copied" feedback | `useCopy` (or `copyText`) |
 | Theme | `useTheme` (toggle), `useIsDark` (read) |
 | Install command | `installCommand(type, token)` |
+| Install command pill with Copy | `InstallCommand` |
 | Number formatting | `formatCount`, `toNumber` |
 | Category of a package, its colour and icon | `getCategoryForToken`, `getCategoryStyle`, `CATEGORY_ICON_MAP` |
 | Brewfile | `buildBrewfile` |

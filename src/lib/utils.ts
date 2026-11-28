@@ -32,6 +32,21 @@ const API_CONFIG = {
 export const itemUrl = (type: BrewType, token: string) =>
     `https://formulae.brew.sh/api/${type}/${token}.json`;
 
+/** Installs of a package in one analytics window. Only single-package fetches carry them. */
+export function installCount(item: BrewItem, period: '30d' | '90d' | '365d'): number | undefined {
+    const counts = item.raw?.analytics?.install?.[period];
+    const rawName = typeof item.raw?.name === 'string' ? item.raw.name : undefined;
+    return counts?.[item.token] ?? (rawName ? counts?.[rawName] : undefined);
+}
+
+/** Oldest macOS a cask supports, e.g. `macOS 12+`, or `null` when the API sets no minimum. */
+export function minMacosLabel(raw: RawBrewData | undefined): string | null {
+    const macos = raw?.depends_on?.macos;
+    if (typeof macos !== 'object' || macos === null || !('>=' in macos)) return null;
+    const version = [macos['>=']].flat()[0];
+    return typeof version === 'string' ? `macOS ${version}+` : null;
+}
+
 /**
  * Normalizes a raw Homebrew API object into a typed `BrewItem`.
  *
