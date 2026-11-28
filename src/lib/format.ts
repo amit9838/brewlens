@@ -19,6 +19,26 @@ export function formatCount(value: string | number | undefined | null): string {
     return String(n);
 }
 
+const RELATIVE_TIME = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
+
+/** Largest first; months and years are averages, which is close enough for "3 months ago". */
+const TIME_UNITS: [Intl.RelativeTimeFormatUnit, number][] = [
+    ['year', 31_557_600_000],
+    ['month', 2_629_800_000],
+    ['day', 86_400_000],
+    ['hour', 3_600_000],
+    ['minute', 60_000],
+];
+
+/** A past time in milliseconds → "3 days ago", "yesterday", "just now". */
+export function timeAgo(time: number, now = Date.now()): string {
+    const diff = time - now;
+    const match = TIME_UNITS.find(([, ms]) => -diff >= ms);
+    if (!match) return 'just now';
+    const [unit, ms] = match;
+    return RELATIVE_TIME.format(Math.trunc(diff / ms), unit);
+}
+
 /** `https://www.typora.io/dl` → `typora.io`. Returns the input if it isn't a URL. */
 export function hostName(url: string): string {
     try {

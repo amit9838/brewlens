@@ -93,3 +93,23 @@ export interface BrewItem {
     /** Pre-computed lowercase search index for fast filtering */
     _searchString: string;
 }
+
+/** The tabs of the news page. */
+export type NewsFeed = 'macos' | 'apps' | 'top' | 'homebrew';
+
+/** One story from Hacker News or one post from the Homebrew blog. */
+export interface NewsItem {
+    id: string;
+    title: string;
+    /** Article link; the discussion page when a story has no article */
+    url: string;
+    /** Unix time in milliseconds */
+    publishedAt: number;
+    /** Hacker News only */
+    discussionUrl?: string;
+    points?: number;
+    comments?: number;
+    author?: string;
+    /** Homebrew blog only */
+    summary?: string;
+}
