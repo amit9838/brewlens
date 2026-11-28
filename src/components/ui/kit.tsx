@@ -104,7 +104,7 @@ function pillClass(variant: PillVariant = 'outline', className?: string) {
 
 export function PillButton({
     variant = 'outline', className, ...props
-}: React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: PillVariant }) {
+}: React.ComponentPropsWithRef<'button'> & { variant?: PillVariant }) {
     return <button type="button" {...props} className={pillClass(variant, className)} />;
 }
 

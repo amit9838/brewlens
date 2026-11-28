@@ -146,7 +146,7 @@ page/* → ui/*, layout/* → contexts/*, hooks/* → lib/*, data/* → types.ts
 | `/cask/:token` | `CaskDetail` |
 | `/formula/:token` | `FormulaeDetail` |
 | `/analytics` | `Analytics` |
-| `/news` (`?tab=apps`, `top`, `homebrew`) | `News` |
+| `/news` (`?tab=apps`, `top`, `homebrew`; `?sort=relevance`, `recent`) | `News` |
 | `/installation` | `Installation` |
 | `/about` | `About` |
 
@@ -180,6 +180,7 @@ When unsure, ask:
 | --- | --- |
 | Tag / badge | `Chip` (`tone`: neutral, raised, accent, oss, warn, dark) |
 | Tabs / toggle between a few values | `Segmented` |
+| Pick one value from a menu (sort order) | `Dropdown` (`ui/Dropdown.tsx`) |
 | Section title with "See all" | `SectionHead` |
 | Button / link styled as a pill | `PillButton` / `PillLink` |
 | Icon-only button | `IconButton` |
@@ -286,7 +287,7 @@ The app should feel:
 | State | Where |
 | --- | --- |
 | Server data | React Query (`useBrewData`, `useAnalytics`, `useNews`); defaults in `App.tsx`: 10-minute `staleTime`, no refetch on focus (analytics: 1 h, news: 30 min). Lists, analytics and news persist to IndexedDB (`lib/queryPersister.ts`); bump `CACHE_VERSION` when their shape changes |
-| Shareable view state (type, search, category, news tab) | URL search params (`useSearchParams`) |
+| Shareable view state (type, search, category, news tab and sort) | URL search params (`useSearchParams`) |
 | Explore filters, view mode, fonts toggle, Discover tabs and Editor's Picks page | `useStorage` (sessionStorage) |
 | Bookmarks, recently viewed, theme, current page, recent curated draws | localStorage through their context / hook (`brewlens_curated_last` in `data/curated.ts`) |
 | Modal content | `ModalContext` |

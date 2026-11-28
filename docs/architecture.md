@@ -65,7 +65,7 @@ The news page has its own path: `News` → `useNews` → `lib/news.ts`, which re
 | State | Location | Persistence |
 |---|---|---|
 | Brew type, search query, category on `/all` | URL search params (`?type=`, `?q=`, `?category=`) | URL (shareable) |
-| News tab | URL search params (`?tab=`) | URL (shareable) |
+| News tab and sort order | URL search params (`?tab=`, `?sort=`) | URL (shareable) |
 | Explore filters, view mode, fonts toggle | `BrewList` via `useStorage` | sessionStorage |
 | Discover tabs (My Shelf, Top Charts) and Editor's Picks page | `Discover` via `useStorage` | sessionStorage |
 | Current page | `usePagination` | localStorage (`cp_cask`, `cp_formula`) |
@@ -87,7 +87,7 @@ Routes use clean URLs (`BrowserRouter`).
 | `/cask/:token` | `CaskDetail` |
 | `/formula/:token` | `FormulaeDetail` |
 | `/analytics` | `Analytics` |
-| `/news` (`?tab=apps`, `top`, `homebrew`) | `News` |
+| `/news` (`?tab=apps`, `top`, `homebrew`; `?sort=relevance`, `recent`) | `News` |
 | `/installation` | `Installation` |
 | `/about` | `About` |
 

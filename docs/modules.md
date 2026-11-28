@@ -121,7 +121,7 @@ fetchNews(feed: NewsFeed, signal?: AbortSignal): Promise<NewsItem[]>
 useNews(feed: NewsFeed) // React Query, key ['news', feed], 30 min stale
 ```
 
-- `macos`, `apps` and `top` use the Hacker News search API (`hn.algolia.com`), 30 stories each. `macos` and `apps` match titles only, with a minimum score, newest first; `top` is the front page, sorted by points
+- `macos`, `apps` and `top` use the Hacker News search API (`hn.algolia.com`), 30 stories each. `macos` and `apps` match titles only, with a minimum score, newest first; `top` is the front page, in no particular order (the page sorts it)
 - `homebrew` parses the blog's Atom feed (`brew.sh/atom.xml`) with `DOMParser`, newest 20 posts. A bare version title becomes "Homebrew 7.0.0"
 - Only `http:` and `https:` links are kept; a story without an article links to its discussion
 - Each feed is its own query, so only the open tab is fetched and a failing source affects only its tab
@@ -198,6 +198,12 @@ openModal(<MyModal prop={value} />, options)
 ## `src/components/ui/kit.tsx`
 
 Small design-system primitives used on every page: `Chip`, `Segmented` (pill tabs), `SectionHead`, `PillButton` / `PillLink` (variants: `outline`, `dark`, `accent`, `soft`, `ghost`, `danger`), `IconButton`, `EmptyState`, `Card`, `CardTitle`, `Eyebrow`. Colours come from the CSS-variable tokens in `src/index.css` (light + `.dark`).
+
+---
+
+## `src/components/ui/Dropdown.tsx`
+
+Ghost `PillButton` that opens a listbox to pick one value, used for the news sort order. Props: `value`, `onChange`, `options` (`value`, `label`, optional `description`), `label` (accessible name), `icon`, `className`. Arrows, Home and End move; Enter or Space picks; Escape, Tab or a press outside closes. The menu opens under the button, aligned to its left edge.
 
 ---
 
@@ -278,7 +284,7 @@ Install analytics leaderboard using Homebrew's analytics API.
 
 ## `src/components/page/News.tsx`
 
-The `/news` page: one tab per feed, kept in `?tab=` (macOS is the default). Each row links to the article, with a separate link to the Hacker News discussion. Saved stories stay visible if a refresh fails; with nothing saved, an error and a retry button are shown.
+The `/news` page: one tab per feed, kept in `?tab=` (macOS is the default). A dropdown before the tabs sorts the loaded stories by Relevance (most points first) or Recent, kept in `?sort=`; without it, Top stories uses Relevance and the other tabs Recent. It is hidden on Homebrew, whose posts have no points. Each row links to the article, with a separate link to the Hacker News discussion. Saved stories stay visible if a refresh fails; with nothing saved, an error and a retry button are shown.
 
 ---
 

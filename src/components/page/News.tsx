@@ -1,14 +1,17 @@
 /**
  * @file News.tsx
  * Hacker News stories (macOS, new Mac apps, front page) and Homebrew blog posts,
- * one tab per feed. The open tab lives in the `?tab=` search param.
+ * one tab per feed. The open tab and the sort order live in the `?tab=` and
+ * `?sort=` search params.
  */
-import { ArrowBigUp, ArrowUpRight, MessageSquare, Newspaper } from 'lucide-react';
+import { ArrowBigUp, ArrowUpDown, ArrowUpRight, MessageSquare, Newspaper } from 'lucide-react';
+import { useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
 import { useNews } from '../../hooks/useNews';
 import { hostName, timeAgo } from '../../lib/format';
 import { AppIcon } from '../ui/AppIcon';
+import { Dropdown } from '../ui/Dropdown';
 import { EmptyState, PillButton, SectionHead, Segmented } from '../ui/kit';
 import ErrorState from './Error';
 import type { NewsFeed, NewsItem } from '../../types';
@@ -18,6 +21,13 @@ const TABS: { value: NewsFeed; label: string }[] = [
     { value: 'apps', label: 'New apps' },
     { value: 'top', label: 'Top stories' },
     { value: 'homebrew', label: 'Homebrew' },
+];
+
+type Sort = 'relevance' | 'recent';
+
+const SORTS: { value: Sort; label: string; description: string }[] = [
+    { value: 'relevance', label: 'Relevance', description: 'Most points first' },
+    { value: 'recent', label: 'Recent', description: 'Newest first' },
 ];
 
 /** One story. The title link covers the row; the discussion link sits above it. */
@@ -79,12 +89,25 @@ export default function News() {
         description: 'Hacker News top stories, macOS news, new Mac apps from Show HN, and Homebrew release posts.',
     });
 
-    const { data, error, isFetching, refetch } = useNews(feed);
+    // The front page reads best by points; the other feeds by date.
+    const defaultSort: Sort = feed === 'top' ? 'relevance' : 'recent';
+    const sort = SORTS.find((s) => s.value === params.get('sort'))?.value ?? defaultSort;
 
-    const setFeed = (next: NewsFeed) => setParams(next === 'macos' ? {} : { tab: next }, { replace: true });
+    const { data, error, isFetching, refetch } = useNews(feed);
+    const items = useMemo(() => [...(data ?? [])].sort((a, b) => sort === 'relevance'
+        ? (b.points ?? 0) - (a.points ?? 0)
+        : b.publishedAt - a.publishedAt), [data, sort]);
+
+    const updateParam = (key: 'tab' | 'sort', value: string | null) => setParams((prev) => {
+        const next = new URLSearchParams(prev);
+        if (value) next.set(key, value);
+        else next.delete(key);
+        return next;
+    }, { replace: true });
+    const setFeed = (next: NewsFeed) => updateParam('tab', next === 'macos' ? null : next);
     const retry = <PillButton disabled={isFetching} onClick={() => refetch()}>Try again</PillButton>;
     // Saved stories stay on screen if a refresh fails.
-    const hasItems = !!data && data.length > 0;
+    const hasItems = items.length > 0;
 
     return (
         <section aria-labelledby="news-title" className="flex flex-col gap-6">
@@ -93,17 +116,26 @@ export default function News() {
                 id="news-title"
                 title="News"
                 action={
-                    <Segmented
-                        size="lg" label="News feed" value={feed} onChange={setFeed} options={TABS}
-                        // Tighter tabs on phones so all four fit; scrolls if they still don't.
-                        className="no-scrollbar max-w-full overflow-x-auto max-sm:w-full max-sm:[&>button]:flex-auto max-sm:[&>button]:px-2 max-sm:[&>button]:text-[13px]"
-                    />
+                    <div className="flex max-w-full flex-wrap items-center gap-2 max-sm:w-full">
+                        {/* Blog posts have no points to sort by. */}
+                        {feed !== 'homebrew' && (
+                            <Dropdown
+                                label="Sort stories" value={sort} onChange={(v) => updateParam('sort', v)} options={SORTS}
+                                icon={<ArrowUpDown size={16} aria-hidden="true" className="text-muted" />}
+                            />
+                        )}
+                        <Segmented
+                            size="lg" label="News feed" value={feed} onChange={setFeed} options={TABS}
+                            // Tighter tabs on phones so all four fit; scrolls if they still don't.
+                            className="no-scrollbar max-w-full overflow-x-auto max-sm:w-full max-sm:[&>button]:flex-auto max-sm:[&>button]:px-2 max-sm:[&>button]:text-[13px]"
+                        />
+                    </div>
                 }
             />
 
             {hasItems ? (
                 <ul className="m-0 list-none overflow-hidden rounded-3xl bg-raised p-0 shadow-[0_0_0_1px_var(--line)]">
-                    {data.map((item) => <NewsRow key={item.id} item={item} />)}
+                    {items.map((item) => <NewsRow key={item.id} item={item} />)}
                 </ul>
             ) : error ? (
                 <div className="flex flex-col items-center">

@@ -67,7 +67,7 @@ async function fetchHackerNews(feed: HnFeed, signal?: AbortSignal): Promise<News
     if (!res.ok) throw new Error(`Failed to load Hacker News (${res.status})`);
     const { hits }: { hits: HnHit[] } = await res.json();
 
-    const items = hits.flatMap((hit): NewsItem[] => {
+    return hits.flatMap((hit): NewsItem[] => {
         if (!hit.title) return [];
         const discussionUrl = `${HN_DISCUSSION}${encodeURIComponent(hit.objectID)}`;
         return [{
@@ -81,8 +81,6 @@ async function fetchHackerNews(feed: HnFeed, signal?: AbortSignal): Promise<News
             author: hit.author,
         }];
     });
-    // The front page comes back in no useful order.
-    return feed === 'top' ? items.sort((a, b) => (b.points ?? 0) - (a.points ?? 0)) : items;
 }
 
 /** Release posts are titled with the bare version: "7.0.0" → "Homebrew 7.0.0". */
