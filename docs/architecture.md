@@ -2,7 +2,7 @@
 
 ## High-Level Architecture
 
-BrewLens is a fully client-side React SPA hosted on GitHub Pages under `/brewlens/`. There is no backend: all data is fetched directly from Homebrew's public API and rendered in the browser. A post-build step prerenders a static HTML file for every route so pages are served with HTTP 200 and are crawlable.
+BrewLens is a fully client-side React SPA hosted on GitHub Pages under `/brewlens/`. There is no backend: package data is fetched directly from Homebrew's public API (news from Hacker News and brew.sh) and rendered in the browser. A post-build step prerenders a static HTML file for every route so pages are served with HTTP 200 and are crawlable.
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
@@ -16,13 +16,15 @@ BrewLens is a fully client-side React SPA hosted on GitHub Pages under `/brewlen
 │                      │ RecentlyViewed   │   │ FormulaeDet.│  │
 │                      │ SearchPalette    │   │ Analytics   │  │
 │                      │ Header + Drawer  │   │ Installation│  │
-│                      └──────────────────┘   │ About       │  │
+│                      └──────────────────┘   │ News        │  │
+│                                             │ About       │  │
 │                                             └──────┬──────┘  │
 │                                                    ▼         │
 │              ┌─────────────────────────────────────────┐     │
 │              │               Hooks                     │     │
 │              │ useBrewData  useAnalytics  useDetailItem│     │
 │              │ usePagination useStorage useDocumentMeta│     │
+│              │ useNews                                 │     │
 │              └────────────────────┬────────────────────┘     │
 │                                   ▼                          │
 │              ┌─────────────────────────────────────────┐     │
@@ -44,6 +46,8 @@ BrewLens is a fully client-side React SPA hosted on GitHub Pages under `/brewlen
 
 Icons for packages come from Google's favicon service; their colour is sampled through the wsrv.nl image proxy (see `src/lib/iconTone.ts`).
 
+The news page has its own path: `News` → `useNews` → `lib/news.ts`, which reads the Hacker News search API (`hn.algolia.com`) and the Homebrew blog feed (`brew.sh/atom.xml`). News rows use the same favicon service.
+
 ## Data Flow
 
 1. `main.tsx` mounts `App` inside `BrowserRouter` (basename `import.meta.env.BASE_URL`, i.e. `/brewlens/`).
@@ -54,12 +58,14 @@ Icons for packages come from Google's favicon service; their colour is sampled t
 5. `BrewList` reads type, search and category from the URL search params, filters with `useMemo` on the precomputed `_searchString`, and paginates with `usePagination`.
 6. `AppCard` / `AppRow` / `CompactRow` render each item; the whole card is a link to `/cask/:token` or `/formula/:token`.
 7. Detail pages use `useDetailItem(type)`, which reads the token from the route, fetches `/api/{type}/:token.json` and records the view in recently viewed.
+8. `News` reads the tab from `?tab=` and fetches only that feed through `useNews`; both sources are mapped to `NewsItem`.
 
 ## State Management
 
 | State | Location | Persistence |
 |---|---|---|
 | Brew type, search query, category on `/all` | URL search params (`?type=`, `?q=`, `?category=`) | URL (shareable) |
+| News tab | URL search params (`?tab=`) | URL (shareable) |
 | Explore filters, view mode, fonts toggle | `BrewList` via `useStorage` | sessionStorage |
 | Discover tabs (My Shelf, Top Charts) and Editor's Picks page | `Discover` via `useStorage` | sessionStorage |
 | Current page | `usePagination` | localStorage (`cp_cask`, `cp_formula`) |
@@ -67,8 +73,8 @@ Icons for packages come from Google's favicon service; their colour is sampled t
 | Recently viewed | `RecentlyViewedContext` | localStorage (with TTL) |
 | Theme | `useTheme` | localStorage (`theme`), falls back to the OS preference |
 | Modal state | `ModalContext` | None |
-| API data cache | React Query | In memory (10 min stale, analytics 1 h); list items drop `raw` |
-| Package lists + analytics between visits | `lib/queryPersister.ts` | IndexedDB (`brewlens_query_cache`, 7-day max age, versioned by `CACHE_VERSION`) |
+| API data cache | React Query | In memory (10 min stale, analytics 1 h, news 30 min); list items drop `raw` |
+| Package lists, analytics + news between visits | `lib/queryPersister.ts` | IndexedDB (`brewlens_query_cache`, 7-day max age, versioned by `CACHE_VERSION`) |
 
 ## Routing
 
@@ -81,6 +87,7 @@ Routes use clean URLs (`BrowserRouter`).
 | `/cask/:token` | `CaskDetail` |
 | `/formula/:token` | `FormulaeDetail` |
 | `/analytics` | `Analytics` |
+| `/news` (`?tab=apps`, `top`, `homebrew`) | `News` |
 | `/installation` | `Installation` |
 | `/about` | `About` |
 
@@ -109,7 +116,7 @@ GitHub Pages has no SPA fallback, so three pieces work together:
 
 ## Key Design Decisions
 
-- **No backend** — all data from Homebrew's public API, no auth, no API keys
+- **No backend** — package data from Homebrew's public API, news from keyless public feeds; no auth, no API keys
 - **React Query** — handles caching, deduplication, and stale-while-revalidate
 - **Shareable URLs** — view state on `/all` lives in search params; every package has its own prerendered page
 - **Factory pattern for modals** — `openModal(() => <Component />)` prevents re-render loops from JSX stored in context state
@@ -118,4 +125,4 @@ GitHub Pages has no SPA fallback, so three pieces work together:
 - **Font exclusion by default** — 2,500+ font casks are hidden unless explicitly toggled, keeping the list clean
 
 ---
-*Updated: Nov 11, 2026*
+*Updated: Nov 29, 2026*

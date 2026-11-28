@@ -39,6 +39,9 @@ The normalized representation of any Homebrew package. All page components and c
 | `raw` | RawBrewData? | Full unmodified API response (fields BrewLens reads are typed, the rest `unknown`). Only on single-package fetches; list items leave it out to save memory |
 | `_searchString` | string | Pre-computed lowercase search index |
 
+### `NewsFeed` and `NewsItem`
+`NewsFeed` is a tab of the news page (`'macos' | 'apps' | 'top' | 'homebrew'`). `NewsItem` is one Hacker News story or Homebrew blog post: `id`, `title`, `url` and `publishedAt` (milliseconds), plus `discussionUrl`, `points`, `comments` and `author` for Hacker News, or `summary` for the blog.
+
 ---
 
 ## `src/lib/utils.ts`
@@ -104,10 +107,25 @@ A few packages by token, for Discover's featured carousel and Editor's Picks.
 
 Persists part of the React Query cache to IndexedDB (`idb-keyval`, key `brewlens_query_cache`) through `PersistQueryClientProvider` in `App.tsx`.
 
-- Saves only successful full lists (`['brew', type]`) and analytics; detail fetches and GitHub stars stay in memory
+- Saves only successful full lists (`['brew', type]`), analytics, screenshot lookups and news; detail fetches and GitHub stars stay in memory
 - `CACHE_MAX_AGE` (7 days): older data is discarded. The QueryClient's `gcTime` uses the same value, so a list isn't dropped from memory, and then from IndexedDB, while the tab is open
-- `CACHE_VERSION`: bump it when `BrewItem`, `normalizeItem` or `AnalyticsData` change shape, so old saved data is thrown away
+- `CACHE_VERSION`: bump it when `BrewItem`, `normalizeItem`, `AnalyticsData` or `NewsItem` change shape, so old saved data is thrown away
 - If IndexedDB is unavailable, saves fail silently and the app works as before
+
+---
+
+## `src/lib/news.ts` and `src/hooks/useNews.ts`
+
+```ts
+fetchNews(feed: NewsFeed, signal?: AbortSignal): Promise<NewsItem[]>
+useNews(feed: NewsFeed) // React Query, key ['news', feed], 30 min stale
+```
+
+- `macos`, `apps` and `top` use the Hacker News search API (`hn.algolia.com`), 30 stories each. `macos` and `apps` match titles only, with a minimum score, newest first; `top` is the front page, sorted by points
+- `homebrew` parses the blog's Atom feed (`brew.sh/atom.xml`) with `DOMParser`, newest 20 posts. A bare version title becomes "Homebrew 7.0.0"
+- Only `http:` and `https:` links are kept; a story without an article links to its discussion
+- Each feed is its own query, so only the open tab is fetched and a failing source affects only its tab
+- `timeAgo()` in `lib/format.ts` formats the dates
 
 ---
 
@@ -258,6 +276,12 @@ Install analytics leaderboard using Homebrew's analytics API.
 
 ---
 
+## `src/components/page/News.tsx`
+
+The `/news` page: one tab per feed, kept in `?tab=` (macOS is the default). Each row links to the article, with a separate link to the Hacker News discussion. Saved stories stay visible if a refresh fails; with nothing saved, an error and a retry button are shown.
+
+---
+
 ## `src/components/page/CaskDetail.tsx` & `FormulaeDetail.tsx`
 
 Detail pages for individual packages. Both:
@@ -284,4 +308,4 @@ Pagination controls with page jump and items-per-page selector.
 A-Z character grid for jumping to alphabetical sections of the list. Generates A–Z plus `#` for non-alphabetic entries.
 
 ---
-*Updated: Nov 11, 2026*
+*Updated: Nov 29, 2026*

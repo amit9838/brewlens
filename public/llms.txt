@@ -13,6 +13,7 @@ BrewLens fetches and parses cask and formula metadata directly from the official
 - Tech stack: React 19, TypeScript, Vite, Tailwind CSS, TanStack Query
 - Cost: Free, no account, no tracking of user data (bookmarks and history are stored locally in the browser)
 - Data source: Official Homebrew API at https://formulae.brew.sh (cask and formula JSON endpoints)
+- News sources: Hacker News (through the search API at https://hn.algolia.com) and the Homebrew blog feed at https://brew.sh/atom.xml
 - Platforms relevant to: macOS (casks and formulae), Linux and Windows Subsystem for Linux (formulae, via Homebrew on Linux / WSL)
 
 ## Terminology
@@ -31,6 +32,7 @@ BrewLens fetches and parses cask and formula metadata directly from the official
 - Local-only bookmarks, recently viewed history, and a dashboard.
 - Brewfile import/export for managing package sets.
 - Aggregated Homebrew usage analytics (install counts by period).
+- News: Hacker News stories about macOS, new Mac apps from Show HN, Hacker News top stories, and Homebrew blog posts.
 
 ## Who uses it
 
@@ -48,6 +50,7 @@ BrewLens fetches and parses cask and formula metadata directly from the official
 - Cask detail (example): https://amit9838.github.io/brewlens/cask/visual-studio-code
 - Formula detail (example): https://amit9838.github.io/brewlens/formula/wget
 - Analytics: https://amit9838.github.io/brewlens/analytics
+- News: https://amit9838.github.io/brewlens/news
 - About: https://amit9838.github.io/brewlens/about
 
 ## Citations
