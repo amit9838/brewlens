@@ -194,9 +194,19 @@ export default function Discover() {
 
     // Tabs and the picks page live in sessionStorage, so they survive leaving Discover and coming back.
     const [shelfPick, setShelfPick] = useStorage<'bm' | 'rv' | null>('discover_shelf', null);
-    // Until the visitor picks a tab, show whichever shelf has something in it.
-    const shelf: 'bm' | 'rv' = shelfPick ?? (!bookmarks.length && recentItems.length ? 'rv' : 'bm');
-    const setShelf = setShelfPick;
+    // An empty tab gives way to the one with items, unless the visitor clicked it during this visit.
+    const [shelfClicked, setShelfClicked] = useState(false);
+    const preferred = shelfPick ?? 'bm';
+    const preferredCount = preferred === 'bm' ? bookmarks.length : recentItems.length;
+    const shelf: 'bm' | 'rv' = shelfClicked || preferredCount ? preferred : preferred === 'bm' ? 'rv' : 'bm';
+    const setShelf = (value: 'bm' | 'rv') => {
+        setShelfClicked(true);
+        setShelfPick(value);
+    };
+    const clearHistory = () => {
+        setShelfClicked(false);
+        clearRecent();
+    };
     const [pickPageSaved, setPickPage] = useStorage('discover_picks_page', 0);
     const [chartTab, setChartTab] = useStorage<'all' | 'cask' | 'formula'>('discover_chart', 'all');
 
@@ -264,54 +274,56 @@ export default function Discover() {
                 </aside>
             </section>
 
-            {/* MY SHELF */}
-            <section id="shelf" aria-labelledby="shelf-title" className="flex flex-col gap-4">
-                <SectionHead
-                    eyebrow="Your bookmarks and recently viewed apps"
-                    title="My Shelf"
-                    id="shelf-title"
-                    action={
-                        <div className="flex flex-wrap items-center gap-2">
-                            {shelf === 'rv' && recentItems.length > 0 && (
-                                <PillButton variant="ghost" className="h-10 text-sm text-muted" onClick={clearRecent}><Trash2 size={15} />Clear history</PillButton>
-                            )}
-                            {shelf === 'bm' && bookmarks.length > 0 && (
-                                <PillButton variant="ghost" className="h-10 text-sm" onClick={() => openModal(() => <BookmarksModal />, { size: 'lg' })}>Manage</PillButton>
-                            )}
-                            <Segmented
-                                label="Shelf"
-                                value={shelf}
-                                onChange={setShelf}
-                                options={[{ value: 'bm', label: 'Bookmarks' }, { value: 'rv', label: 'Recently Viewed' }]}
-                            />
-                        </div>
-                    }
-                />
-                {shelf === 'bm' ? (
-                    bookmarks.length ? (
+            {/* MY SHELF: hidden until there is a bookmark or a recently viewed app */}
+            {(bookmarks.length > 0 || recentItems.length > 0) && (
+                <section id="shelf" aria-labelledby="shelf-title" className="flex flex-col gap-4">
+                    <SectionHead
+                        eyebrow="Your bookmarks and recently viewed apps"
+                        title="My Shelf"
+                        id="shelf-title"
+                        action={
+                            <div className="flex flex-wrap items-center gap-2">
+                                {shelf === 'rv' && recentItems.length > 0 && (
+                                    <PillButton variant="ghost" className="h-10 text-sm text-muted" onClick={clearHistory}><Trash2 size={15} />Clear history</PillButton>
+                                )}
+                                {shelf === 'bm' && bookmarks.length > 0 && (
+                                    <PillButton variant="ghost" className="h-10 text-sm" onClick={() => openModal(() => <BookmarksModal />, { size: 'lg' })}>Manage</PillButton>
+                                )}
+                                <Segmented
+                                    label="Shelf"
+                                    value={shelf}
+                                    onChange={setShelf}
+                                    options={[{ value: 'bm', label: 'Bookmarks' }, { value: 'rv', label: 'Recently Viewed' }]}
+                                />
+                            </div>
+                        }
+                    />
+                    {shelf === 'bm' ? (
+                        bookmarks.length ? (
+                            <div className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-3">
+                                {bookmarks.slice(0, SHELF_LIMIT).map((b) => <AppCard key={b.id} item={b} />)}
+                            </div>
+                        ) : (
+                            <div className="rounded-[20px] bg-surface"><EmptyState icon={<Sparkles size={22} />} title="No bookmarks yet" text="Tap the bookmark on any app to keep it on your shelf." /></div>
+                        )
+                    ) : recentItems.length ? (
                         <div className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-3">
-                            {bookmarks.slice(0, SHELF_LIMIT).map((b) => <AppCard key={b.id} item={b} />)}
+                            {recentItems.slice(0, SHELF_LIMIT).map((r) => (
+                                <div key={r.id} className="relative flex items-center gap-3.5 rounded-[18px] bg-surface p-3.5 transition-colors hover:bg-chip">
+                                    <AppIcon name={r.name} homepage={r.homepage} size={56} />
+                                    <div className="min-w-0 flex-1">
+                                        <StretchLink to={`/${r.type}/${r.token}`} className="block truncate text-base font-semibold">{r.name}</StretchLink>
+                                        <div className="truncate text-sm text-muted">{r.desc}</div>
+                                        <div className="mt-0.5 truncate font-mono text-xs text-muted">v{r.version}</div>
+                                    </div>
+                                </div>
+                            ))}
                         </div>
                     ) : (
-                        <div className="rounded-[20px] bg-surface"><EmptyState icon={<Sparkles size={22} />} title="No bookmarks yet" text="Tap the bookmark on any app to keep it on your shelf." /></div>
-                    )
-                ) : recentItems.length ? (
-                    <div className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-3">
-                        {recentItems.slice(0, SHELF_LIMIT).map((r) => (
-                            <div key={r.id} className="relative flex items-center gap-3.5 rounded-[18px] bg-surface p-3.5 transition-colors hover:bg-chip">
-                                <AppIcon name={r.name} homepage={r.homepage} size={56} />
-                                <div className="min-w-0 flex-1">
-                                    <StretchLink to={`/${r.type}/${r.token}`} className="block truncate text-base font-semibold">{r.name}</StretchLink>
-                                    <div className="truncate text-sm text-muted">{r.desc}</div>
-                                    <div className="mt-0.5 truncate font-mono text-xs text-muted">v{r.version}</div>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                ) : (
-                    <div className="rounded-[20px] bg-surface"><EmptyState icon={<Sparkles size={22} />} title="Nothing here yet" text="Apps you open will show up here for three days." /></div>
-                )}
-            </section>
+                        <div className="rounded-[20px] bg-surface"><EmptyState icon={<Sparkles size={22} />} title="Nothing here yet" text="Apps you open will show up here for three days." /></div>
+                    )}
+                </section>
+            )}
 
             {/* TOP CHARTS */}
             <section id="charts" aria-labelledby="charts-title" className="flex flex-col gap-4">

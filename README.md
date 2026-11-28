@@ -57,7 +57,7 @@ Homebrew is brilliant — but `brew search` and formula pages weren't built for 
 
 | Page | What you'll find |
 | --- | --- |
-| [Discover](https://amit9838.github.io/brewlens/) | Featured app, Editor's Picks, your shelf (bookmarks and recently viewed), top charts, and categories |
+| [Discover](https://amit9838.github.io/brewlens/) | Featured app, Editor's Picks, your shelf (bookmarks and recently viewed, shown once you have either), top charts, and categories |
 | [Explore](https://amit9838.github.io/brewlens/all) | Every cask and formula with search, categories, filters, grid or list view, and an A–Z jump index |
 | [Charts](https://amit9838.github.io/brewlens/analytics) | Most-installed packages over 30, 90, and 365 days |
 | [Installation Guide](https://amit9838.github.io/brewlens/installation) | Copy-paste Homebrew setup, platform by platform |
