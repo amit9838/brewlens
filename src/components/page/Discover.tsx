@@ -24,6 +24,7 @@ import { Chip, EmptyState, PillButton, Segmented, SectionHead } from '../ui/kit'
 import { EDITORS_PICKS_TOKENS, FEATURED_CASKS } from '../../data/curated';
 import { CASK_CATEGORIES, getCategoryForToken, getCategoryStyle } from '../../data/categories';
 import { formatCount, toNumber } from '../../lib/format';
+import { cn } from '../../lib/utils';
 import type { BrewItem } from '../../types';
 
 const CATEGORIES: { id: string; label: string; desc: string; icon: LucideIcon; ink: string; type: 'cask' | 'formula' }[] = [
@@ -75,6 +76,7 @@ const isAvailable = (item: BrewItem) => !item.deprecated && !item.disabled;
 
 function Hero({ items }: { items: BrewItem[] }) {
     const [active, setActive] = useState(0);
+    const [direction, setDirection] = useState<1 | -1>(1);
     const [paused, setPaused] = useState(false);
 
     const slides = useMemo(() => {
@@ -86,7 +88,10 @@ function Hero({ items }: { items: BrewItem[] }) {
     useEffect(() => {
         if (paused || total < 2) return;
         if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
-        const t = setInterval(() => setActive((a) => (a + 1) % total), 6000);
+        const t = setInterval(() => {
+            setDirection(1);
+            setActive((a) => (a + 1) % total);
+        }, 6000);
         return () => clearInterval(t);
     }, [paused, total]);
 
@@ -109,10 +114,22 @@ function Hero({ items }: { items: BrewItem[] }) {
         );
     }
 
-    const catId = getCategoryForToken(item, CASK_CATEGORIES);
-    const cat = catId === 'all' ? undefined : CASK_CATEGORIES.find((c) => c.id === catId);
+    const categoryOf = (slide: BrewItem) => {
+        const id = getCategoryForToken(slide, CASK_CATEGORIES);
+        return id === 'all' ? undefined : CASK_CATEGORIES.find((c) => c.id === id);
+    };
+    const cat = categoryOf(item);
     const catStyle = getCategoryStyle(cat?.color ?? 'zinc');
-    const step = (d: number) => setActive((a) => (a + d + total) % total);
+    const step = (d: 1 | -1) => {
+        setDirection(d);
+        setActive((a) => (a + d + total) % total);
+    };
+    const show = (i: number) => {
+        setDirection(i < active ? -1 : 1);
+        setActive(i);
+    };
+    // Applied to elements keyed by slide, so it replays on every change.
+    const slideIn = direction === 1 ? 'motion-safe:animate-slide-next' : 'motion-safe:animate-slide-prev';
 
     return (
         <article
@@ -120,14 +137,27 @@ function Hero({ items }: { items: BrewItem[] }) {
             aria-label={`Featured app: ${item.name}`}
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
-            className={`relative isolate ${wrap} overflow-hidden rounded-[28px] border border-line bg-chip bg-radial-[at_85%_15%] to-chip to-70% transition-transform hover:scale-[1.005] ${FEATURED_TINT[cat?.color ?? 'zinc'] ?? FEATURED_TINT.zinc}`}
+            className={`relative isolate ${wrap} overflow-hidden rounded-[28px] border border-line bg-chip transition-transform hover:scale-[1.005]`}
         >
+            {/* One tint per slide, so the old colour fades out while the new one slides in. */}
+            {slides.map((s, i) => (
+                <div
+                    key={s.token}
+                    aria-hidden="true"
+                    className={cn(
+                        'pointer-events-none absolute -inset-x-8 inset-y-0 -z-20 bg-radial-[at_82%_15%] to-transparent to-70% motion-safe:transition-opacity motion-safe:duration-500',
+                        FEATURED_TINT[categoryOf(s)?.color ?? 'zinc'] ?? FEATURED_TINT.zinc,
+                        i === active ? slideIn : 'opacity-0',
+                    )}
+                />
+            ))}
             {item.homepage && (
                 <img
+                    key={item.token}
                     src={`https://www.google.com/s2/favicons?domain=${encodeURIComponent(item.homepage)}&sz=128`}
                     alt=""
                     aria-hidden="true"
-                    className="pointer-events-none absolute -right-8 -top-8 -z-10 h-[300px] w-[300px] object-contain opacity-30 blur-[70px] saturate-150"
+                    className="pointer-events-none absolute -right-8 -top-8 -z-10 h-[300px] w-[300px] object-contain opacity-30 blur-[70px] saturate-150 motion-safe:animate-glide-left"
                 />
             )}
 
@@ -140,7 +170,7 @@ function Hero({ items }: { items: BrewItem[] }) {
             </div>
 
             <div className="absolute inset-x-0 bottom-0 flex flex-col gap-3 px-4 pb-4">
-                <div className="flex flex-col gap-2.5 px-2">
+                <div key={item.token} className={`flex flex-col gap-2.5 px-2 ${slideIn}`}>
                     <div className="flex flex-wrap gap-2">
                         <span className={`flex h-8 items-center rounded-full px-3 text-[13px] font-semibold ${catStyle.badgeBg} ${catStyle.badgeColor}`}>{cat?.label ?? 'Featured'}</span>
                         {item.package.isFoss && (
@@ -153,10 +183,13 @@ function Hero({ items }: { items: BrewItem[] }) {
                     </h2>
                 </div>
                 <div className="flex items-center gap-3.5 rounded-[20px] border border-line bg-raised/70 px-4 py-3.5 backdrop-blur-xl">
-                    <AppIcon name={item.name} homepage={item.homepage} size={56} blend />
-                    <div className="min-w-0 flex-1">
-                        <StretchLink to={`/cask/${item.token}`} className="block truncate text-[17px] font-bold">{item.name}</StretchLink>
-                        <div className="truncate font-mono text-[13px] text-muted">v{item.version}</div>
+                    {/* The card stays put and only its contents move, so its backdrop blur doesn't flicker. */}
+                    <div key={item.token} className={`flex min-w-0 flex-1 items-center gap-3.5 motion-safe:[animation-delay:80ms] ${slideIn}`}>
+                        <AppIcon name={item.name} homepage={item.homepage} size={56} blend />
+                        <div className="min-w-0 flex-1">
+                            <StretchLink to={`/cask/${item.token}`} className="block truncate text-[17px] font-bold">{item.name}</StretchLink>
+                            <div className="truncate font-mono text-[13px] text-muted">v{item.version}</div>
+                        </div>
                     </div>
                     <ChevronRight size={20} className="text-muted" />
                 </div>
@@ -168,7 +201,7 @@ function Hero({ items }: { items: BrewItem[] }) {
                             role="tab"
                             aria-selected={i === active}
                             aria-label={`Show ${s.name}`}
-                            onClick={() => setActive(i)}
+                            onClick={() => show(i)}
                             className={`h-1.5 cursor-pointer rounded-full border-0 transition-all ${i === active ? 'w-5 bg-ink' : 'w-1.5 bg-ink/25'}`}
                         />
                     ))}
