@@ -101,13 +101,13 @@
   --animate-glide-left: glide-left 700ms ease-in backwards;
 
   @keyframes slide-next {
-    from { opacity: 0; transform: translateX(32px); }
+    from { opacity: 0; transform: translateX(12px); }
   }
   @keyframes slide-prev {
-    from { opacity: 0; transform: translateX(-32px); }
+    from { opacity: 0; transform: translateX(-12px); }
   }
   @keyframes glide-left {
-    from { opacity: 0; transform: translateX(120px); }
+    from { opacity: 0; transform: translateX(40px); }
   }
 }
 
