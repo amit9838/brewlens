@@ -1,7 +1,7 @@
 /**
  * @file useNews.ts
  * React Query wrapper for one news feed. Each feed is its own query, so only the
- * open tab is fetched and a failing source affects only its tab.
+ * open tab is fetched and a failed request affects only its tab.
  */
 import { useQuery } from '@tanstack/react-query';
 import { fetchNews } from '../lib/news';

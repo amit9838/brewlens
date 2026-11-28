@@ -1,16 +1,14 @@
 /**
  * @file news.ts
- * News for the `/news` page: Hacker News (through its Algolia search API) and the
- * Homebrew blog's Atom feed. Both are keyless and CORS-enabled.
+ * News for the `/news` page: Hacker News, through its Algolia search API, which
+ * is keyless and CORS-enabled.
  */
 import type { NewsFeed, NewsItem } from '../types';
 
 const HN_API = 'https://hn.algolia.com/api/v1';
 const HN_DISCUSSION = 'https://news.ycombinator.com/item?id=';
-const BLOG_FEED = 'https://brew.sh/atom.xml';
 
 const HN_LIMIT = 30;
-const BLOG_LIMIT = 20;
 
 /** Title-only, exact-word search, so URLs, typos and "machines" don't match "mac". */
 const TITLE_SEARCH = {
@@ -19,9 +17,7 @@ const TITLE_SEARCH = {
     queryType: 'prefixNone',
 };
 
-type HnFeed = Exclude<NewsFeed, 'homebrew'>;
-
-const HN_QUERIES: Record<HnFeed, { path: 'search' | 'search_by_date'; params: Record<string, string> }> = {
+const HN_QUERIES: Record<NewsFeed, { path: 'search' | 'search_by_date'; params: Record<string, string> }> = {
     macos: {
         path: 'search_by_date',
         params: { ...TITLE_SEARCH, tags: 'story', query: 'macos', numericFilters: 'points>50' },
@@ -55,7 +51,8 @@ function webUrl(value: string | null | undefined): string | undefined {
     }
 }
 
-async function fetchHackerNews(feed: HnFeed, signal?: AbortSignal): Promise<NewsItem[]> {
+/** The stories of one news tab. */
+export async function fetchNews(feed: NewsFeed, signal?: AbortSignal): Promise<NewsItem[]> {
     const { path, params } = HN_QUERIES[feed];
     const query = new URLSearchParams({
         ...params,
@@ -81,31 +78,4 @@ async function fetchHackerNews(feed: HnFeed, signal?: AbortSignal): Promise<News
             author: hit.author,
         }];
     });
-}
-
-/** Release posts are titled with the bare version: "7.0.0" → "Homebrew 7.0.0". */
-function blogTitle(title: string): string {
-    return /^\d+(\.\d+)+$/.test(title) ? `Homebrew ${title}` : title;
-}
-
-async function fetchHomebrewBlog(signal?: AbortSignal): Promise<NewsItem[]> {
-    const res = await fetch(BLOG_FEED, { signal });
-    if (!res.ok) throw new Error(`Failed to load the Homebrew blog (${res.status})`);
-    const xml = new DOMParser().parseFromString(await res.text(), 'application/xml');
-    if (xml.querySelector('parsererror')) throw new Error('The Homebrew blog feed could not be read');
-
-    const items = Array.from(xml.querySelectorAll('entry')).flatMap((entry): NewsItem[] => {
-        const text = (tag: string) => entry.querySelector(`:scope > ${tag}`)?.textContent?.trim() || undefined;
-        const title = text('title');
-        const url = webUrl(entry.querySelector(':scope > link')?.getAttribute('href'));
-        const publishedAt = Date.parse(text('published') ?? text('updated') ?? '');
-        if (!title || !url || Number.isNaN(publishedAt)) return [];
-        return [{ id: url, title: blogTitle(title), url, publishedAt, summary: text('summary') }];
-    });
-    return items.sort((a, b) => b.publishedAt - a.publishedAt).slice(0, BLOG_LIMIT);
-}
-
-/** The items of one news tab. */
-export function fetchNews(feed: NewsFeed, signal?: AbortSignal): Promise<NewsItem[]> {
-    return feed === 'homebrew' ? fetchHomebrewBlog(signal) : fetchHackerNews(feed, signal);
 }

@@ -95,9 +95,9 @@ export interface BrewItem {
 }
 
 /** The tabs of the news page. */
-export type NewsFeed = 'macos' | 'apps' | 'top' | 'homebrew';
+export type NewsFeed = 'macos' | 'apps' | 'top';
 
-/** One story from Hacker News or one post from the Homebrew blog. */
+/** One Hacker News story. */
 export interface NewsItem {
     id: string;
     title: string;
@@ -105,11 +105,8 @@ export interface NewsItem {
     url: string;
     /** Unix time in milliseconds */
     publishedAt: number;
-    /** Hacker News only */
-    discussionUrl?: string;
-    points?: number;
-    comments?: number;
+    discussionUrl: string;
+    points: number;
+    comments: number;
     author?: string;
-    /** Homebrew blog only */
-    summary?: string;
 }

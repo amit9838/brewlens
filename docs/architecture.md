@@ -2,7 +2,7 @@
 
 ## High-Level Architecture
 
-BrewLens is a fully client-side React SPA hosted on GitHub Pages under `/brewlens/`. There is no backend: package data is fetched directly from Homebrew's public API (news from Hacker News and brew.sh) and rendered in the browser. A post-build step prerenders a static HTML file for every route so pages are served with HTTP 200 and are crawlable.
+BrewLens is a fully client-side React SPA hosted on GitHub Pages under `/brewlens/`. There is no backend: package data is fetched directly from Homebrew's public API (news from Hacker News) and rendered in the browser. A post-build step prerenders a static HTML file for every route so pages are served with HTTP 200 and are crawlable.
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
@@ -46,7 +46,7 @@ BrewLens is a fully client-side React SPA hosted on GitHub Pages under `/brewlen
 
 Icons for packages come from Google's favicon service; their colour is sampled through the wsrv.nl image proxy (see `src/lib/iconTone.ts`).
 
-The news page has its own path: `News` → `useNews` → `lib/news.ts`, which reads the Hacker News search API (`hn.algolia.com`) and the Homebrew blog feed (`brew.sh/atom.xml`). News rows use the same favicon service.
+The news page has its own path: `News` → `useNews` → `lib/news.ts`, which reads the Hacker News search API (`hn.algolia.com`). News rows use the same favicon service.
 
 ## Data Flow
 
@@ -58,7 +58,7 @@ The news page has its own path: `News` → `useNews` → `lib/news.ts`, which re
 5. `BrewList` reads type, search and category from the URL search params, filters with `useMemo` on the precomputed `_searchString`, and paginates with `usePagination`.
 6. `AppCard` / `AppRow` / `CompactRow` render each item; the whole card is a link to `/cask/:token` or `/formula/:token`.
 7. Detail pages use `useDetailItem(type)`, which reads the token from the route, fetches `/api/{type}/:token.json` and records the view in recently viewed.
-8. `News` reads the tab from `?tab=` and fetches only that feed through `useNews`; both sources are mapped to `NewsItem`.
+8. `News` reads the tab from `?tab=` and fetches only that feed through `useNews`; stories are mapped to `NewsItem`.
 
 ## State Management
 
@@ -87,7 +87,7 @@ Routes use clean URLs (`BrowserRouter`).
 | `/cask/:token` | `CaskDetail` |
 | `/formula/:token` | `FormulaeDetail` |
 | `/analytics` | `Analytics` |
-| `/news` (`?tab=apps`, `top`, `homebrew`; `?sort=relevance`, `recent`) | `News` |
+| `/news` (`?tab=apps`, `top`; `?sort=relevance`, `recent`) | `News` |
 | `/installation` | `Installation` |
 | `/about` | `About` |
 
@@ -116,7 +116,7 @@ GitHub Pages has no SPA fallback, so three pieces work together:
 
 ## Key Design Decisions
 
-- **No backend** — package data from Homebrew's public API, news from keyless public feeds; no auth, no API keys
+- **No backend** — package data from Homebrew's public API, news from a keyless public API; no auth, no API keys
 - **React Query** — handles caching, deduplication, and stale-while-revalidate
 - **Shareable URLs** — view state on `/all` lives in search params; every package has its own prerendered page
 - **Factory pattern for modals** — `openModal(() => <Component />)` prevents re-render loops from JSX stored in context state

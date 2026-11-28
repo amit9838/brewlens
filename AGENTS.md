@@ -17,7 +17,7 @@ The app lets users:
 - search everything from anywhere with the ⌘K / Ctrl+K palette
 - open a cask or formula detail page: version, description, homepage, install command, download URLs, SHA-256, dependencies, artifacts, install counts, deprecation status, raw JSON
 - see install analytics (30 / 90 / 365 days) for casks and formulae
-- read news: Hacker News stories (macOS, new Mac apps, top stories) and Homebrew blog posts
+- read news: Hacker News stories (macOS, new Mac apps, top stories)
 - bookmark packages and export / import them as a Brewfile
 - follow the Homebrew installation guide for macOS, Linux and WSL
 - switch between light and dark themes
@@ -146,7 +146,7 @@ page/* → ui/*, layout/* → contexts/*, hooks/* → lib/*, data/* → types.ts
 | `/cask/:token` | `CaskDetail` |
 | `/formula/:token` | `FormulaeDetail` |
 | `/analytics` | `Analytics` |
-| `/news` (`?tab=apps`, `top`, `homebrew`; `?sort=relevance`, `recent`) | `News` |
+| `/news` (`?tab=apps`, `top`; `?sort=relevance`, `recent`) | `News` |
 | `/installation` | `Installation` |
 | `/about` | `About` |
 
@@ -324,7 +324,7 @@ The app should feel:
 ## Data Rules
 
 - `formulae.brew.sh` is the only package data source: `/api/cask.json`, `/api/formula.json`, `/api/{cask|formula}/:token.json`, `/api/analytics/...`. It needs no API key; never add one.
-- News (`lib/news.ts`) is the exception, and carries no package data: the Hacker News search API (`hn.algolia.com`) and the Homebrew blog feed (`brew.sh/atom.xml`). Both are keyless and CORS-enabled. Render their text as text, never as HTML, and keep only web links.
+- News (`lib/news.ts`) is the exception, and carries no package data: it reads the Hacker News search API (`hn.algolia.com`), which is keyless and CORS-enabled. Render its text as text, never as HTML, and keep only web links.
 - Screenshots are optional extras (`lib/screenshots.ts`): the iTunes Lookup API first (Mac App Store apps, matched by the bundle IDs in a cask's uninstall / zap stanzas, `kind === 'mac-software'` only), then Flathub (Linux builds; case-insensitive bundle ID, name or reversed-domain match, the last two verified against the cask homepage). Fetch them lazily per item through `useScreenshots`, never for lists, and render nothing when there are none. Both APIs are keyless and CORS-enabled; iTunes is rate-limited (~20 requests/minute).
 - Casks are identified by `token`, formulae by `name`; `normalizeItem` handles this. Install commands are `brew install --cask <token>` / `brew install <name>` through `installCommand`.
 - Open-source detection is `getSourceCodeStatus` (formulae: `license`; casks: a repository homepage on GitHub, GitLab, Bitbucket or Codeberg, or the hand-picked `OPEN_SOURCE_CASKS` in `data/curated.ts`). Extend it there, not in components. To mark a cask whose homepage is its own website, add its token to `OPEN_SOURCE_CASKS`.

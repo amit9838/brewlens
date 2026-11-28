@@ -40,7 +40,7 @@ The normalized representation of any Homebrew package. All page components and c
 | `_searchString` | string | Pre-computed lowercase search index |
 
 ### `NewsFeed` and `NewsItem`
-`NewsFeed` is a tab of the news page (`'macos' | 'apps' | 'top' | 'homebrew'`). `NewsItem` is one Hacker News story or Homebrew blog post: `id`, `title`, `url` and `publishedAt` (milliseconds), plus `discussionUrl`, `points`, `comments` and `author` for Hacker News, or `summary` for the blog.
+`NewsFeed` is a tab of the news page (`'macos' | 'apps' | 'top'`). `NewsItem` is one Hacker News story: `id`, `title`, `url`, `publishedAt` (milliseconds), `discussionUrl`, `points`, `comments` and an optional `author`.
 
 ---
 
@@ -122,9 +122,8 @@ useNews(feed: NewsFeed) // React Query, key ['news', feed], 30 min stale
 ```
 
 - `macos`, `apps` and `top` use the Hacker News search API (`hn.algolia.com`), 30 stories each. `macos` and `apps` match titles only, with a minimum score, newest first; `top` is the front page, in no particular order (the page sorts it)
-- `homebrew` parses the blog's Atom feed (`brew.sh/atom.xml`) with `DOMParser`, newest 20 posts. A bare version title becomes "Homebrew 7.0.0"
 - Only `http:` and `https:` links are kept; a story without an article links to its discussion
-- Each feed is its own query, so only the open tab is fetched and a failing source affects only its tab
+- Each feed is its own query, so only the open tab is fetched and a failed request affects only its tab
 - `timeAgo()` in `lib/format.ts` formats the dates
 
 ---
@@ -284,7 +283,7 @@ Install analytics leaderboard using Homebrew's analytics API.
 
 ## `src/components/page/News.tsx`
 
-The `/news` page: one tab per feed, kept in `?tab=` (macOS is the default). A dropdown before the tabs sorts the loaded stories by Relevance (most points first) or Recent, kept in `?sort=`; without it, Top stories uses Relevance and the other tabs Recent. It is hidden on Homebrew, whose posts have no points. Each row links to the article, with a separate link to the Hacker News discussion. Saved stories stay visible if a refresh fails; with nothing saved, an error and a retry button are shown.
+The `/news` page: one tab per feed, kept in `?tab=` (macOS is the default). A dropdown before the tabs sorts the loaded stories by Relevance (most points first) or Recent, kept in `?sort=`; without it, Top stories uses Relevance and the other tabs Recent. Each row links to the article, with a separate link to the Hacker News discussion. Saved stories stay visible if a refresh fails; with nothing saved, an error and a retry button are shown.
 
 ---
 
