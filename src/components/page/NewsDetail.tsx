@@ -1,6 +1,6 @@
 /**
  * @file NewsDetail.tsx
- * One Hacker News story (`/news/:id`) with its text and comments. Read only:
+ * One Hacker News story (`/stories/:id`) with its text and comments. Read only:
  * voting and replying happen on Hacker News.
  */
 import { useState } from 'react';
@@ -93,7 +93,7 @@ export default function NewsDetail() {
     const { copy, isCopied } = useCopy();
 
     useDocumentMeta({
-        title: story ? `${story.title} | BrewLens` : 'News | BrewLens',
+        title: story ? `${story.title} | BrewLens` : 'Stories | BrewLens',
         description: story
             ? `${plural(story.points, 'point')} and ${plural(story.comments, 'comment')} on Hacker News.`
             : undefined,
@@ -102,7 +102,7 @@ export default function NewsDetail() {
     return (
         <section aria-labelledby={story ? 'story-title' : undefined} className="flex flex-col gap-6">
             <div className="-mt-4 -mb-4 flex items-center justify-between gap-3">
-                <BackButton fallback="/news" fallbackLabel="Back to News" />
+                <BackButton fallback="/stories" fallbackLabel="Back to Stories" />
                 <IconButton aria-label="Copy link to this page" title="Copy link" onClick={() => copy(window.location.href, 'link')}>
                     {isCopied('link') ? <Check size={18} /> : <Share size={18} />}
                 </IconButton>
@@ -119,7 +119,7 @@ export default function NewsDetail() {
                     icon={<Newspaper size={24} />}
                     title="Story not found"
                     text="It may have been removed from Hacker News."
-                    action={<PillLink to="/news" variant="dark">Browse the news</PillLink>}
+                    action={<PillLink to="/stories" variant="dark">Browse stories</PillLink>}
                 />
             ) : error ? (
                 <div className="flex flex-col items-center">

@@ -21,7 +21,7 @@ const NAV = [
     { to: '/all', label: 'Explore', icon: Compass },
     { to: '/analytics', label: 'Charts', icon: BarChart3 },
     // Wraps the header onto two rows below `lg`; the sidebar still lists it there.
-    { to: '/news', label: 'News', icon: Newspaper, className: 'max-lg:hidden' },
+    { to: '/stories', label: 'Stories', icon: Newspaper, className: 'max-lg:hidden' },
 ];
 
 interface HeaderProps {

@@ -94,7 +94,7 @@ export interface BrewItem {
     _searchString: string;
 }
 
-/** The tabs of the news page. */
+/** The tabs of the Stories page. */
 export type NewsFeed = 'macos' | 'apps' | 'top';
 
 /** One Hacker News story. */
@@ -122,7 +122,7 @@ export interface NewsComment {
     replies: NewsComment[];
 }
 
-/** A story with its discussion, for the news detail page. */
+/** A story with its discussion, for the story detail page. */
 export interface NewsStory extends NewsItem {
     /** Body of a text post, as Hacker News HTML */
     html?: string;

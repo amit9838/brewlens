@@ -17,12 +17,12 @@ The app lets users:
 - search everything from anywhere with the ⌘K / Ctrl+K palette
 - open a cask or formula detail page: version, description, homepage, install command, download URLs, SHA-256, dependencies, artifacts, install counts, deprecation status, raw JSON
 - see install analytics (30 / 90 / 365 days) for casks and formulae
-- read news: Hacker News stories (top, new Mac apps, macOS) and their comments
+- read stories: Hacker News stories (top, new Mac apps, macOS) and their comments
 - bookmark packages and export / import them as a Brewfile
 - follow the Homebrew installation guide for macOS, Linux and WSL
 - switch between light and dark themes
 
-All package data comes from the public Homebrew API at [formulae.brew.sh](https://formulae.brew.sh/docs/api/); only the news page reads other sources. There is no account and no backend of our own.
+All package data comes from the public Homebrew API at [formulae.brew.sh](https://formulae.brew.sh/docs/api/); only the Stories pages read other sources. There is no account and no backend of our own.
 
 ---
 
@@ -132,7 +132,7 @@ docs/                      architecture.md, modules.md, screenshots/
 page/* → ui/*, layout/* → contexts/*, hooks/* → lib/*, data/* → types.ts
 ```
 
-- Components never call `fetch` directly. Use `useBrewData` (packages), `useAnalytics` (analytics) or `useNews` / `useNewsStory` (news), or add a hook in `src/hooks/` that wraps `useQuery`.
+- Components never call `fetch` directly. Use `useBrewData` (packages), `useAnalytics` (analytics) or `useNews` / `useNewsStory` (stories), or add a hook in `src/hooks/` that wraps `useQuery`.
 - Raw API objects become `BrewItem` only through `normalizeItem()` in `lib/utils.ts`. Read normalized fields; reach into `item.raw` (`RawBrewData`) only for detail-page fields that aren't normalized. `raw` is only set on single-package fetches; list items don't carry it.
 - `lib/` and `data/` are plain TypeScript: no React, no JSX.
 - API URLs are built in one place per area (`lib/utils.ts`, `lib/news.ts`, `hooks/useAnalytics.ts`, `DetailParts.tsx`). Don't scatter new inline URLs.
@@ -146,8 +146,8 @@ page/* → ui/*, layout/* → contexts/*, hooks/* → lib/*, data/* → types.ts
 | `/cask/:token` | `CaskDetail` |
 | `/formula/:token` | `FormulaeDetail` |
 | `/analytics` | `Analytics` |
-| `/news` (`?tab=apps`, `macos`; `?sort=relevance`, `recent`) | `News` |
-| `/news/:id` | `NewsDetail` |
+| `/stories` (`?tab=apps`, `macos`; `?sort=relevance`, `recent`) | `News` |
+| `/stories/:id` | `NewsDetail` |
 | `/installation` | `Installation` |
 | `/about` | `About` |
 
@@ -258,7 +258,7 @@ Do not approximate. Do not simplify unless explicitly asked.
 
 ### Loading, empty and error states
 
-- Lists show skeletons while loading (`SkeletonGrid`, `CompactRowSkeleton`), detail pages `SkeletonDetails` / `DetailFallback`, news stories `SkeletonStory`. No full-page spinners.
+- Lists show skeletons while loading (`SkeletonGrid`, `CompactRowSkeleton`), detail pages `SkeletonDetails` / `DetailFallback`, story pages `SkeletonStory`. No full-page spinners.
 - API failures render `ErrorState` (`page/Error.tsx`); empty results render `EmptyState` with a way out (clear search, reset filters).
 
 ---
@@ -289,8 +289,8 @@ The app should feel:
 
 | State | Where |
 | --- | --- |
-| Server data | React Query (`useBrewData`, `useAnalytics`, `useNews`); defaults in `App.tsx`: 10-minute `staleTime`, no refetch on focus (analytics: 1 h, news: 30 min, one story: 5 min, not persisted). Lists, analytics and news persist to IndexedDB (`lib/queryPersister.ts`); bump `CACHE_VERSION` when their shape changes |
-| Shareable view state (type, search, category, news tab and sort) | URL search params (`useSearchParams`) |
+| Server data | React Query (`useBrewData`, `useAnalytics`, `useNews`); defaults in `App.tsx`: 10-minute `staleTime`, no refetch on focus (analytics: 1 h, story lists: 30 min, one story: 5 min, not persisted). Lists, analytics and story lists persist to IndexedDB (`lib/queryPersister.ts`); bump `CACHE_VERSION` when their shape changes |
+| Shareable view state (type, search, category, stories tab and sort) | URL search params (`useSearchParams`) |
 | Explore filters, view mode, fonts toggle, Discover tabs and Editor's Picks page | `useStorage` (sessionStorage) |
 | Bookmarks, recently viewed, theme, current page, recent curated draws | localStorage through their context / hook (`brewlens_curated_last` in `data/curated.ts`) |
 | Modal content | `ModalContext` |
@@ -327,7 +327,7 @@ The app should feel:
 ## Data Rules
 
 - `formulae.brew.sh` is the only package data source: `/api/cask.json`, `/api/formula.json`, `/api/{cask|formula}/:token.json`, `/api/analytics/...`. It needs no API key; never add one.
-- News (`lib/news.ts`) is the exception, and carries no package data: stories and comments come from the Hacker News search API (`hn.algolia.com`, 10,000 requests per hour per IP), and the order of comments from the official API (`hacker-news.firebaseio.com`). Both are keyless and CORS-enabled. Render titles as text, and comment HTML only through `HnText`, never with `dangerouslySetInnerHTML`. Keep only web links.
+- Stories (`lib/news.ts`) are the exception, and carry no package data: stories and comments come from the Hacker News search API (`hn.algolia.com`, 10,000 requests per hour per IP), and the order of comments from the official API (`hacker-news.firebaseio.com`). Both are keyless and CORS-enabled. Render titles as text, and comment HTML only through `HnText`, never with `dangerouslySetInnerHTML`. Keep only web links.
 - Screenshots are optional extras (`lib/screenshots.ts`): the iTunes Lookup API first (Mac App Store apps, matched by the bundle IDs in a cask's uninstall / zap stanzas, `kind === 'mac-software'` only), then Flathub (Linux builds; case-insensitive bundle ID, name or reversed-domain match, the last two verified against the cask homepage). Fetch them lazily per item through `useScreenshots`, never for lists, and render nothing when there are none. Both APIs are keyless and CORS-enabled; iTunes is rate-limited (~20 requests/minute).
 - Casks are identified by `token`, formulae by `name`; `normalizeItem` handles this. Install commands are `brew install --cask <token>` / `brew install <name>` through `installCommand`.
 - Open-source detection is `getSourceCodeStatus` (formulae: `license`; casks: a repository homepage on GitHub, GitLab, Bitbucket or Codeberg, or the hand-picked `OPEN_SOURCE_CASKS` in `data/curated.ts`). Extend it there, not in components. To mark a cask whose homepage is its own website, add its token to `OPEN_SOURCE_CASKS`.

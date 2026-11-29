@@ -24,7 +24,7 @@ const PAGES: { label: string; to: string; icon: LucideIcon; end?: boolean }[] = 
     { label: 'Discover', to: '/', icon: Home, end: true },
     { label: 'Explore', to: '/all', icon: Compass },
     { label: 'Charts', to: '/analytics', icon: BarChart3 },
-    { label: 'News', to: '/news', icon: Newspaper },
+    { label: 'Stories', to: '/stories', icon: Newspaper },
     { label: 'About', to: '/about', icon: Info },
 ];
 

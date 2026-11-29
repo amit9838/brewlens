@@ -41,7 +41,7 @@ const NAV_LINKS = `
         <li>${link("all?type=formula", "Browse all Homebrew formulae")}</li>
         <li>${link("installation", "How to install Homebrew")}</li>
         <li>${link("analytics", "Homebrew install analytics")}</li>
-        <li>${link("news", "macOS news")}</li>
+        <li>${link("stories", "Hacker News stories")}</li>
         <li>${link("about", "About BrewLens")}</li>
       </ul>`;
 
@@ -90,12 +90,12 @@ const STATIC_PAGES = [
       <p>The most-installed Homebrew casks and formulae ranked by install counts over the last 30, 90 or 365 days, powered by official Homebrew analytics from formulae.brew.sh.</p>`,
   },
   {
-    route: "news",
-    title: "macOS News | BrewLens",
+    route: "stories",
+    title: "Hacker News Stories | BrewLens",
     description:
-      "Hacker News top stories, macOS news and new Mac apps from Show HN.",
+      "Hacker News top stories, new Mac apps from Show HN and stories about macOS.",
     body: `
-      <h1>macOS news</h1>
+      <h1>Hacker News stories</h1>
       <p>Hacker News stories about macOS, new Mac apps from Show HN, and the Hacker News front page.</p>`,
   },
   {

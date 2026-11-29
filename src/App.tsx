@@ -57,8 +57,8 @@ function Shell() {
                         <Route path="/formula/:token" element={<FormulaeDetail />} />
                         <Route path="/about" element={<About />} />
                         <Route path="/analytics" element={<Analytics />} />
-                        <Route path="/news" element={<News />} />
-                        <Route path="/news/:id" element={<NewsDetail />} />
+                        <Route path="/stories" element={<News />} />
+                        <Route path="/stories/:id" element={<NewsDetail />} />
                     </Routes>
                 </main>
             </div>

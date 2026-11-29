@@ -1,6 +1,6 @@
 /**
  * @file SkeletonStory.tsx
- * Placeholder for the news detail page, shaped like it: the story card, the
+ * Placeholder for the story detail page, shaped like it: the story card, the
  * comment count and a few threads with replies, so nothing jumps when it loads.
  */
 import { cn } from '../../lib/utils';

@@ -1,6 +1,6 @@
 /**
  * @file news.ts
- * News for the `/news` pages, from Hacker News. Stories and comments come from its
+ * Data for the `/stories` pages, from Hacker News. Stories and comments come from its
  * Algolia search API; the official API only supplies the order of the comments.
  * Both are keyless and CORS-enabled.
  */

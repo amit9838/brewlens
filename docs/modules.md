@@ -40,7 +40,7 @@ The normalized representation of any Homebrew package. All page components and c
 | `_searchString` | string | Pre-computed lowercase search index |
 
 ### `NewsFeed` and `NewsItem`
-`NewsFeed` is a tab of the news page (`'macos' | 'apps' | 'top'`). `NewsItem` is one Hacker News story: `id`, `title`, `url`, `publishedAt` (milliseconds), `discussionUrl`, `points`, `comments` and an optional `author`.
+`NewsFeed` is a tab of the Stories page (`'macos' | 'apps' | 'top'`). `NewsItem` is one Hacker News story: `id`, `title`, `url`, `publishedAt` (milliseconds), `discussionUrl`, `points`, `comments` and an optional `author`.
 
 ### `NewsStory` and `NewsComment`
 `NewsStory` is a `NewsItem` with the text of a text post (`html`) and its `thread`. A `NewsComment` has `id`, `author`, `publishedAt`, `html` (empty when deleted) and `replies`.
@@ -110,7 +110,7 @@ A few packages by token, for Discover's featured carousel and Editor's Picks.
 
 Persists part of the React Query cache to IndexedDB (`idb-keyval`, key `brewlens_query_cache`) through `PersistQueryClientProvider` in `App.tsx`.
 
-- Saves only successful full lists (`['brew', type]`), analytics, screenshot lookups and news; detail fetches and GitHub stars stay in memory
+- Saves only successful full lists (`['brew', type]`), analytics, screenshot lookups and story lists; detail fetches and GitHub stars stay in memory
 - `CACHE_MAX_AGE` (7 days): older data is discarded. The QueryClient's `gcTime` uses the same value, so a list isn't dropped from memory, and then from IndexedDB, while the tab is open
 - `CACHE_VERSION`: bump it when `BrewItem`, `normalizeItem`, `AnalyticsData` or `NewsItem` change shape, so old saved data is thrown away
 - If IndexedDB is unavailable, saves fail silently and the app works as before
@@ -221,7 +221,7 @@ Small design-system primitives used on every page: `Chip`, `Segmented` (pill tab
 
 ## `src/components/ui/Dropdown.tsx`
 
-Ghost `PillButton` that opens a listbox to pick one value, used for the news sort order and, on phones, the news feed. Props: `value`, `onChange`, `options` (`value`, `label`, optional `description`), `label` (accessible name), `icon`, `className`, `menuClassName`. Arrows, Home and End move; Enter or Space picks; Escape, Tab or a press outside closes. The menu opens under the button, aligned to its left edge unless `menuClassName` says otherwise.
+Ghost `PillButton` that opens a listbox to pick one value, used for the story sort order and, on phones, the story feed. Props: `value`, `onChange`, `options` (`value`, `label`, optional `description`), `label` (accessible name), `icon`, `className`, `menuClassName`. Arrows, Home and End move; Enter or Space picks; Escape, Tab or a press outside closes. The menu opens under the button, aligned to its left edge unless `menuClassName` says otherwise.
 
 ---
 
@@ -302,13 +302,13 @@ Install analytics leaderboard using Homebrew's analytics API.
 
 ## `src/components/page/News.tsx`
 
-The `/news` page: one tab per feed, kept in `?tab=` (Top Stories is the default). Below `sm` the tabs are a `Dropdown`. A dropdown before the tabs sorts the loaded stories by Relevance (most points first) or Recent, kept in `?sort=`; without it, Top Stories uses Relevance and the other tabs Recent. Each row links to the story's detail page. Saved stories stay visible if a refresh fails; with nothing saved, an error and a retry button are shown.
+The `/stories` page: one tab per feed, kept in `?tab=` (Top Stories is the default). Below `sm` the tabs are a `Dropdown`. A dropdown before the tabs sorts the loaded stories by Relevance (most points first) or Recent, kept in `?sort=`; without it, Top Stories uses Relevance and the other tabs Recent. Each row links to the story's detail page. Saved stories stay visible if a refresh fails; with nothing saved, an error and a retry button are shown.
 
 ---
 
 ## `src/components/page/NewsDetail.tsx`
 
-The `/news/:id` page: story card (**Read article**, **Open on Hacker News**), the text of a text post, and comments, 20 top-level threads at a time. `SkeletonStory` is its loading state. Read only.
+The `/stories/:id` page: story card (**Read article**, **Open on Hacker News**), the text of a text post, and comments, 20 top-level threads at a time. `SkeletonStory` is its loading state. Read only.
 
 ## `src/components/ui/CommentThread.tsx`
 

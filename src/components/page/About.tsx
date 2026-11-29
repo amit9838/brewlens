@@ -12,7 +12,7 @@ const FACTS = [
 ];
 
 const FEATURES = [
-    { icon: Download, title: 'Live Homebrew data', text: 'Packages, versions and install analytics come straight from the official Homebrew API at formulae.brew.sh. News comes from Hacker News.' },
+    { icon: Download, title: 'Live Homebrew data', text: 'Packages, versions and install analytics come straight from the official Homebrew API at formulae.brew.sh. Stories come from Hacker News.' },
     { icon: Copy, title: 'Copy, paste, install', text: 'Every cask and formula page gives you the exact brew command, plus homepage, source and checksum.' },
     { icon: Bookmark, title: 'Yours, in the browser', text: 'Bookmarks and recently viewed apps are saved in your browser. No account needed.' },
 ];

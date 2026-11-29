@@ -41,7 +41,7 @@ function NewsRow({ item }: { item: NewsItem }) {
             <AppIcon name={hostName(item.url)} homepage={new URL(item.url).origin} size={44} />
             <div className="flex min-w-0 flex-1 flex-col gap-1.5">
                 <Link
-                    to={`/news/${item.id}`}
+                    to={`/stories/${item.id}`}
                     className="text-ink no-underline after:absolute after:inset-0 after:content-[''] hover:text-ink"
                 >
                     <span className="line-clamp-2 text-base font-bold break-words">{item.title}</span>
@@ -61,7 +61,7 @@ function NewsRow({ item }: { item: NewsItem }) {
 }
 
 const NewsSkeleton = () => (
-    <div role="status" aria-label="Loading news">
+    <div role="status" aria-label="Loading stories">
         {Array.from({ length: 8 }).map((_, i) => <div key={i} className="m-3 h-16 animate-pulse rounded-2xl bg-chip" />)}
     </div>
 );
@@ -71,8 +71,8 @@ export default function News() {
     const feed = TABS.find((t) => t.value === params.get('tab'))?.value ?? 'top';
 
     useDocumentMeta({
-        title: 'macOS News | BrewLens',
-        description: 'Hacker News top stories, macOS news and new Mac apps from Show HN.',
+        title: 'Hacker News Stories | BrewLens',
+        description: 'Hacker News top stories, new Mac apps from Show HN and stories about macOS.',
     });
 
     // The front page reads best by points; the other feeds by date.
@@ -96,16 +96,16 @@ export default function News() {
     const hasItems = items.length > 0;
 
     return (
-        <section aria-labelledby="news-title" className="flex flex-col gap-6">
+        <section aria-labelledby="stories-title" className="flex flex-col gap-6">
             <SectionHead
                 level={1}
-                id="news-title"
-                title="News"
+                id="stories-title"
+                title="Stories"
                 action={
                     <div className="flex max-w-full flex-wrap items-center gap-2 max-sm:w-full max-sm:justify-between">
                         {/* On phones the tabs become a dropdown, with the sort order across from it. */}
                         <Dropdown
-                            label="News feed" value={feed} onChange={setFeed} options={TABS} className="sm:hidden"
+                            label="Story feed" value={feed} onChange={setFeed} options={TABS} className="sm:hidden"
                             icon={<Newspaper size={16} aria-hidden="true" className="text-muted" />}
                         />
                         <Dropdown
@@ -113,7 +113,7 @@ export default function News() {
                             icon={<ArrowUpDown size={16} aria-hidden="true" className="text-muted" />}
                             menuClassName="max-sm:right-0 max-sm:left-auto"
                         />
-                        <Segmented size="lg" label="News feed" value={feed} onChange={setFeed} options={TABS} className="max-sm:hidden" />
+                        <Segmented size="lg" label="Story feed" value={feed} onChange={setFeed} options={TABS} className="max-sm:hidden" />
                     </div>
                 }
             />
