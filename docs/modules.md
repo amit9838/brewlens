@@ -202,7 +202,7 @@ Small design-system primitives used on every page: `Chip`, `Segmented` (pill tab
 
 ## `src/components/ui/Dropdown.tsx`
 
-Ghost `PillButton` that opens a listbox to pick one value, used for the news sort order. Props: `value`, `onChange`, `options` (`value`, `label`, optional `description`), `label` (accessible name), `icon`, `className`. Arrows, Home and End move; Enter or Space picks; Escape, Tab or a press outside closes. The menu opens under the button, aligned to its left edge.
+Ghost `PillButton` that opens a listbox to pick one value, used for the news sort order and, on phones, the news feed. Props: `value`, `onChange`, `options` (`value`, `label`, optional `description`), `label` (accessible name), `icon`, `className`, `menuClassName`. Arrows, Home and End move; Enter or Space picks; Escape, Tab or a press outside closes. The menu opens under the button, aligned to its left edge unless `menuClassName` says otherwise.
 
 ---
 
@@ -283,7 +283,7 @@ Install analytics leaderboard using Homebrew's analytics API.
 
 ## `src/components/page/News.tsx`
 
-The `/news` page: one tab per feed, kept in `?tab=` (Top Stories is the default). A dropdown before the tabs sorts the loaded stories by Relevance (most points first) or Recent, kept in `?sort=`; without it, Top stories uses Relevance and the other tabs Recent. Each row links to the story's detail page. Saved stories stay visible if a refresh fails; with nothing saved, an error and a retry button are shown.
+The `/news` page: one tab per feed, kept in `?tab=` (Top Stories is the default). Below `sm` the tabs are a `Dropdown`. A dropdown before the tabs sorts the loaded stories by Relevance (most points first) or Recent, kept in `?sort=`; without it, Top stories uses Relevance and the other tabs Recent. Each row links to the story's detail page. Saved stories stay visible if a refresh fails; with nothing saved, an error and a retry button are shown.
 
 ---
 

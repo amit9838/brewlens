@@ -18,9 +18,11 @@ interface DropdownProps<T extends string> {
     /** Shown before the selected label */
     icon?: ReactNode;
     className?: string;
+    /** The menu opens aligned to the button's left edge; override it for a button on the right. */
+    menuClassName?: string;
 }
 
-export function Dropdown<T extends string>({ value, onChange, options, label, icon, className }: DropdownProps<T>) {
+export function Dropdown<T extends string>({ value, onChange, options, label, icon, className, menuClassName }: DropdownProps<T>) {
     const [open, setOpen] = useState(false);
     const rootRef = useRef<HTMLDivElement>(null);
     const buttonRef = useRef<HTMLButtonElement>(null);
@@ -99,7 +101,10 @@ export function Dropdown<T extends string>({ value, onChange, options, label, ic
                     role="listbox"
                     aria-label={label}
                     onKeyDown={onListKeyDown}
-                    className="absolute top-full left-0 z-20 m-0 mt-2 flex w-60 list-none flex-col gap-0.5 rounded-[20px] border border-line bg-raised p-1.5 shadow-pop"
+                    className={cn(
+                        'absolute top-full left-0 z-20 m-0 mt-2 flex w-60 list-none flex-col gap-0.5 rounded-[20px] border border-line bg-raised p-1.5 shadow-pop',
+                        menuClassName,
+                    )}
                 >
                     {options.map((o) => {
                         const active = o.value === value;

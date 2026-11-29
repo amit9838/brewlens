@@ -102,16 +102,18 @@ export default function News() {
                 id="news-title"
                 title="News"
                 action={
-                    <div className="flex max-w-full flex-wrap items-center gap-2 max-sm:w-full">
+                    <div className="flex max-w-full flex-wrap items-center gap-2 max-sm:w-full max-sm:justify-between">
+                        {/* On phones the tabs become a dropdown, with the sort order across from it. */}
+                        <Dropdown
+                            label="News feed" value={feed} onChange={setFeed} options={TABS} className="sm:hidden"
+                            icon={<Newspaper size={16} aria-hidden="true" className="text-muted" />}
+                        />
                         <Dropdown
                             label="Sort stories" value={sort} onChange={(v) => updateParam('sort', v)} options={SORTS}
                             icon={<ArrowUpDown size={16} aria-hidden="true" className="text-muted" />}
+                            menuClassName="max-sm:right-0 max-sm:left-auto"
                         />
-                        <Segmented
-                            size="lg" label="News feed" value={feed} onChange={setFeed} options={TABS}
-                            // Tighter, full-width tabs on phones; scrolls if they don't fit.
-                            className="no-scrollbar max-w-full overflow-x-auto max-sm:w-full max-sm:[&>button]:flex-auto max-sm:[&>button]:px-2 max-sm:[&>button]:text-[13px]"
-                        />
+                        <Segmented size="lg" label="News feed" value={feed} onChange={setFeed} options={TABS} className="max-sm:hidden" />
                     </div>
                 }
             />
