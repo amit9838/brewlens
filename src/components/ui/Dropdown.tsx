@@ -1,6 +1,6 @@
 /**
  * @file Dropdown.tsx
- * Ghost pill button that opens a menu to pick one value, with an optional line of help
+ * Pill button (ghost by default) that opens a menu to pick one value, with an optional line of help
  * under each option. Follows the listbox keyboard pattern: arrows, Home and End
  * move, Enter or Space picks, Escape or Tab closes.
  */
@@ -18,11 +18,13 @@ interface DropdownProps<T extends string> {
     /** Shown before the selected label */
     icon?: ReactNode;
     className?: string;
+    /** `outline` is the secondary button, for a dropdown that is a main control */
+    variant?: 'ghost' | 'outline';
     /** The menu opens aligned to the button's left edge; override it for a button on the right. */
     menuClassName?: string;
 }
 
-export function Dropdown<T extends string>({ value, onChange, options, label, icon, className, menuClassName }: DropdownProps<T>) {
+export function Dropdown<T extends string>({ value, onChange, options, label, icon, className, variant = 'ghost', menuClassName }: DropdownProps<T>) {
     const [open, setOpen] = useState(false);
     const rootRef = useRef<HTMLDivElement>(null);
     const buttonRef = useRef<HTMLButtonElement>(null);
@@ -76,7 +78,7 @@ export function Dropdown<T extends string>({ value, onChange, options, label, ic
         <div ref={rootRef} className={cn('relative', className)}>
             <PillButton
                 ref={buttonRef}
-                variant="ghost"
+                variant={variant}
                 aria-haspopup="listbox"
                 aria-expanded={open}
                 aria-controls={open ? listId : undefined}
@@ -87,7 +89,7 @@ export function Dropdown<T extends string>({ value, onChange, options, label, ic
                     e.preventDefault();
                     setOpen(true);
                 }}
-                className={cn('px-4', open && 'bg-chip')}
+                className={cn('px-4', open && (variant === 'ghost' ? 'bg-chip' : 'bg-surface'))}
             >
                 {icon}
                 {selected?.label}

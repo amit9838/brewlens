@@ -105,7 +105,7 @@ export default function News() {
     const hasItems = items.length > 0;
 
     return (
-        <section aria-labelledby="stories-title" className="flex flex-col gap-6">
+        <section aria-labelledby="stories-title" className="-mt-6 flex flex-col gap-6">
             <SectionHead
                 level={1}
                 id="stories-title"
@@ -114,7 +114,7 @@ export default function News() {
                     <div className="flex max-w-full flex-wrap items-center gap-2 max-sm:w-full max-sm:justify-between">
                         {/* On phones the tabs become a dropdown, with the sort order across from it. */}
                         <Dropdown
-                            label="Story feed" value={feed} onChange={setFeed} options={TABS} className="sm:hidden"
+                            label="Story feed" value={feed} onChange={setFeed} options={TABS} className="sm:hidden" variant="outline"
                             icon={<Newspaper size={16} aria-hidden="true" className="text-muted" />}
                         />
                         {canSort && (

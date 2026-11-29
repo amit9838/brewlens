@@ -221,7 +221,7 @@ Small design-system primitives used on every page: `Chip`, `Segmented` (pill tab
 
 ## `src/components/ui/Dropdown.tsx`
 
-Ghost `PillButton` that opens a listbox to pick one value, used for the story sort order and, on phones, the story feed. Props: `value`, `onChange`, `options` (`value`, `label`, optional `description`), `label` (accessible name), `icon`, `className`, `menuClassName`. Arrows, Home and End move; Enter or Space picks; Escape, Tab or a press outside closes. The menu opens under the button, aligned to its left edge unless `menuClassName` says otherwise.
+`PillButton` (`ghost` by default, or `outline`) that opens a listbox to pick one value, used for the story sort order and, on phones, the story feed. Props: `value`, `onChange`, `options` (`value`, `label`, optional `description`), `label` (accessible name), `icon`, `className`, `variant`, `menuClassName`. Arrows, Home and End move; Enter or Space picks; Escape, Tab or a press outside closes. The menu opens under the button, aligned to its left edge unless `menuClassName` says otherwise.
 
 ---
 
