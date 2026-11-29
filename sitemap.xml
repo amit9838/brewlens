@@ -4,6 +4,7 @@
   <url><loc>https://amit9838.github.io/brewlens/installation</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/all</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/analytics</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/stories</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/about</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/0-ad</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/010-editor</loc></url>
@@ -90,7 +91,6 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/aegisub</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/aerial</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/aerial@beta</loc></url>
-  <url><loc>https://amit9838.github.io/brewlens/cask/aexol-remote-mouse</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/affine</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/affinity</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/affinity-designer</loc></url>
@@ -148,6 +148,7 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/alfaview</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/alfred</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/alfred@4</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/alfred@5</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/alfred@prerelease</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/algoapp</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/algodoo</loc></url>
@@ -211,6 +212,7 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/anki</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/annotate</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/anomaly-hex</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/anomaly-spaceman</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/another-redis-desktop-manager</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/antconc</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/antigravity</loc></url>
@@ -268,13 +270,13 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/arc</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/arcbox</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/archaeology</loc></url>
-  <url><loc>https://amit9838.github.io/brewlens/cask/archi</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/archipelago</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/archiver-app</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/archivewebpage</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/archy</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/arctic</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/arctype</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/ardia</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/arduino-ide</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/arduino-ide@nightly</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/ares-emulator</loc></url>
@@ -409,7 +411,6 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/battery</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/battery-buddy</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/battle-net</loc></url>
-  <url><loc>https://amit9838.github.io/brewlens/cask/battlescribe</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/bazecor</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/bb</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/bbackupp</loc></url>
@@ -493,6 +494,7 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/blackhole-2ch</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/blackhole-64ch</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/blankie</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/blave</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/blender</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/blender-benchmark</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/blender@lts</loc></url>
@@ -515,6 +517,7 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/bloodhound</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/bloom</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/bloop</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/bloopemail</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/blu-ray-player</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/blu-ray-player-pro</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/bluebubbles</loc></url>
@@ -607,6 +610,7 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/butterkit</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/buzz</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/bwana</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/byos</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/bytemail</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/bzflag</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/c0re100-qbittorrent</loc></url>
@@ -692,6 +696,7 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/chalk</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/changes</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/channel-works</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/chapar</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/charles</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/charles@4</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/charmstone</loc></url>
@@ -794,6 +799,7 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/clion@eap</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/clip-studio-paint</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/clipaste</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/clipboard-remote</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/clipbook</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/clipgrab</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/clips-ide</loc></url>
@@ -841,6 +847,7 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/codekit</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/codelite</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/codeql</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/codeql-bundle</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/coderabbit</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/coderunner</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/codeship-jet</loc></url>
@@ -1055,7 +1062,6 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/deltachat</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/deltawalker</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/deluge</loc></url>
-  <url><loc>https://amit9838.github.io/brewlens/cask/denemo</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/descript</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/designcraft</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/deskpad</loc></url>
@@ -1087,7 +1093,6 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/devtunnel</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/devutils</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/dexed</loc></url>
-  <url><loc>https://amit9838.github.io/brewlens/cask/dfcf</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/dfu-blaster-pro</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/dhs</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/diagnostics</loc></url>
@@ -1099,6 +1104,7 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/digiexam</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/digikam</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/digital</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/dimble</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/dingtalk</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/dintch</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/direqual</loc></url>
@@ -1171,6 +1177,7 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/dotnet-runtime</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/dotnet-runtime@preview</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/dotnet-sdk</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/dotnet-sdk@10</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/dotnet-sdk@8</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/dotnet-sdk@9</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/dotnet-sdk@preview</loc></url>
@@ -1467,7 +1474,6 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/firefly-shimmer</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/firefox</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/firefox@beta</loc></url>
-  <url><loc>https://amit9838.github.io/brewlens/cask/firefox@cn</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/firefox@developer-edition</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/firefox@esr</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/firefox@nightly</loc></url>
@@ -1485,6 +1491,7 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/flashspace</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/fldigi</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/fleet</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/fleet-desktop</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/flexoptix</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/flic</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/flick</loc></url>
@@ -1977,6 +1984,7 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/font-chokokutai</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/font-chomsky</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/font-chonburi</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/font-chunkfive</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/font-church-slavonic</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/font-cica</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/font-cica-without-emoji</loc></url>
@@ -2096,6 +2104,7 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/font-didact-gothic</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/font-digital-numbers</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/font-digohweli-old-do</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/font-dinish</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/font-diphylleia</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/font-diplomata</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/font-diplomata-sc</loc></url>
@@ -2771,6 +2780,7 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/font-love-ya-like-a-sister</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/font-loved-by-the-king</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/font-lovers-quarrel</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/font-lucide</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/font-luciole</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/font-luckiest-guy</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/font-luculent</loc></url>
@@ -2784,8 +2794,6 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/font-lxgw-bright</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/font-lxgw-bright-gb</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/font-lxgw-bright-tc</loc></url>
-  <url><loc>https://amit9838.github.io/brewlens/cask/font-lxgw-fasmartgothic</loc></url>
-  <url><loc>https://amit9838.github.io/brewlens/cask/font-lxgw-heartserif</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/font-lxgw-marker-gothic</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/font-lxgw-neoxihei</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/font-lxgw-neozhisong</loc></url>
@@ -4232,6 +4240,7 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/fx-cast-bridge</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/fxfactory</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/galaxybudsclient</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/gallery-remote</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/gama-jdk</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/gama-platform</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/gamehub</loc></url>
@@ -4505,6 +4514,7 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/hoppscotch</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/hoppscotch-selfhost</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/hoptodesk</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/hora-calendar</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/horos</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/hostsx</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/hot</loc></url>
@@ -4532,8 +4542,10 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/hyperbackupexplorer</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/hyper@canary</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/hyperconnect</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/hyperframes</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/hyperkey</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/hyperwhisper</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/hyprmac</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/hytale</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/i1profiler</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/ia-markdown-dictionary</loc></url>
@@ -4617,6 +4629,7 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/inssider</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/insta360-link-controller</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/insta360-studio</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/insta360-wave-controller</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/install-disk-creator</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/instantview</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/instatus-out</loc></url>
@@ -4627,7 +4640,6 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/intellij-idea-ce</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/intellij-idea-oss</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/intellij-idea@eap</loc></url>
-  <url><loc>https://amit9838.github.io/brewlens/cask/interact-scratchpad</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/internxt-drive</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/intiface-central</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/intune-company-portal</loc></url>
@@ -4717,6 +4729,7 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/jedit</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/jedit-omega</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/jellybeansoup-netflix</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/jellybox</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/jellyfin</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/jellyfin-media-player</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/jet-pilot</loc></url>
@@ -4734,7 +4747,6 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/jitsi</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/jitsi-meet</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/jlcone</loc></url>
-  <url><loc>https://amit9838.github.io/brewlens/cask/jlutil</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/jollysfastvnc</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/joplin</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/jordanbaird-ice</loc></url>
@@ -4895,6 +4907,7 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/label-live</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/labplot</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/labymod</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/ladybird</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/lagrange</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/landrop</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/langdock</loc></url>
@@ -4902,6 +4915,7 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/langgraph-studio</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/languagetool-desktop</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/lantern</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/lap</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/lapce</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/laravel-kit</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/lark</loc></url>
@@ -4913,11 +4927,13 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/latest</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/latexdraw</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/latexit</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/lattice</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/launchbar</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/launchcontrol</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/launchie</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/launchos</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/launchpad-manager</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/layout-department</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/lazarus</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/lazpaint</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/lazycat</loc></url>
@@ -5057,6 +5073,7 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/lumen</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/lumide</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/luminance-hdr</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/lumo</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/luna-display</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/luna-secondary</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/lunacy</loc></url>
@@ -5140,7 +5157,6 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/macx-video-converter-pro</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/macx-youtube-downloader</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/maczip</loc></url>
-  <url><loc>https://amit9838.github.io/brewlens/cask/maelstrom</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/maestral</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/maestri</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/maestro</loc></url>
@@ -5202,6 +5218,7 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/mathpix-snipping-tool</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/matterhorn</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/mattermost</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/max-messages</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/maxon</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/mbed-studio</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/mcbopomofo</loc></url>
@@ -5280,9 +5297,9 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/micro-sniff</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/micro-snitch</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/microblog</loc></url>
-  <url><loc>https://amit9838.github.io/brewlens/cask/microsoft-365-copilot</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/microsoft-auto-update</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/microsoft-azure-storage-explorer</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/microsoft-copilot</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/microsoft-edge</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/microsoft-edge@beta</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/microsoft-edge@canary</loc></url>
@@ -5346,6 +5363,7 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/missive</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/mist</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/mister-plimsoll</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/mistral-vibe-app</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/mitmproxy</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/mitti</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/mixed-in-key</loc></url>
@@ -5454,6 +5472,7 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/mullvad-vpn</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/mullvad-vpn@beta</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/multi</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/multidock</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/multimc</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/multipass</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/multipatch</loc></url>
@@ -5657,6 +5676,7 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/ocenaudio</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/oclint</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/octarine</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/octo-browser</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/october</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/odbc-manager</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/odrive</loc></url>
@@ -5706,6 +5726,7 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/open-eid</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/open-island</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/open-science</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/open-screen-sharing</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/open-video-downloader</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/open-webui</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/openaudible</loc></url>
@@ -5813,7 +5834,6 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/osaurus</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/oscar</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/oscilloscope</loc></url>
-  <url><loc>https://amit9838.github.io/brewlens/cask/osirix-quicklook</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/osmc</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/oso-cloud</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/osp-tracker</loc></url>
@@ -5860,6 +5880,7 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/paintbrush</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/paintcode</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/pairpods</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/pake-app</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/pale-moon</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/paletro</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/pallotron-yubiswitch</loc></url>
@@ -5877,6 +5898,7 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/papers</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/paperspace</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/papyrus</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/paradev</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/paragon-camptune</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/paragon-extfs</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/paragon-extfs@11</loc></url>
@@ -5896,6 +5918,7 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/parsehub</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/parsify</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/paseo</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/passenger-ide</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/passepartout</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/password-gorilla</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/paste</loc></url>
@@ -6076,7 +6099,6 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/postman</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/postman-agent</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/postman-cli</loc></url>
-  <url><loc>https://amit9838.github.io/brewlens/cask/postman@canary</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/posture-pal</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/pot</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/powder</loc></url>
@@ -6176,7 +6198,6 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/purevpn</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/purge</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/pusher</loc></url>
-  <url><loc>https://amit9838.github.io/brewlens/cask/puzzles-app</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/pxplay</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/pycharm</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/pycharm-ce</loc></url>
@@ -6207,7 +6228,6 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/qlc+</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/qlcolorcode</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/qlcommonmark</loc></url>
-  <url><loc>https://amit9838.github.io/brewlens/cask/qldds</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/qlfits</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/qlgradle</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/qlmarkdown</loc></url>
@@ -6257,7 +6277,6 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/quickjson</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/quicklook-csv</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/quicklook-json</loc></url>
-  <url><loc>https://amit9838.github.io/brewlens/cask/quicklook-pat</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/quicklook-pfm</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/quicklook-video</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/quicklookase</loc></url>
@@ -6318,6 +6337,7 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/readwise-ibooks</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/readyapi</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/realforce</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/realtek-rtl815x-ethernet</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/realvnc-connect</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/realvnc-connect-viewer</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/reamp</loc></url>
@@ -6474,6 +6494,7 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/rwts-pdfwriter</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/ryver</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/sabaki</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/sable</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/sabnzbd</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/sacnview</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/saega</loc></url>
@@ -6526,11 +6547,11 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/screenmemory</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/screens-assist</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/screens-connect</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/screenshot-remote</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/scribus</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/scribus@devel</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/script-debugger</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/script-kit</loc></url>
-  <url><loc>https://amit9838.github.io/brewlens/cask/scriptql</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/scrivener</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/scroll</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/scroll-reverser</loc></url>
@@ -6546,6 +6567,7 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/seam-app</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/seamly2d</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/seamonkey</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/search-browser</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/second-life-viewer</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/secretive</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/secure-pipes</loc></url>
@@ -6588,6 +6610,7 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/sessionrestore</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/sessionwatcher</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/setapp</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/setshot</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/sf-symbols</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/sfm</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/shade</loc></url>
@@ -6604,8 +6627,8 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/shattered-pixel-dungeon</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/shearwater-cloud</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/shell360</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/shellrs</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/sherlock-app</loc></url>
-  <url><loc>https://amit9838.github.io/brewlens/cask/shiba</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/shichizip</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/shichizip-zs</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/shield</loc></url>
@@ -6623,6 +6646,7 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/showyedge</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/shureplus-motiv</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/shutter-encoder</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/sidebarfavorites-manager</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/sidenotes</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/sidequest</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/sidex</loc></url>
@@ -6703,6 +6727,7 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/smallstepagent</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/smart-converter-pro</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/smartgit</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/smartgit@preview</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/smartreporter-free</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/smartsheet</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/smartsvn</loc></url>
@@ -6769,7 +6794,6 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/sound-studio</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/soundanchor</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/soundcraft</loc></url>
-  <url><loc>https://amit9838.github.io/brewlens/cask/soundflower</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/soundsource</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/soundsource@test</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/soundtoys</loc></url>
@@ -6801,6 +6825,7 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/spectra-app</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/spectrolite</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/speechify-voice-ai</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/speedcrunch</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/speedify</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/spencer</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/spike</loc></url>
@@ -6812,7 +6837,6 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/splayer</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/splice</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/spline</loc></url>
-  <url><loc>https://amit9838.github.io/brewlens/cask/splitshow</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/spokenly</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/spotify</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/spotify-soloist</loc></url>
@@ -6847,6 +6871,7 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/ssl-download-manager</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/ssokit</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/stability-matrix</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/stablebar</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/stack</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/stand</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/standard-notes</loc></url>
@@ -6891,7 +6916,6 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/stremio@beta</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/stremioservice</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/stretchly</loc></url>
-  <url><loc>https://amit9838.github.io/brewlens/cask/stringsfile</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/stringz</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/strongvpn</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/structuredlogviewer</loc></url>
@@ -6927,8 +6951,8 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/superlist</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/supermjograph</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/supernotes</loc></url>
-  <url><loc>https://amit9838.github.io/brewlens/cask/superset</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/superslicer</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/supertab</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/supertuxkart</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/superwhisper</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/support</loc></url>
@@ -6945,6 +6969,7 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/svp</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/swama</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/sweet-home3d</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/swi-prolog-app</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/swift-im</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/swift-publisher</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/swift-quit</loc></url>
@@ -6992,6 +7017,7 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/systhist</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/t3-code</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/t3-code@nightly</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/tab-finder</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/tabby</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/table-tool</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/tableau</loc></url>
@@ -7010,6 +7036,7 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/tabularis@nightly</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/taccy</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/tachidesk-sorayomi</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/tactile</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/tad</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/tag-app</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/tageditor</loc></url>
@@ -7284,7 +7311,6 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/truetree</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/truhu</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/trunk-io</loc></url>
-  <url><loc>https://amit9838.github.io/brewlens/cask/tsh</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/ttscoff-mmd-quicklook</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/tuck</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/tuist</loc></url>
@@ -7383,6 +7409,7 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/unsloth</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/updatest</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/updf</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/upload-remote</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/upscayl</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/usage-app</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/usb-overdrive</loc></url>
@@ -7423,6 +7450,7 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/vectorcraft</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/ved</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/veepn</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/velaterm</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/vellum</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/veracrypt</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/veracrypt-fuse-t</loc></url>
@@ -7466,7 +7494,6 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/virtual-desktop-streamer</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/virtual-ii</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/virtualbox</loc></url>
-  <url><loc>https://amit9838.github.io/brewlens/cask/virtualbox@6</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/virtualbox@beta</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/virtualbuddy</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/virtualbuddy@beta</loc></url>
@@ -7591,6 +7618,7 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/wechatwebdevtools</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/wechatwork</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/weektodo</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/weftcut</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/weiyun</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/weka</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/welly</loc></url>
@@ -7748,6 +7776,7 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/yandex</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/yandex-cloud-cli</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/yandex-disk</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/yandex-document</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/yandex-music</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/yandex-music-unofficial</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/yandextelemost</loc></url>
@@ -7797,6 +7826,7 @@
   <url><loc>https://amit9838.github.io/brewlens/cask/zenmap</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/zentty</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/zen@twilight</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/cask/zephium</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/zeplin</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/zerobranestudio</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/cask/zerotier-one</loc></url>
@@ -7881,6 +7911,7 @@
   <url><loc>https://amit9838.github.io/brewlens/formula/add-determinism</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/addlicense</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/addons-linter</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/formula/ade</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/adios2</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/admesh</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/adns</loc></url>
@@ -7911,9 +7942,11 @@
   <url><loc>https://amit9838.github.io/brewlens/formula/age-plugin-yubikey</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/agedu</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/agent-browser</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/formula/agent-deck</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/agent-desktop</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/agent-manager</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/agg</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/formula/agrum</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/aha</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/ahcpd</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/ahoy</loc></url>
@@ -8037,6 +8070,7 @@
   <url><loc>https://amit9838.github.io/brewlens/formula/api-linter</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/apib</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/apibuilder-cli</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/formula/apicula</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/apify-cli</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/apigeecli</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/apkeep</loc></url>
@@ -8071,7 +8105,6 @@
   <url><loc>https://amit9838.github.io/brewlens/formula/arcadedb</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/arcane-cli</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/archey4</loc></url>
-  <url><loc>https://amit9838.github.io/brewlens/formula/archgw</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/archi-steam-farm</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/archivemount</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/archiver</loc></url>
@@ -8528,7 +8561,6 @@
   <url><loc>https://amit9838.github.io/brewlens/formula/bosh-cli</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/bossa</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/botan</loc></url>
-  <url><loc>https://amit9838.github.io/brewlens/formula/botan@2</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/bottom</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/bounceback</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/bower</loc></url>
@@ -8982,7 +9014,6 @@
   <url><loc>https://amit9838.github.io/brewlens/formula/cloudflare-cli4</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/cloudflare-quiche</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/cloudflare-speed-cli</loc></url>
-  <url><loc>https://amit9838.github.io/brewlens/formula/cloudflare-wrangler</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/cloudflared</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/cloudformation-cli</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/cloudformation-guard</loc></url>
@@ -9256,6 +9287,7 @@
   <url><loc>https://amit9838.github.io/brewlens/formula/cunit</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/cups</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/curl</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/formula/curl-impersonate</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/curlcpp</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/curlftpfs</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/curlie</loc></url>
@@ -9418,6 +9450,7 @@
   <url><loc>https://amit9838.github.io/brewlens/formula/dexidp</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/dexter</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/dexter-lsp</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/formula/dezoomify-cli</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/dezoomify-rs</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/dfc</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/dfmt</loc></url>
@@ -9463,6 +9496,7 @@
   <url><loc>https://amit9838.github.io/brewlens/formula/direvent</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/direwolf</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/dirt</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/formula/discordchatexporter</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/discount</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/dish</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/diskonaut</loc></url>
@@ -9576,7 +9610,6 @@
   <url><loc>https://amit9838.github.io/brewlens/formula/dotenv-linter</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/dotnet</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/dotnet@10</loc></url>
-  <url><loc>https://amit9838.github.io/brewlens/formula/dotnet@6</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/dotnet@8</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/dotnet@9</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/dotslash</loc></url>
@@ -10298,6 +10331,7 @@
   <url><loc>https://amit9838.github.io/brewlens/formula/gel</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/gem-completion</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/gemgen</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/formula/gemini-api-cli</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/gemini-cli</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/gemmi</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/genact</loc></url>
@@ -10538,6 +10572,7 @@
   <url><loc>https://amit9838.github.io/brewlens/formula/global-arrays</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/globjects</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/globstar</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/formula/globus-cli</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/glog</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/glom</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/glooctl</loc></url>
@@ -10670,6 +10705,7 @@
   <url><loc>https://amit9838.github.io/brewlens/formula/googleworkspace-cli</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/goolabs</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/goose</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/formula/goose-lang</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/gopass</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/gopass-jsonapi</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/gopeed</loc></url>
@@ -10815,6 +10851,7 @@
   <url><loc>https://amit9838.github.io/brewlens/formula/gtk-mac-integration</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/gtk-vnc</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/gtk4</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/formula/gtk4-layer-shell</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/gtk+</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/gtk+3</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/gtkdatabox</loc></url>
@@ -10976,7 +11013,6 @@
   <url><loc>https://amit9838.github.io/brewlens/formula/hindent</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/hiredis</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/hishtory</loc></url>
-  <url><loc>https://amit9838.github.io/brewlens/formula/hister</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/historian</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/hive</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/hivemind</loc></url>
@@ -11129,6 +11165,7 @@
   <url><loc>https://amit9838.github.io/brewlens/formula/iir1</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/ijq</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/ike-scan</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/formula/ikea-availability-checker</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/imagejs</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/imagemagick</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/imagemagick-full</loc></url>
@@ -11337,6 +11374,7 @@
   <url><loc>https://amit9838.github.io/brewlens/formula/jose</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/joshuto</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/jot</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/formula/jotter</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/jove</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/joyce</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/jp</loc></url>
@@ -11558,6 +11596,7 @@
   <url><loc>https://amit9838.github.io/brewlens/formula/ktop</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/ktor</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/kty</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/formula/ku</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/kube-bench</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/kube-linter</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/kube-ps1</loc></url>
@@ -11630,6 +11669,7 @@
   <url><loc>https://amit9838.github.io/brewlens/formula/lakekeeper</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/lame</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/lammps</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/formula/lan-orangutan</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/lando-cli</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/landrun</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/langgraph-cli</loc></url>
@@ -12062,6 +12102,7 @@
   <url><loc>https://amit9838.github.io/brewlens/formula/libphonenumber</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/libpinyin</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/libpipeline</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/formula/libpkl</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/libplacebo</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/libplctag</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/libplist</loc></url>
@@ -12255,9 +12296,9 @@
   <url><loc>https://amit9838.github.io/brewlens/formula/libxmi</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/libxml2</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/libxml++</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/formula/libxml++@2</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/libxml++@3</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/libxml++@4</loc></url>
-  <url><loc>https://amit9838.github.io/brewlens/formula/libxml++@5</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/libxmlb</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/libxmlsec1</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/libxmp</loc></url>
@@ -12498,6 +12539,7 @@
   <url><loc>https://amit9838.github.io/brewlens/formula/macos-trash</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/macosvpn</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/macpine</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/formula/macpow</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/mactop</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/macvim</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/mad</loc></url>
@@ -12678,6 +12720,7 @@
   <url><loc>https://amit9838.github.io/brewlens/formula/mender-cli</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/menhir</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/mentat</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/formula/meow</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/mercurial</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/mercury</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/mercury-cli</loc></url>
@@ -13110,6 +13153,7 @@
   <url><loc>https://amit9838.github.io/brewlens/formula/newt</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/nextdns</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/nextflow</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/formula/nextpnr-himbaechel</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/nextpnr-ice40</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/nexttrace</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/nexus</loc></url>
@@ -13166,6 +13210,7 @@
   <url><loc>https://amit9838.github.io/brewlens/formula/nodebrew</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/nodeenv</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/nodenv</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/formula/nogon</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/noir</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/nom</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/nomad-pack</loc></url>
@@ -13482,6 +13527,7 @@
   <url><loc>https://amit9838.github.io/brewlens/formula/ory-hydra</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/osc</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/osc-cli</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/formula/oscar64</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/oscats</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/osctrl-cli</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/osctrl-mcp</loc></url>
@@ -13590,7 +13636,6 @@
   <url><loc>https://amit9838.github.io/brewlens/formula/parliament</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/parqeye</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/parquet-cli</loc></url>
-  <url><loc>https://amit9838.github.io/brewlens/formula/parrot</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/parsedmarc</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/partio</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/pass</loc></url>
@@ -13733,6 +13778,7 @@
   <url><loc>https://amit9838.github.io/brewlens/formula/php@8.2</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/php@8.3</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/php@8.4</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/formula/php@8.5</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/phpantom-lsp</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/phpbrew</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/phpmyadmin</loc></url>
@@ -13823,6 +13869,7 @@
   <url><loc>https://amit9838.github.io/brewlens/formula/planck</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/planetiler</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/plank</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/formula/planoai</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/plantuml</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/planus</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/platformio</loc></url>
@@ -13919,13 +13966,13 @@
   <url><loc>https://amit9838.github.io/brewlens/formula/postgraphile</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/postgres-language-server</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/postgresql-hll</loc></url>
-  <url><loc>https://amit9838.github.io/brewlens/formula/postgresql@12</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/postgresql@13</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/postgresql@14</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/postgresql@15</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/postgresql@16</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/postgresql@17</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/postgresql@18</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/formula/postgresql@19</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/postgrest</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/posting</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/potrace</loc></url>
@@ -14426,7 +14473,6 @@
   <url><loc>https://amit9838.github.io/brewlens/formula/resty</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/resvg</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/retdec</loc></url>
-  <url><loc>https://amit9838.github.io/brewlens/formula/rethinkdb</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/retire</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/retry</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/reuse</loc></url>
@@ -15156,6 +15202,7 @@
   <url><loc>https://amit9838.github.io/brewlens/formula/ssh-audit</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/ssh-copy-id</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/ssh-mitm</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/formula/ssh-tpm-agent</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/ssh-vault</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/ssh3</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/sshfs</loc></url>
@@ -15291,7 +15338,6 @@
   <url><loc>https://amit9838.github.io/brewlens/formula/swaks</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/swc</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/swctl</loc></url>
-  <url><loc>https://amit9838.github.io/brewlens/formula/swfmill</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/swftools</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/swgp-go</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/swi-prolog</loc></url>
@@ -15958,6 +16004,7 @@
   <url><loc>https://amit9838.github.io/brewlens/formula/veilid</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/velero</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/verapdf</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/formula/verdict</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/verilator</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/vermin</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/verovio</loc></url>
@@ -16225,6 +16272,7 @@
   <url><loc>https://amit9838.github.io/brewlens/formula/wp-cli-completion</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/wpebackend-fdo</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/wput</loc></url>
+  <url><loc>https://amit9838.github.io/brewlens/formula/wrangler</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/wren</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/wren-cli</loc></url>
   <url><loc>https://amit9838.github.io/brewlens/formula/write-good</loc></url>
