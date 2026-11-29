@@ -38,7 +38,7 @@ Homebrew is brilliant — but `brew search` and formula pages weren't built for 
 - Instant, keyboard-first search across every cask and formula — press <kbd>⌘K</kbd> / <kbd>Ctrl K</kbd> anywhere
 - Category browsing — dev tools, AI & LLM, design, databases, networking, and more
 - Top charts ranked by Homebrew's official 30-day install analytics
-- A Stories page with Hacker News top stories, new Mac apps and macOS stories, each with its comments in collapsible threads
+- A Stories page with Hacker News top stories, new Mac apps, Y Combinator launches and job posts, and macOS stories, with comments in collapsible threads
 - Step-by-step [installation guide](https://amit9838.github.io/brewlens/installation) for macOS, Linux, and Windows (WSL)
 
 **Inspect**
@@ -61,7 +61,7 @@ Homebrew is brilliant — but `brew search` and formula pages weren't built for 
 | [Discover](https://amit9838.github.io/brewlens/) | Featured app, Editor's Picks, your shelf (bookmarks and recently viewed, shown once you have either), top charts, and categories |
 | [Explore](https://amit9838.github.io/brewlens/all) | Every cask and formula with search, categories, filters, grid or list view, and an A–Z jump index |
 | [Charts](https://amit9838.github.io/brewlens/analytics) | Most-installed packages over 30, 90, and 365 days |
-| [Stories](https://amit9838.github.io/brewlens/stories) | Hacker News stories (top, new apps, macOS) and their comments; voting and replying stay on Hacker News |
+| [Stories](https://amit9838.github.io/brewlens/stories) | Hacker News stories (top, new apps, Launch HN, YC jobs, macOS) and their comments; voting and replying stay on Hacker News |
 | [Installation Guide](https://amit9838.github.io/brewlens/installation) | Copy-paste Homebrew setup, platform by platform |
 | [About](https://amit9838.github.io/brewlens/about) | The project, its data sources, and how to contribute |
 

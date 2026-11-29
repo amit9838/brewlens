@@ -95,9 +95,9 @@ export interface BrewItem {
 }
 
 /** The tabs of the Stories page. */
-export type NewsFeed = 'macos' | 'apps' | 'top';
+export type NewsFeed = 'top' | 'apps' | 'launches' | 'jobs' | 'macos';
 
-/** One Hacker News story. */
+/** One Hacker News story or job post. */
 export interface NewsItem {
     id: string;
     title: string;
@@ -106,8 +106,10 @@ export interface NewsItem {
     /** Unix time in milliseconds */
     publishedAt: number;
     discussionUrl: string;
-    points: number;
-    comments: number;
+    /** Absent on job posts, which can't be voted or commented on */
+    points?: number;
+    /** Absent on job posts */
+    comments?: number;
     author?: string;
 }
 

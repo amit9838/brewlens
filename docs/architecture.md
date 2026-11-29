@@ -89,7 +89,7 @@ Routes use clean URLs (`BrowserRouter`).
 | `/cask/:token` | `CaskDetail` |
 | `/formula/:token` | `FormulaeDetail` |
 | `/analytics` | `Analytics` |
-| `/stories` (`?tab=apps`, `macos`; `?sort=relevance`, `recent`) | `News` |
+| `/stories` (`?tab=apps`, `launches`, `jobs`, `macos`; `?sort=relevance`, `recent`) | `News` |
 | `/stories/:id` | `NewsDetail` |
 | `/installation` | `Installation` |
 | `/about` | `About` |

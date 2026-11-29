@@ -40,7 +40,7 @@ The normalized representation of any Homebrew package. All page components and c
 | `_searchString` | string | Pre-computed lowercase search index |
 
 ### `NewsFeed` and `NewsItem`
-`NewsFeed` is a tab of the Stories page (`'macos' | 'apps' | 'top'`). `NewsItem` is one Hacker News story: `id`, `title`, `url`, `publishedAt` (milliseconds), `discussionUrl`, `points`, `comments` and an optional `author`.
+`NewsFeed` is a tab of the Stories page (`'top' | 'apps' | 'launches' | 'jobs' | 'macos'`). `NewsItem` is one Hacker News story or job post: `id`, `title`, `url`, `publishedAt` (milliseconds), `discussionUrl`, and optional `points`, `comments` (both absent on job posts) and `author`.
 
 ### `NewsStory` and `NewsComment`
 `NewsStory` is a `NewsItem` with the text of a text post (`html`) and its `thread`. A `NewsComment` has `id`, `author`, `publishedAt`, `html` (empty when deleted) and `replies`.
@@ -124,7 +124,7 @@ fetchNews(feed: NewsFeed, signal?: AbortSignal): Promise<NewsItem[]>
 useNews(feed: NewsFeed) // React Query, key ['news', feed], 30 min stale
 ```
 
-- `macos`, `apps` and `top` use the Hacker News search API (`hn.algolia.com`), 30 stories each. `macos` and `apps` match titles only, with a minimum score, newest first; `top` is the front page, in no particular order (the page sorts it)
+- All feeds use the Hacker News search API (`hn.algolia.com`), 30 stories each. `macos` and `apps` match titles only, with a minimum score, newest first; `top` is the front page, in no particular order (the page sorts it); `launches` (`launch_hn`) and `jobs` (`job`) are newest first
 - Only `http:` and `https:` links are kept; a story without an article links to its discussion
 - Each feed is its own query, so only the open tab is fetched and a failed request affects only its tab
 - `timeAgo()` in `lib/format.ts` formats the dates
@@ -302,13 +302,13 @@ Install analytics leaderboard using Homebrew's analytics API.
 
 ## `src/components/page/News.tsx`
 
-The `/stories` page: one tab per feed, kept in `?tab=` (Top Stories is the default). Below `sm` the tabs are a `Dropdown`. A dropdown before the tabs sorts the loaded stories by Relevance (most points first) or Recent, kept in `?sort=`; without it, Top Stories uses Relevance and the other tabs Recent. Each row links to the story's detail page. Saved stories stay visible if a refresh fails; with nothing saved, an error and a retry button are shown.
+The `/stories` page: one tab per feed, kept in `?tab=` (Top Stories is the default). Below `sm` the tabs are a `Dropdown`. A dropdown before the tabs sorts the loaded stories by Relevance (most points first) or Recent, kept in `?sort=`; without it, Top Stories uses Relevance and the other tabs Recent. YC Jobs has no sort: job posts have no points. Each row links to the story's detail page. Saved stories stay visible if a refresh fails; with nothing saved, an error and a retry button are shown.
 
 ---
 
 ## `src/components/page/NewsDetail.tsx`
 
-The `/stories/:id` page: story card (**Read article**, **Open on Hacker News**), the text of a text post, and comments, 20 top-level threads at a time. `SkeletonStory` is its loading state. Read only.
+The `/stories/:id` page: story card (**Read article**, **Open on Hacker News**), the text of a text post, and comments, 20 top-level threads at a time. A job post shows **View job post** and no comments. `SkeletonStory` is its loading state. Read only.
 
 ## `src/components/ui/CommentThread.tsx`
 

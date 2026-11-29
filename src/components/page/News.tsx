@@ -1,7 +1,8 @@
 /**
  * @file News.tsx
- * Hacker News stories (front page, new Mac apps, macOS), one tab per feed. The
- * open tab and the sort order live in the `?tab=` and `?sort=` search params.
+ * Hacker News stories (front page, new Mac apps, YC launches and jobs, macOS), one
+ * tab per feed. The open tab and the sort order live in the `?tab=` and `?sort=`
+ * search params.
  */
 import { ArrowBigUp, ArrowUpDown, ChevronRight, MessageSquare, Newspaper } from 'lucide-react';
 import { useMemo } from 'react';
@@ -18,6 +19,8 @@ import type { NewsFeed, NewsItem } from '../../types';
 const TABS: { value: NewsFeed; label: string }[] = [
     { value: 'top', label: 'Top Stories' },
     { value: 'apps', label: 'New Apps' },
+    { value: 'launches', label: 'Launch HN' },
+    { value: 'jobs', label: 'YC Jobs' },
     { value: 'macos', label: 'macOS' },
 ];
 
@@ -33,11 +36,13 @@ function NewsRow({ item }: { item: NewsItem }) {
     const published = new Date(item.publishedAt);
     return (
         <li className="relative flex items-start gap-3.5 border-b border-line px-4 py-4 transition-colors last:border-b-0 hover:bg-surface sm:px-6">
-            <div className="flex h-11 w-9 shrink-0 flex-col items-center justify-center text-[13px] font-bold text-ink-soft">
-                <ArrowBigUp size={20} aria-hidden="true" className="text-muted" />
-                {item.points}
-                <span className="sr-only">{item.points === 1 ? ' point' : ' points'}</span>
-            </div>
+            {item.points !== undefined && (
+                <div className="flex h-11 w-9 shrink-0 flex-col items-center justify-center text-[13px] font-bold text-ink-soft">
+                    <ArrowBigUp size={20} aria-hidden="true" className="text-muted" />
+                    {item.points}
+                    <span className="sr-only">{item.points === 1 ? ' point' : ' points'}</span>
+                </div>
+            )}
             <AppIcon name={hostName(item.url)} homepage={new URL(item.url).origin} size={44} />
             <div className="flex min-w-0 flex-1 flex-col gap-1.5">
                 <Link
@@ -49,10 +54,12 @@ function NewsRow({ item }: { item: NewsItem }) {
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] text-muted">
                     <span className="max-w-full truncate">{hostName(item.url)}</span>
                     <time dateTime={published.toISOString()} title={published.toLocaleString()}>{timeAgo(item.publishedAt)}</time>
-                    <span className="inline-flex items-center gap-1.5">
-                        <MessageSquare size={14} aria-hidden="true" />{item.comments}
-                        <span className="sr-only">{item.comments === 1 ? 'comment' : 'comments'}</span>
-                    </span>
+                    {item.comments !== undefined && (
+                        <span className="inline-flex items-center gap-1.5">
+                            <MessageSquare size={14} aria-hidden="true" />{item.comments}
+                            <span className="sr-only">{item.comments === 1 ? 'comment' : 'comments'}</span>
+                        </span>
+                    )}
                 </div>
             </div>
             <ChevronRight size={18} aria-hidden="true" className="hidden shrink-0 text-muted sm:block" />
@@ -72,16 +79,18 @@ export default function News() {
 
     useDocumentMeta({
         title: 'Hacker News Stories | BrewLens',
-        description: 'Hacker News top stories, new Mac apps from Show HN and stories about macOS.',
+        description: 'Hacker News top stories, new Mac apps from Show HN, Y Combinator launches and job posts, and stories about macOS.',
     });
 
     // The front page reads best by points; the other feeds by date.
     const defaultSort: Sort = feed === 'top' ? 'relevance' : 'recent';
-    const sort = SORTS.find((s) => s.value === params.get('sort'))?.value ?? defaultSort;
+    // Job posts have no points, so they are always newest first.
+    const canSort = feed !== 'jobs';
+    const sort = (canSort && SORTS.find((s) => s.value === params.get('sort'))?.value) || defaultSort;
 
     const { data, error, isFetching, refetch } = useNews(feed);
     const items = useMemo(() => [...(data ?? [])].sort((a, b) => sort === 'relevance'
-        ? b.points - a.points
+        ? (b.points ?? 0) - (a.points ?? 0)
         : b.publishedAt - a.publishedAt), [data, sort]);
 
     const updateParam = (key: 'tab' | 'sort', value: string | null) => setParams((prev) => {
@@ -108,11 +117,13 @@ export default function News() {
                             label="Story feed" value={feed} onChange={setFeed} options={TABS} className="sm:hidden"
                             icon={<Newspaper size={16} aria-hidden="true" className="text-muted" />}
                         />
-                        <Dropdown
-                            label="Sort stories" value={sort} onChange={(v) => updateParam('sort', v)} options={SORTS}
-                            icon={<ArrowUpDown size={16} aria-hidden="true" className="text-muted" />}
-                            menuClassName="max-sm:right-0 max-sm:left-auto"
-                        />
+                        {canSort && (
+                            <Dropdown
+                                label="Sort stories" value={sort} onChange={(v) => updateParam('sort', v)} options={SORTS}
+                                icon={<ArrowUpDown size={16} aria-hidden="true" className="text-muted" />}
+                                menuClassName="max-sm:right-0 max-sm:left-auto"
+                            />
+                        )}
                         <Segmented size="lg" label="Story feed" value={feed} onChange={setFeed} options={TABS} className="max-sm:hidden" />
                     </div>
                 }

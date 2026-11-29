@@ -93,10 +93,10 @@ const STATIC_PAGES = [
     route: "stories",
     title: "Hacker News Stories | BrewLens",
     description:
-      "Hacker News top stories, new Mac apps from Show HN and stories about macOS.",
+      "Hacker News top stories, new Mac apps from Show HN, Y Combinator launches and job posts, and stories about macOS.",
     body: `
       <h1>Hacker News stories</h1>
-      <p>Hacker News stories about macOS, new Mac apps from Show HN, and the Hacker News front page.</p>`,
+      <p>The Hacker News front page, new Mac apps from Show HN, Y Combinator launches and job posts, and stories about macOS.</p>`,
   },
   {
     route: "about",

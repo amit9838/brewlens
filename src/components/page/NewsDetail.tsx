@@ -1,7 +1,7 @@
 /**
  * @file NewsDetail.tsx
- * One Hacker News story (`/stories/:id`) with its text and comments. Read only:
- * voting and replying happen on Hacker News.
+ * One Hacker News story (`/stories/:id`) with its text and comments, or a job
+ * post, which has no comments. Read only: voting and replying happen on Hacker News.
  */
 import { useState } from 'react';
 import { useParams } from 'react-router-dom';
@@ -38,15 +38,19 @@ function StoryHeader({ story }: { story: NewsStory }) {
                         {!isTextPost && <span className="max-w-full truncate">{hostName(story.url)}</span>}
                         {story.author && <span className="max-w-full truncate">by {story.author}</span>}
                         <time dateTime={published.toISOString()} title={published.toLocaleString()}>{timeAgo(story.publishedAt)}</time>
-                        <span className="inline-flex items-center gap-1">
-                            <ArrowBigUp size={16} aria-hidden="true" />{plural(story.points, 'point')}
-                        </span>
+                        {story.points !== undefined && (
+                            <span className="inline-flex items-center gap-1">
+                                <ArrowBigUp size={16} aria-hidden="true" />{plural(story.points, 'point')}
+                            </span>
+                        )}
                     </div>
                 </div>
             </div>
             <div className="flex flex-wrap gap-2.5">
                 {!isTextPost && (
-                    <PillLink href={story.url} variant="dark">Read article<ArrowUpRight size={18} aria-hidden="true" /></PillLink>
+                    <PillLink href={story.url} variant="dark">
+                        {story.comments === undefined ? 'View job post' : 'Read article'}<ArrowUpRight size={18} aria-hidden="true" />
+                    </PillLink>
                 )}
                 <PillLink href={story.discussionUrl}>Open on Hacker News<ArrowUpRight size={18} aria-hidden="true" /></PillLink>
             </div>
@@ -55,7 +59,7 @@ function StoryHeader({ story }: { story: NewsStory }) {
     );
 }
 
-function Comments({ story }: { story: NewsStory }) {
+function Comments({ story }: { story: NewsStory & { comments: number } }) {
     const [limit, setLimit] = useState(PAGE_SIZE);
     const remaining = story.thread.length - limit;
 
@@ -94,9 +98,9 @@ export default function NewsDetail() {
 
     useDocumentMeta({
         title: story ? `${story.title} | BrewLens` : 'Stories | BrewLens',
-        description: story
-            ? `${plural(story.points, 'point')} and ${plural(story.comments, 'comment')} on Hacker News.`
-            : undefined,
+        description: !story ? undefined : story.comments === undefined
+            ? 'A job post from a Y Combinator company on Hacker News.'
+            : `${plural(story.points ?? 0, 'point')} and ${plural(story.comments, 'comment')} on Hacker News.`,
     });
 
     return (
@@ -112,7 +116,7 @@ export default function NewsDetail() {
                 <>
                     <StoryHeader story={story} />
                     {/* Keyed so "Show more" starts over for another story. */}
-                    <Comments key={story.id} story={story} />
+                    {story.comments !== undefined && <Comments key={story.id} story={{ ...story, comments: story.comments }} />}
                 </>
             ) : story === null ? (
                 <EmptyState

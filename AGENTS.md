@@ -17,7 +17,7 @@ The app lets users:
 - search everything from anywhere with the ⌘K / Ctrl+K palette
 - open a cask or formula detail page: version, description, homepage, install command, download URLs, SHA-256, dependencies, artifacts, install counts, deprecation status, raw JSON
 - see install analytics (30 / 90 / 365 days) for casks and formulae
-- read stories: Hacker News stories (top, new Mac apps, macOS) and their comments
+- read stories: Hacker News stories (top, new Mac apps, Launch HN, YC jobs, macOS) and their comments
 - bookmark packages and export / import them as a Brewfile
 - follow the Homebrew installation guide for macOS, Linux and WSL
 - switch between light and dark themes
@@ -146,7 +146,7 @@ page/* → ui/*, layout/* → contexts/*, hooks/* → lib/*, data/* → types.ts
 | `/cask/:token` | `CaskDetail` |
 | `/formula/:token` | `FormulaeDetail` |
 | `/analytics` | `Analytics` |
-| `/stories` (`?tab=apps`, `macos`; `?sort=relevance`, `recent`) | `News` |
+| `/stories` (`?tab=apps`, `launches`, `jobs`, `macos`; `?sort=relevance`, `recent`) | `News` |
 | `/stories/:id` | `NewsDetail` |
 | `/installation` | `Installation` |
 | `/about` | `About` |

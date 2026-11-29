@@ -32,7 +32,7 @@ BrewLens fetches and parses cask and formula metadata directly from the official
 - Local-only bookmarks, recently viewed history, and a dashboard.
 - Brewfile import/export for managing package sets.
 - Aggregated Homebrew usage analytics (install counts by period).
-- Stories: Hacker News top stories, new Mac apps from Show HN, and stories about macOS, each with a read-only page showing its comments.
+- Stories: Hacker News top stories, new Mac apps from Show HN, Y Combinator launches (Launch HN) and job posts, and stories about macOS, each with a read-only page showing its text and comments.
 
 ## Who uses it
 

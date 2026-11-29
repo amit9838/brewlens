@@ -31,6 +31,10 @@ const HN_QUERIES: Record<NewsFeed, { path: 'search' | 'search_by_date'; params: 
         path: 'search_by_date',
         params: { ...TITLE_SEARCH, tags: 'show_hn', query: 'mac macos', optionalWords: 'mac macos', numericFilters: 'points>20' },
     },
+    // Y Combinator startups announcing themselves.
+    launches: { path: 'search_by_date', params: { tags: 'launch_hn' } },
+    // Hiring posts from Y Combinator companies.
+    jobs: { path: 'search_by_date', params: { tags: 'job' } },
     // The stories on the front page right now, on any topic.
     top: { path: 'search', params: { tags: 'front_page' } },
 };
@@ -70,8 +74,8 @@ export async function fetchNews(feed: NewsFeed, signal?: AbortSignal): Promise<N
             url: webUrl(hit.url) ?? discussionUrl,
             publishedAt: hit.created_at_i * 1000,
             discussionUrl,
-            points: hit.points ?? 0,
-            comments: hit.num_comments ?? 0,
+            points: feed === 'jobs' ? undefined : hit.points ?? 0,
+            comments: feed === 'jobs' ? undefined : hit.num_comments ?? 0,
             author: hit.author,
         }];
     });
@@ -141,14 +145,15 @@ export async function fetchStory(id: string, signal?: AbortSignal): Promise<News
 
     const thread = byRanking(toComments(item.children ?? []), ranking);
     const discussionUrl = discussionLink(id);
+    const isJob = item.type === 'job';
     return {
         id,
         title: item.title,
         url: webUrl(item.url) ?? discussionUrl,
         publishedAt: item.created_at_i * 1000,
         discussionUrl,
-        points: item.points ?? 0,
-        comments: countComments(thread),
+        points: isJob ? undefined : item.points ?? 0,
+        comments: isJob ? undefined : countComments(thread),
         author: item.author ?? undefined,
         html: item.text || undefined,
         thread,
