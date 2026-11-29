@@ -283,7 +283,7 @@ Install analytics leaderboard using Homebrew's analytics API.
 
 ## `src/components/page/News.tsx`
 
-The `/news` page: one tab per feed, kept in `?tab=` (macOS is the default). A dropdown before the tabs sorts the loaded stories by Relevance (most points first) or Recent, kept in `?sort=`; without it, Top stories uses Relevance and the other tabs Recent. Each row links to the article, with a separate link to the Hacker News discussion. Saved stories stay visible if a refresh fails; with nothing saved, an error and a retry button are shown.
+The `/news` page: one tab per feed, kept in `?tab=` (Top Stories is the default). A dropdown before the tabs sorts the loaded stories by Relevance (most points first) or Recent, kept in `?sort=`; without it, Top stories uses Relevance and the other tabs Recent. Each row links to the story's detail page. Saved stories stay visible if a refresh fails; with nothing saved, an error and a retry button are shown.
 
 ---
 

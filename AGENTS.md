@@ -146,7 +146,7 @@ page/* → ui/*, layout/* → contexts/*, hooks/* → lib/*, data/* → types.ts
 | `/cask/:token` | `CaskDetail` |
 | `/formula/:token` | `FormulaeDetail` |
 | `/analytics` | `Analytics` |
-| `/news` (`?tab=apps`, `top`; `?sort=relevance`, `recent`) | `News` |
+| `/news` (`?tab=apps`, `macos`; `?sort=relevance`, `recent`) | `News` |
 | `/installation` | `Installation` |
 | `/about` | `About` |
 

@@ -1,11 +1,11 @@
 /**
  * @file News.tsx
- * Hacker News stories (macOS, new Mac apps, front page), one tab per feed. The
+ * Hacker News stories (front page, new Mac apps, macOS), one tab per feed. The
  * open tab and the sort order live in the `?tab=` and `?sort=` search params.
  */
-import { ArrowBigUp, ArrowUpDown, ArrowUpRight, MessageSquare, Newspaper } from 'lucide-react';
+import { ArrowBigUp, ArrowUpDown, ChevronRight, MessageSquare, Newspaper } from 'lucide-react';
 import { useMemo } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
 import { useNews } from '../../hooks/useNews';
 import { hostName, timeAgo } from '../../lib/format';
@@ -16,9 +16,9 @@ import ErrorState from './Error';
 import type { NewsFeed, NewsItem } from '../../types';
 
 const TABS: { value: NewsFeed; label: string }[] = [
+    { value: 'top', label: 'Top Stories' },
+    { value: 'apps', label: 'New Apps' },
     { value: 'macos', label: 'macOS' },
-    { value: 'apps', label: 'New apps' },
-    { value: 'top', label: 'Top stories' },
 ];
 
 type Sort = 'relevance' | 'recent';
@@ -28,7 +28,7 @@ const SORTS: { value: Sort; label: string; description: string }[] = [
     { value: 'recent', label: 'Recent', description: 'Newest first' },
 ];
 
-/** One story. The title link covers the row; the discussion link sits above it. */
+/** One story. The title link covers the whole row and opens its detail page. */
 function NewsRow({ item }: { item: NewsItem }) {
     const published = new Date(item.publishedAt);
     return (
@@ -40,29 +40,22 @@ function NewsRow({ item }: { item: NewsItem }) {
             </div>
             <AppIcon name={hostName(item.url)} homepage={new URL(item.url).origin} size={44} />
             <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-                <a
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                <Link
+                    to={`/news/${item.id}`}
                     className="text-ink no-underline after:absolute after:inset-0 after:content-[''] hover:text-ink"
                 >
                     <span className="line-clamp-2 text-base font-bold break-words">{item.title}</span>
-                </a>
+                </Link>
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] text-muted">
                     <span className="max-w-full truncate">{hostName(item.url)}</span>
                     <time dateTime={published.toISOString()} title={published.toLocaleString()}>{timeAgo(item.publishedAt)}</time>
-                    <a
-                        href={item.discussionUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${item.comments} comments on Hacker News about ${item.title}`}
-                        className="relative z-10 inline-flex h-7 items-center gap-1.5 rounded-full bg-chip px-2.5 font-semibold text-ink-soft no-underline hover:bg-line-strong hover:text-ink"
-                    >
+                    <span className="inline-flex items-center gap-1.5">
                         <MessageSquare size={14} aria-hidden="true" />{item.comments}
-                    </a>
+                        <span className="sr-only">{item.comments === 1 ? 'comment' : 'comments'}</span>
+                    </span>
                 </div>
             </div>
-            <ArrowUpRight size={18} aria-hidden="true" className="hidden shrink-0 text-muted sm:block" />
+            <ChevronRight size={18} aria-hidden="true" className="hidden shrink-0 text-muted sm:block" />
         </li>
     );
 }
@@ -75,7 +68,7 @@ const NewsSkeleton = () => (
 
 export default function News() {
     const [params, setParams] = useSearchParams();
-    const feed = TABS.find((t) => t.value === params.get('tab'))?.value ?? 'macos';
+    const feed = TABS.find((t) => t.value === params.get('tab'))?.value ?? 'top';
 
     useDocumentMeta({
         title: 'macOS News | BrewLens',
@@ -97,7 +90,7 @@ export default function News() {
         else next.delete(key);
         return next;
     }, { replace: true });
-    const setFeed = (next: NewsFeed) => updateParam('tab', next === 'macos' ? null : next);
+    const setFeed = (next: NewsFeed) => updateParam('tab', next === 'top' ? null : next);
     const retry = <PillButton disabled={isFetching} onClick={() => refetch()}>Try again</PillButton>;
     // Saved stories stay on screen if a refresh fails.
     const hasItems = items.length > 0;

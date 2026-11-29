@@ -3,14 +3,14 @@
  * Pieces shared by the cask and formula detail pages.
  */
 import { useMemo, useState, type ReactNode } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { ArrowUpRight, Braces, Check, ChevronLeft, Share, Info } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight, Braces, Check, Share, Info } from 'lucide-react';
 import type { BrewItem } from '../../types';
 import { AppIcon } from '../ui/AppIcon';
 import { FaviconGlow, StretchLink } from '../ui/AppCards';
 import { BookmarkButton } from '../ui/BookmarkButton';
 import { InstallCommand } from '../ui/InstallCommand';
-import { Chip, EmptyState, IconButton, PillLink, Card, CardTitle, Eyebrow } from '../ui/kit';
+import { BackButton, Chip, EmptyState, IconButton, PillLink, Card, CardTitle, Eyebrow } from '../ui/kit';
 import { useBrewData } from '../../hooks/useBrewData';
 import { useCopy } from '../../hooks/useCopy';
 import { useScreenshots } from '../../hooks/useScreenshots';
@@ -49,18 +49,10 @@ function installStats(item: BrewItem) {
 }
 
 export function TopBar({ item, apiUrl }: { item: BrewItem; apiUrl: string }) {
-    const navigate = useNavigate();
     const { copy, isCopied } = useCopy();
-    const canGoBack = typeof window !== 'undefined' && window.history.state?.idx > 0;
     return (
         <div className="-mb-4 -mt-4 flex items-center justify-between gap-3">
-            <button
-                type="button"
-                onClick={() => (canGoBack ? navigate(-1) : navigate('/all'))}
-                className="flex h-11 cursor-pointer items-center gap-1 rounded-full border-0 bg-transparent pl-2 pr-3.5 text-[15px] font-semibold text-ink hover:bg-chip"
-            >
-                <ChevronLeft size={20} strokeWidth={2.2} />{canGoBack ? 'Back' : 'Back to Explore'}
-            </button>
+            <BackButton fallback="/all" fallbackLabel="Back to Explore" />
             <div className="flex gap-1.5">
                 <BookmarkButton item={item} />
                 <IconButton aria-label="Copy link to this page" title="Copy link" onClick={() => copy(window.location.href, 'link')}>

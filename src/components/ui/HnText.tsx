@@ -1,0 +1,45 @@
+/**
+ * @file HnText.tsx
+ * The text of a Hacker News comment or text post. The HTML goes through
+ * `parseHnHtml` and is rebuilt as React elements; it is never inserted as is.
+ */
+import { useMemo, type ReactNode } from 'react';
+import { parseHnHtml, type HnNode } from '../../lib/hnHtml';
+import { cn } from '../../lib/utils';
+
+function render(nodes: HnNode[]): ReactNode {
+    return nodes.map((node, i) => {
+        switch (node.type) {
+            case 'text':
+                return node.text;
+            case 'a':
+                return (
+                    <a key={i} href={node.href} target="_blank" rel="noopener noreferrer" className="text-accent-ink underline">
+                        {render(node.children)}
+                    </a>
+                );
+            case 'p':
+                return <p key={i} className="mt-2 mb-0">{render(node.children)}</p>;
+            case 'i':
+                return <i key={i}>{render(node.children)}</i>;
+            case 'pre':
+                // Code keeps its line breaks and scrolls sideways instead of wrapping.
+                return (
+                    <pre key={i} className="mt-2 mb-0 overflow-x-auto rounded-xl bg-chip p-3 text-[13px] [overflow-wrap:normal]">
+                        {render(node.children)}
+                    </pre>
+                );
+            case 'code':
+                return <code key={i} className="font-mono">{render(node.children)}</code>;
+        }
+    });
+}
+
+export function HnText({ html, className }: { html: string; className?: string }) {
+    const nodes = useMemo(() => parseHnHtml(html), [html]);
+    return (
+        <div className={cn('max-w-[80ch] text-[15px] leading-[1.6] text-ink-soft [overflow-wrap:anywhere]', className)}>
+            {render(nodes)}
+        </div>
+    );
+}

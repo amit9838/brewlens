@@ -1,10 +1,11 @@
 /**
  * @file kit.tsx
  * Small design-system primitives used across every page: Chip, Segmented
- * tabs, GetButton, SectionHead, PillButton, IconButton, EmptyState.
+ * tabs, GetButton, SectionHead, PillButton, IconButton, BackButton, EmptyState.
  */
 import type { ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { ChevronLeft } from 'lucide-react';
 import { cn } from '../../lib/utils';
 
 export function Chip({
@@ -129,6 +130,21 @@ export function IconButton({
                 className,
             )}
         />
+    );
+}
+
+/** Goes back in history; on a page opened directly, goes to `fallback` instead. */
+export function BackButton({ fallback, fallbackLabel }: { fallback: string; fallbackLabel: string }) {
+    const navigate = useNavigate();
+    const canGoBack = typeof window !== 'undefined' && window.history.state?.idx > 0;
+    return (
+        <button
+            type="button"
+            onClick={() => (canGoBack ? navigate(-1) : navigate(fallback))}
+            className="flex h-11 cursor-pointer items-center gap-1 rounded-full border-0 bg-transparent pl-2 pr-3.5 text-[15px] font-semibold text-ink hover:bg-chip"
+        >
+            <ChevronLeft size={20} strokeWidth={2.2} />{canGoBack ? 'Back' : fallbackLabel}
+        </button>
     );
 }
 

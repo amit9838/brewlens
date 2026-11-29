@@ -17,6 +17,7 @@ import About from './components/page/About';
 import Analytics from './components/page/Analytics';
 import Discover from './components/page/Discover';
 import News from './components/page/News';
+import NewsDetail from './components/page/NewsDetail';
 import { CACHE_MAX_AGE, persistOptions } from './lib/queryPersister';
 
 // Shared defaults for every query: the Homebrew API itself caches for 10 minutes
@@ -57,6 +58,7 @@ function Shell() {
                         <Route path="/about" element={<About />} />
                         <Route path="/analytics" element={<Analytics />} />
                         <Route path="/news" element={<News />} />
+                        <Route path="/news/:id" element={<NewsDetail />} />
                     </Routes>
                 </main>
             </div>
