@@ -42,6 +42,9 @@ The normalized representation of any Homebrew package. All page components and c
 ### `NewsFeed` and `NewsItem`
 `NewsFeed` is a tab of the news page (`'macos' | 'apps' | 'top'`). `NewsItem` is one Hacker News story: `id`, `title`, `url`, `publishedAt` (milliseconds), `discussionUrl`, `points`, `comments` and an optional `author`.
 
+### `NewsStory` and `NewsComment`
+`NewsStory` is a `NewsItem` with the text of a text post (`html`) and its `thread`. A `NewsComment` has `id`, `author`, `publishedAt`, `html` (empty when deleted) and `replies`.
+
 ---
 
 ## `src/lib/utils.ts`
@@ -126,6 +129,22 @@ useNews(feed: NewsFeed) // React Query, key ['news', feed], 30 min stale
 - Each feed is its own query, so only the open tab is fetched and a failed request affects only its tab
 - `timeAgo()` in `lib/format.ts` formats the dates
 
+### Stories and comments
+
+```ts
+fetchStory(id: string, signal?: AbortSignal): Promise<NewsStory | null>
+useNewsStory(id: string) // React Query, key ['news-story', id], 5 min stale, not persisted
+```
+
+- One request to `hn.algolia.com/api/v1/items/:id` returns the story and its whole comment tree
+- A second, optional request to `hacker-news.firebaseio.com` gives the Hacker News order of the top-level comments; if it fails or takes over 5 seconds, they stay oldest first. Replies are always oldest first
+- Returns `null` for an ID that isn't all digits, isn't found, or belongs to a comment
+- Deleted comments without replies are dropped, and `comments` counts what is left, so it can be lower than the number in the list
+
+## `src/lib/hnHtml.ts` and `src/components/ui/HnText.tsx`
+
+Comment HTML is written by strangers. `parseHnHtml(html)` reads it with `DOMParser`, which runs no scripts, into a small tree: only `p`, `i`, `pre`, `code` and web links survive, without attributes; `script` and `style` are dropped and anything else becomes its text. `HnText` renders that tree as React elements. Don't render this HTML any other way.
+
 ---
 
 ## `src/hooks/useDetailItem.ts`
@@ -196,7 +215,7 @@ openModal(<MyModal prop={value} />, options)
 
 ## `src/components/ui/kit.tsx`
 
-Small design-system primitives used on every page: `Chip`, `Segmented` (pill tabs), `SectionHead`, `PillButton` / `PillLink` (variants: `outline`, `dark`, `accent`, `soft`, `ghost`, `danger`), `IconButton`, `EmptyState`, `Card`, `CardTitle`, `Eyebrow`. Colours come from the CSS-variable tokens in `src/index.css` (light + `.dark`).
+Small design-system primitives used on every page: `Chip`, `Segmented` (pill tabs), `SectionHead`, `PillButton` / `PillLink` (variants: `outline`, `dark`, `accent`, `soft`, `ghost`, `danger`), `IconButton`, `BackButton` (history back, with a fallback route), `EmptyState`, `Card`, `CardTitle`, `Eyebrow`. Colours come from the CSS-variable tokens in `src/index.css` (light + `.dark`).
 
 ---
 
@@ -283,7 +302,17 @@ Install analytics leaderboard using Homebrew's analytics API.
 
 ## `src/components/page/News.tsx`
 
-The `/news` page: one tab per feed, kept in `?tab=` (Top Stories is the default). Below `sm` the tabs are a `Dropdown`. A dropdown before the tabs sorts the loaded stories by Relevance (most points first) or Recent, kept in `?sort=`; without it, Top stories uses Relevance and the other tabs Recent. Each row links to the story's detail page. Saved stories stay visible if a refresh fails; with nothing saved, an error and a retry button are shown.
+The `/news` page: one tab per feed, kept in `?tab=` (Top Stories is the default). Below `sm` the tabs are a `Dropdown`. A dropdown before the tabs sorts the loaded stories by Relevance (most points first) or Recent, kept in `?sort=`; without it, Top Stories uses Relevance and the other tabs Recent. Each row links to the story's detail page. Saved stories stay visible if a refresh fails; with nothing saved, an error and a retry button are shown.
+
+---
+
+## `src/components/page/NewsDetail.tsx`
+
+The `/news/:id` page: story card (**Read article**, **Open on Hacker News**), the text of a text post, and comments, 20 top-level threads at a time. `SkeletonStory` is its loading state. Read only.
+
+## `src/components/ui/CommentThread.tsx`
+
+One comment and its replies. The button beside the author reads `hide (−)`; collapsed, it moves below as `+N Show`. Pointing at or focusing it highlights the line beside the replies. Replies indent four levels; deeper ones name who they answer.
 
 ---
 

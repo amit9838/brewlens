@@ -17,6 +17,7 @@ BrewLens is a fully client-side React SPA hosted on GitHub Pages under `/brewlen
 │                      │ SearchPalette    │   │ Analytics   │  │
 │                      │ Header + Drawer  │   │ Installation│  │
 │                      └──────────────────┘   │ News        │  │
+│                                             │ NewsDetail  │  │
 │                                             │ About       │  │
 │                                             └──────┬──────┘  │
 │                                                    ▼         │
@@ -24,7 +25,7 @@ BrewLens is a fully client-side React SPA hosted on GitHub Pages under `/brewlen
 │              │               Hooks                     │     │
 │              │ useBrewData  useAnalytics  useDetailItem│     │
 │              │ usePagination useStorage useDocumentMeta│     │
-│              │ useNews                                 │     │
+│              │ useNews       useNewsStory              │     │
 │              └────────────────────┬────────────────────┘     │
 │                                   ▼                          │
 │              ┌─────────────────────────────────────────┐     │
@@ -46,7 +47,7 @@ BrewLens is a fully client-side React SPA hosted on GitHub Pages under `/brewlen
 
 Icons for packages come from Google's favicon service; their colour is sampled through the wsrv.nl image proxy (see `src/lib/iconTone.ts`).
 
-The news page has its own path: `News` → `useNews` → `lib/news.ts`, which reads the Hacker News search API (`hn.algolia.com`). News rows use the same favicon service.
+The news page has its own path: `News` → `useNews` → `lib/news.ts`, which reads the Hacker News search API (`hn.algolia.com`). A story page follows `NewsDetail` → `useNewsStory` → `lib/news.ts`, which also reads the official Hacker News API (`hacker-news.firebaseio.com`) for the order of the top-level comments. Comment HTML is parsed by `lib/hnHtml.ts` and rendered by `HnText`, never inserted as is. News pages use the same favicon service.
 
 ## Data Flow
 
@@ -59,6 +60,7 @@ The news page has its own path: `News` → `useNews` → `lib/news.ts`, which re
 6. `AppCard` / `AppRow` / `CompactRow` render each item; the whole card is a link to `/cask/:token` or `/formula/:token`.
 7. Detail pages use `useDetailItem(type)`, which reads the token from the route, fetches `/api/{type}/:token.json` and records the view in recently viewed.
 8. `News` reads the tab from `?tab=` and fetches only that feed through `useNews`; stories are mapped to `NewsItem`.
+9. A news row opens `/news/:id`, where `NewsDetail` loads the story and its comment tree through `useNewsStory`. Discussions stay in memory only.
 
 ## State Management
 
@@ -73,7 +75,7 @@ The news page has its own path: `News` → `useNews` → `lib/news.ts`, which re
 | Recently viewed | `RecentlyViewedContext` | localStorage (with TTL) |
 | Theme | `useTheme` | localStorage (`theme`), falls back to the OS preference |
 | Modal state | `ModalContext` | None |
-| API data cache | React Query | In memory (10 min stale, analytics 1 h, news 30 min); list items drop `raw` |
+| API data cache | React Query | In memory (10 min stale, analytics 1 h, news 30 min, one story 5 min); list items drop `raw` |
 | Package lists, analytics + news between visits | `lib/queryPersister.ts` | IndexedDB (`brewlens_query_cache`, 7-day max age, versioned by `CACHE_VERSION`) |
 
 ## Routing
@@ -88,6 +90,7 @@ Routes use clean URLs (`BrowserRouter`).
 | `/formula/:token` | `FormulaeDetail` |
 | `/analytics` | `Analytics` |
 | `/news` (`?tab=apps`, `macos`; `?sort=relevance`, `recent`) | `News` |
+| `/news/:id` | `NewsDetail` |
 | `/installation` | `Installation` |
 | `/about` | `About` |
 
@@ -105,6 +108,7 @@ GitHub Pages has no SPA fallback, so three pieces work together:
 
 - Every page calls `useDocumentMeta({ title, description })`, which sets the title, meta description, Open Graph / Twitter tags and canonical URL, and restores the defaults on unmount.
 - `prerender.mjs` mirrors those titles and descriptions in the static HTML.
+- News story pages (`/news/:id`) are not prerendered or listed in the sitemap: they load through the `404.html` fallback.
 - `public/robots.txt`, `public/llms.txt` and `public/manifest.webmanifest` describe the site for crawlers, AI agents and installable-app support.
 
 ## Styling
@@ -116,7 +120,7 @@ GitHub Pages has no SPA fallback, so three pieces work together:
 
 ## Key Design Decisions
 
-- **No backend** — package data from Homebrew's public API, news from a keyless public API; no auth, no API keys
+- **No backend** — package data from Homebrew's public API, news from keyless public APIs; no auth, no API keys
 - **React Query** — handles caching, deduplication, and stale-while-revalidate
 - **Shareable URLs** — view state on `/all` lives in search params; every package has its own prerendered page
 - **Factory pattern for modals** — `openModal(() => <Component />)` prevents re-render loops from JSX stored in context state
