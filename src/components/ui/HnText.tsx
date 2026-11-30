@@ -20,6 +20,15 @@ function render(nodes: HnNode[]): ReactNode {
                 );
             case 'p':
                 return <p key={i} className="mt-2 mb-0">{render(node.children)}</p>;
+            case 'quote':
+                // The accent bar sets it apart from the grey lines beside replies.
+                return (
+                    <blockquote key={i} className="mx-0 mt-2 mb-0 border-l-[3px] border-accent/50 pl-3 text-muted">
+                        {render(node.children)}
+                    </blockquote>
+                );
+            case 'footnote':
+                return <p key={i} className="mt-2 mb-0 text-[13px] text-muted">{render(node.children)}</p>;
             case 'i':
                 return <i key={i}>{render(node.children)}</i>;
             case 'pre':
@@ -38,7 +47,7 @@ function render(nodes: HnNode[]): ReactNode {
 export function HnText({ html, className }: { html: string; className?: string }) {
     const nodes = useMemo(() => parseHnHtml(html), [html]);
     return (
-        <div className={cn('max-w-[80ch] text-[15px] leading-[1.6] text-ink-soft [overflow-wrap:anywhere]', className)}>
+        <div className={cn('max-w-[80ch] text-[15px] leading-[1.6] text-ink [overflow-wrap:anywhere] [&>:first-child]:mt-0', className)}>
             {render(nodes)}
         </div>
     );
