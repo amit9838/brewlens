@@ -235,7 +235,7 @@ Package presentations: `AppCard` (grid), `AppRow` (list), `CompactRow` (Editor's
 
 `fetchBrandIcon(name, homepage)` finds a package's mark on Simple Icons: the name must match a title or alias, and the icon's source must belong to the homepage (or the name is listed in `data/brandIcons.ts`). `fetchFallbackIcon` does the same against the old v3 release on jsDelivr, and gives a `github.com` homepage with no mark of its own GitHub's. Both return the brand colour and path data, or `null`. Each icon list comes from jsDelivr once per visit; upgrade SVGs come from `cdn.simpleicons.org`, fallback ones from jsDelivr.
 
-`useBrandIcon` wraps it in React Query (persisted, scope `brandIcon`). `useFallbackIcon` runs once `AppIcon` finds no usable favicon.
+`useBrandIcon` wraps it in React Query (persisted, scope `brandIcon`; a match stays fresh for 7 days, a miss for one). `useFallbackIcon` runs once `AppIcon` finds no usable favicon.
 
 ---
 

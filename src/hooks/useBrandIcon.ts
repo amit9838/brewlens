@@ -5,6 +5,8 @@
 import { useQuery } from '@tanstack/react-query';
 import { fetchBrandIcon, fetchFallbackIcon, type BrandIcon } from '../lib/simpleIcons';
 
+const DAY = 1000 * 60 * 60 * 24;
+
 function useIconQuery(
     kind: 'upgrade' | 'fallback', name: string, homepage: string | undefined, enabled: boolean,
 ) {
@@ -13,8 +15,8 @@ function useIconQuery(
         queryFn: (): Promise<BrandIcon | null> =>
             (kind === 'upgrade' ? fetchBrandIcon : fetchFallbackIcon)(name, homepage!),
         enabled: enabled && !!homepage,
-        // Logos change rarely. A miss is checked again, so new matches show up.
-        staleTime: (query) => (query.state.data ? 1000 * 60 * 60 * 24 * 7 : 0),
+        // Logos change rarely. A miss is checked again sooner, so new matches show up.
+        staleTime: (query) => (query.state.data ? 7 * DAY : DAY),
         retry: false,
     });
     return data ?? null;
