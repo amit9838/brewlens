@@ -62,7 +62,7 @@ export const CommentThread = memo(function CommentThread({ comment, depth = 0, r
     };
 
     return (
-        <li tabIndex={-1} className={cn('flex min-w-0 flex-col gap-1', depth === 0 && 'border-b border-line py-4 last:border-b-0')}>
+        <li tabIndex={-1} className={cn('flex min-w-0 flex-col gap-1', depth === 0 && 'border-b border-line-strong py-5 last:border-b-0')}>
             {/* One row while open. Collapsed, the button moves below the author; it stays the
                 same element either way, so keyboard focus isn't lost. */}
             <div className={cn('flex min-w-0 gap-x-2', open ? 'items-center' : 'flex-col items-start')}>

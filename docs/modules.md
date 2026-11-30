@@ -308,7 +308,7 @@ The `/stories` page: one tab per feed, kept in `?tab=` (Top Stories is the defau
 
 ## `src/components/page/NewsDetail.tsx`
 
-The `/stories/:id` page: story card (**Read article**, **Open on Hacker News**), the text of a text post, and comments, 20 top-level threads at a time. A job post shows **View job post** and no comments. `SkeletonStory` is its loading state. Read only.
+The `/stories/:id` page: one card holding the story (**Read article**, **Open on Hacker News**), the text of a text post, and comments, 20 top-level threads at a time. A job post shows **View job post** and no comments. `SkeletonStory` is its loading state. Read only.
 
 ## `src/components/ui/CommentThread.tsx`
 

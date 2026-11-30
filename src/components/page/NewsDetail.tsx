@@ -13,7 +13,7 @@ import { hostName, timeAgo } from '../../lib/format';
 import { AppIcon } from '../ui/AppIcon';
 import { CommentThread } from '../ui/CommentThread';
 import { HnText } from '../ui/HnText';
-import { BackButton, Card, CardTitle, EmptyState, IconButton, PillButton, PillLink } from '../ui/kit';
+import { BackButton, CardTitle, EmptyState, IconButton, PillButton, PillLink } from '../ui/kit';
 import ErrorState from './Error';
 import SkeletonStory from './SkeletonStory';
 import type { NewsStory } from '../../types';
@@ -27,7 +27,7 @@ function StoryHeader({ story }: { story: NewsStory }) {
     const published = new Date(story.publishedAt);
     const isTextPost = story.url === story.discussionUrl;
     return (
-        <Card className="gap-5">
+        <header className="flex flex-col gap-5 p-4 sm:p-6">
             <div className="flex items-start gap-4">
                 <AppIcon name={hostName(story.url)} homepage={new URL(story.url).origin} size={56} />
                 <div className="flex min-w-0 flex-col gap-2">
@@ -55,7 +55,7 @@ function StoryHeader({ story }: { story: NewsStory }) {
                 <PillLink href={story.discussionUrl}>Open on Hacker News<ArrowUpRight size={18} aria-hidden="true" /></PillLink>
             </div>
             {story.html && <HnText html={story.html} className="border-t border-line pt-4" />}
-        </Card>
+        </header>
     );
 }
 
@@ -75,13 +75,13 @@ function Comments({ story }: { story: NewsStory & { comments: number } }) {
     }
 
     return (
-        <section className="flex flex-col gap-3">
+        <section className="flex flex-col gap-1 px-4 pt-5 sm:px-6">
             <CardTitle>{plural(story.comments, 'comment')}</CardTitle>
-            <ul className="m-0 list-none rounded-3xl bg-raised px-4 py-0 shadow-[0_0_0_1px_var(--line)] sm:px-6">
+            <ul className="m-0 list-none p-0">
                 {story.thread.slice(0, limit).map((comment) => <CommentThread key={comment.id} comment={comment} />)}
             </ul>
             {remaining > 0 && (
-                <div className="flex justify-center pt-2">
+                <div className="flex justify-center border-t border-line-strong py-5">
                     <PillButton onClick={() => setLimit((n) => n + PAGE_SIZE)}>
                         Show more ({plural(remaining, 'thread')} left)
                     </PillButton>
@@ -113,11 +113,17 @@ export default function NewsDetail() {
             </div>
 
             {story ? (
-                <>
+                <article className="overflow-hidden rounded-3xl bg-raised shadow-[0_0_0_1px_var(--line)]">
                     <StoryHeader story={story} />
-                    {/* Keyed so "Show more" starts over for another story. */}
-                    {story.comments !== undefined && <Comments key={story.id} story={{ ...story, comments: story.comments }} />}
-                </>
+                    {story.comments !== undefined && (
+                        <>
+                            {/* A band, darker than the card, between the story and its discussion. */}
+                            <div aria-hidden="true" className="h-1 bg-line-strong dark:bg-canvas" />
+                            {/* Keyed so "Show more" starts over for another story. */}
+                            <Comments key={story.id} story={{ ...story, comments: story.comments }} />
+                        </>
+                    )}
+                </article>
             ) : story === null ? (
                 <EmptyState
                     icon={<Newspaper size={24} />}

@@ -1,7 +1,7 @@
 /**
  * @file SkeletonStory.tsx
- * Placeholder for the story detail page, shaped like it: the story card, the
- * comment count and a few threads with replies, so nothing jumps when it loads.
+ * Placeholder for the story detail page, shaped like it: one card with the story,
+ * the comment count and a few threads with replies, so nothing jumps when it loads.
  */
 import { cn } from '../../lib/utils';
 
@@ -34,8 +34,8 @@ function Comment({ lines }: { lines: string[] }) {
 
 export default function SkeletonStory() {
     return (
-        <div role="status" aria-label="Loading story" className="flex flex-col gap-6">
-            <div className="flex flex-col gap-5 rounded-3xl bg-surface p-6">
+        <div role="status" aria-label="Loading story" className="overflow-hidden rounded-3xl bg-raised shadow-[0_0_0_1px_var(--line)]">
+            <div className="flex flex-col gap-5 p-4 sm:p-6">
                 <div className="flex items-start gap-4">
                     <Pulse className="h-14 w-14 shrink-0 !rounded-lg" />
                     <div className="flex min-w-0 flex-1 flex-col gap-2">
@@ -57,11 +57,13 @@ export default function SkeletonStory() {
                 </div>
             </div>
 
-            <div className="flex flex-col gap-3">
+            <div className="h-1 bg-line-strong dark:bg-canvas" />
+
+            <div className="flex flex-col gap-1 px-4 pt-5 sm:px-6">
                 <div className="flex h-7 items-center"><Pulse className="h-5 w-36" /></div>
-                <div className="rounded-3xl bg-raised px-4 shadow-[0_0_0_1px_var(--line)] sm:px-6">
+                <div>
                     {THREADS.map((thread, i) => (
-                        <div key={i} className="flex flex-col gap-1 border-b border-line py-4 last:border-b-0">
+                        <div key={i} className="flex flex-col gap-1 border-b border-line-strong py-5 last:border-b-0">
                             <Comment lines={thread.lines} />
                             {thread.replies.length > 0 && (
                                 <div className="mt-2 flex flex-col gap-3 border-l-2 border-line pl-3 sm:pl-4">
