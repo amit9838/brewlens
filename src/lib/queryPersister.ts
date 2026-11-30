@@ -1,6 +1,6 @@
 /**
  * @file queryPersister.ts
- * Keeps the package lists and analytics in IndexedDB between visits, so a repeat
+ * Keeps the package lists, analytics, news and brand icons in IndexedDB between visits, so a repeat
  * visit renders the catalogue at once and React Query refreshes it in the background.
  * Used by `PersistQueryClientProvider` in `App.tsx`.
  */
@@ -14,17 +14,18 @@ export const CACHE_MAX_AGE = 1000 * 60 * 60 * 24 * 7; // 7 days
 
 /**
  * Bump this whenever the shape of a saved query changes (`BrewItem`, `normalizeItem`,
- * `AnalyticsData`), so old data is discarded rather than read with the wrong shape.
+ * `AnalyticsData`, `NewsItem`, `BrandIcon`), so old data is discarded rather than read with the wrong shape.
  */
-const CACHE_VERSION = 'v2'; // v2: new open-source detection (getSourceCodeStatus)
+const CACHE_VERSION = 'v3'; // v3: brand icon lookups changed
 
-/** Only the full lists (`['brew', type]`, no URL), analytics and screenshot lookups are worth saving. */
+/** Only the full lists (`['brew', type]`, no URL), analytics, screenshot lookups, brand icons and news are worth saving. */
 function shouldPersist(query: Query): boolean {
     if (!defaultShouldDehydrateQuery(query)) return false; // successful queries only
     const [scope, , url] = query.queryKey;
     // `url == null`, not `=== undefined`: a restored key went through JSON, which turns
     // `['brew', 'cask', undefined]` into `['brew', 'cask', null]`.
-    return (scope === 'brew' && url == null) || scope === 'analytics' || scope === 'screenshots';
+    return (scope === 'brew' && url == null)
+        || scope === 'analytics' || scope === 'screenshots' || scope === 'news' || scope === 'brandIcon';
 }
 
 const persister = createAsyncStoragePersister({

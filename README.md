@@ -38,6 +38,7 @@ Homebrew is brilliant — but `brew search` and formula pages weren't built for 
 - Instant, keyboard-first search across every cask and formula — press <kbd>⌘K</kbd> / <kbd>Ctrl K</kbd> anywhere
 - Category browsing — dev tools, AI & LLM, design, databases, networking, and more
 - Top charts ranked by Homebrew's official 30-day install analytics
+- A Stories page with Hacker News top stories, new Mac apps, Y Combinator launches and job posts, and macOS stories, with comments in collapsible threads
 - Step-by-step [installation guide](https://amit9838.github.io/brewlens/installation) for macOS, Linux, and Windows (WSL)
 
 **Inspect**
@@ -57,9 +58,10 @@ Homebrew is brilliant — but `brew search` and formula pages weren't built for 
 
 | Page | What you'll find |
 | --- | --- |
-| [Discover](https://amit9838.github.io/brewlens/) | Featured app, Editor's Picks, your shelf (bookmarks and recently viewed), top charts, and categories |
+| [Discover](https://amit9838.github.io/brewlens/) | Featured app, Editor's Picks, your shelf (bookmarks and recently viewed, shown once you have either), top charts, and categories |
 | [Explore](https://amit9838.github.io/brewlens/all) | Every cask and formula with search, categories, filters, grid or list view, and an A–Z jump index |
 | [Charts](https://amit9838.github.io/brewlens/analytics) | Most-installed packages over 30, 90, and 365 days |
+| [Stories](https://amit9838.github.io/brewlens/stories) | Hacker News stories (top, new apps, Launch HN, YC jobs, macOS) and their comments; voting and replying stay on Hacker News |
 | [Installation Guide](https://amit9838.github.io/brewlens/installation) | Copy-paste Homebrew setup, platform by platform |
 | [About](https://amit9838.github.io/brewlens/about) | The project, its data sources, and how to contribute |
 
@@ -115,8 +117,10 @@ The app is hosted under a sub-path (`/brewlens/`) with clean URLs. After the Vit
 ## Data & Privacy
 
 - All package metadata and analytics come client-side from the official [Homebrew API](https://formulae.brew.sh). BrewLens is **read-only** — it never installs or modifies anything on your machine.
-- A few other public services are used for visuals only. They receive the app being looked up (its homepage domain or identifier) and, like any web request, your IP address — nothing about you or your bookmarks:
+- The Stories pages read Hacker News through its [search API](https://hn.algolia.com/api) and, for the order of comments, its [official API](https://github.com/HackerNews/API), only when you open them.
+- A few other public services are used for visuals only. They receive the app or story link being looked up (its domain or identifier) and, like any web request, your IP address — nothing about you or your bookmarks:
   - app icons from Google's favicon service (and the [wsrv.nl](https://wsrv.nl) image proxy, to adapt dark icons to dark mode)
+  - higher-quality app logos from [Simple Icons](https://simpleicons.org) (its icon lists, and stand-ins for missing favicons, are served by [jsDelivr](https://www.jsdelivr.com))
   - screenshots on package pages from Apple's [iTunes Search API](https://performance-partners.apple.com/search-api) and [Flathub](https://flathub.org)
 - Bookmarks, history, and theme preference live in **your browser's local storage**; cached package data lives in its IndexedDB. No accounts, no tracking.
 

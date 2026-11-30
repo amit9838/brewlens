@@ -60,25 +60,29 @@ const CategoryChip = ({ item, className }: { item: BrewItem; className?: string 
     return <Chip className={cn('max-w-[10rem] truncate', category.style.badgeBg, category.style.badgeColor, className)}>{category.label}</Chip>;
 };
 
+/** The tap a package comes from; the Homebrew API only lists these two. */
+const tapOf = (i: BrewItem) => (i.type === 'cask' ? 'homebrew/cask' : 'homebrew/core');
+
 /** Grid card used on Explore and My Shelf. */
 export const AppCard = memo(({ item }: { item: BrewItem }) => {
     const status = statusOf(item);
     return (
-        <article className="relative isolate flex flex-col gap-2.5 rounded-[14px] border border-line bg-surface p-3.5 transition-colors hover:bg-chip">
-            <FaviconGlow homepage={item.homepage} />
-            <div className="flex items-start justify-between gap-2">
-                <AppIcon name={item.name} homepage={item.homepage} size={44} />
-                {item.package.isFoss && <Chip tone="oss">Open Source</Chip>}
+        <article className="relative flex flex-col rounded-2xl bg-surface p-6 transition-colors hover:bg-chip">
+            <div className="flex items-center gap-4">
+                <AppIcon name={item.name} homepage={item.homepage} size={56} plate />
+                <div className="min-w-0 flex-1">
+                    <StretchLink to={`/${item.type}/${item.token}`} className="text-xl leading-tight font-bold tracking-[-0.015em]">
+                        <span className="line-clamp-2 break-words">{item.name}</span>
+                    </StretchLink>
+                    <div className="mt-1 truncate text-[13px] text-muted">{tapOf(item)}</div>
+                </div>
             </div>
-            <div className="flex-1">
-                <StretchLink to={`/${item.type}/${item.token}`} className="text-base font-bold">{item.name}</StretchLink>
-                <p className="mb-0 mt-0.5 line-clamp-2 text-[13px] leading-[1.4] text-muted">{item.desc}</p>
+            <div className="mt-5 flex flex-wrap items-center gap-2">
+                <Chip className="h-6 max-w-full truncate bg-line-strong text-xs font-medium text-muted">{versionLabel(item.version)}</Chip>
+                {status && <Chip tone="danger" className="h-6 px-4 text-xs font-medium">{status}</Chip>}
+                {item.package.isFoss && <Chip tone="oss" className="h-6 text-xs font-medium">Open Source</Chip>}
             </div>
-            <div className="flex flex-wrap items-center gap-1.5">
-                <CategoryChip item={item} />
-                <Chip tone="raised" mono className="max-w-[9rem] truncate">{versionLabel(item.version)}</Chip>
-                {status && <Chip tone="warn">{status}</Chip>}
-            </div>
+            <p className="mt-2.5 mb-0 line-clamp-2 text-sm leading-[1.4] break-words text-ink-soft">{item.desc}</p>
         </article>
     );
 });

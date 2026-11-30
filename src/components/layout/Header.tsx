@@ -4,7 +4,7 @@
  * bookmarks and GitHub. The theme toggle lives in the sidebar.
  */
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { BarChart3, Bookmark, Compass, Home, Menu, Search, Star, Github } from 'lucide-react';
+import { BarChart3, Bookmark, Compass, Home, Menu, Newspaper, Search, Star, Github } from 'lucide-react';
 import logo from '../../assets/brewlens_logo.png';
 import { useModal } from '../contexts/ModalContexts';
 import { useBookmarks } from '../contexts/BookmarksContext';
@@ -20,6 +20,8 @@ const NAV = [
     { to: '/', label: 'Discover', icon: Home, end: true },
     { to: '/all', label: 'Explore', icon: Compass },
     { to: '/analytics', label: 'Charts', icon: BarChart3 },
+    // Wraps the header onto two rows below `lg`; the sidebar still lists it there.
+    { to: '/stories', label: 'Stories', icon: Newspaper, className: 'max-lg:hidden' },
 ];
 
 interface HeaderProps {
@@ -62,6 +64,7 @@ export const Header: React.FC<HeaderProps> = ({ setIsOpen, isOpen }) => {
                         className={({ isActive }) => cn(
                             'flex h-11 items-center gap-2 rounded-full px-[18px] text-base font-semibold no-underline transition-colors',
                             isActive ? 'bg-accent-tint text-accent-tint-ink' : 'text-ink hover:bg-chip hover:text-ink',
+                            n.className,
                         )}
                     >
                         {({ isActive }) => (

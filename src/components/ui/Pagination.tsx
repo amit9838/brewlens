@@ -6,6 +6,7 @@
 import React, { useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { cn } from '../../lib/utils';
+import { Dropdown } from './Dropdown';
 
 interface PaginationProps {
     pagination: { currentPage: number; setCurrentPage: (p: number) => void; totalPages: number };
@@ -23,6 +24,8 @@ function pageList(current: number, total: number): (number | '…')[] {
     });
     return out;
 }
+
+const PAGE_SIZES = [24, 48, 96, 192].map((n) => ({ value: String(n), label: String(n) }));
 
 const circle = 'flex h-11 min-w-11 cursor-pointer items-center justify-center rounded-full text-sm font-bold';
 
@@ -64,12 +67,19 @@ export const Pagination: React.FC<PaginationProps> = ({ pagination, itemsPerPage
                     <input id="jump-page" type="number" min={1} max={totalPages} placeholder="#" value={jump} onChange={(e) => setJump(e.target.value)}
                         className="h-11 w-20 rounded-xl border border-line-strong bg-raised px-2 text-center text-ink outline-none focus:border-accent" />
                 </form>
-                <label className="flex items-center gap-2.5">Per page
-                    <select value={itemsPerPage} onChange={(e) => setItemsPerPage(Number(e.target.value))}
-                        className="h-11 cursor-pointer rounded-xl border border-line-strong bg-raised px-3 text-sm text-ink">
-                        {[24, 48, 96, 192].map((n) => <option key={n} value={n}>{n}</option>)}
-                    </select>
-                </label>
+                <div className="flex items-center gap-2.5">
+                    <span aria-hidden="true">Per page</span>
+                    {/* Opens upwards: the pagination sits at the bottom of the page. */}
+                    <Dropdown
+                        label="Items per page"
+                        variant="outline"
+                        shape="box"
+                        value={String(itemsPerPage)}
+                        onChange={(v) => setItemsPerPage(Number(v))}
+                        options={PAGE_SIZES}
+                        menuClassName="top-auto bottom-full mt-0 mb-2 w-28"
+                    />
+                </div>
             </div>
         </nav>
     );

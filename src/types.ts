@@ -93,3 +93,41 @@ export interface BrewItem {
     /** Pre-computed lowercase search index for fast filtering */
     _searchString: string;
 }
+
+/** The tabs of the Stories page. */
+export type NewsFeed = 'top' | 'apps' | 'launches' | 'jobs' | 'macos';
+
+/** One Hacker News story or job post. */
+export interface NewsItem {
+    id: string;
+    title: string;
+    /** Article link; the discussion page when a story has no article */
+    url: string;
+    /** Unix time in milliseconds */
+    publishedAt: number;
+    discussionUrl: string;
+    /** Absent on job posts, which can't be voted or commented on */
+    points?: number;
+    /** Absent on job posts */
+    comments?: number;
+    author?: string;
+}
+
+/** One comment on a story, with its replies. */
+export interface NewsComment {
+    id: string;
+    author?: string;
+    /** Unix time in milliseconds */
+    publishedAt: number;
+    /** Hacker News HTML, shown only through `parseHnHtml`; empty when the comment was deleted */
+    html: string;
+    replies: NewsComment[];
+}
+
+/** A story with its discussion, for the story detail page. */
+export interface NewsStory extends NewsItem {
+    /** Body of a text post, as Hacker News HTML */
+    html?: string;
+    /** Top-level comments, in Hacker News order when it is available */
+    thread: NewsComment[];
+}

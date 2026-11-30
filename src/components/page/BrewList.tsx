@@ -224,7 +224,7 @@ export const BrewList: React.FC = () => {
                             action={(search || filterCount > 0) ? <PillButton variant="outline" className="text-sm" onClick={() => { setParam('q', null); clearFilters(); }}>Clear search & filters</PillButton> : undefined}
                         />
                     ) : viewMode === 'grid' ? (
-                        <div className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-4">
+                        <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,320px),1fr))] gap-4">
                             {currentData.map((item) => <AppCard key={item.id} item={item} />)}
                         </div>
                     ) : (
