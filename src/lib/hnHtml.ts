@@ -3,8 +3,8 @@
  * Turns the HTML of a Hacker News comment into a small tree that is safe to render.
  * Comments are written by strangers, so the HTML is never inserted into the page:
  * only the tags below survive, without attributes, and anything else is reduced to
- * its text. Quotes, footnotes and lists, which Hacker News has no markup for, are
- * told apart by how a paragraph or line starts.
+ * its text. Hacker News has no markup for quotes, footnotes, lists or inline code,
+ * so those are read from the way people type them.
  */
 import { webUrl } from './format';
 
@@ -19,6 +19,8 @@ export type HnNode =
 const LIST_MARKER = /^\s*(?:[-*•]|(\d{1,2})[.)])\s+/;
 /** A line break followed by a list marker. */
 const BEFORE_ITEM = /\n(?=\s*(?:[-*•]|\d{1,2}[.)])\s)/;
+/** Text between backticks on one line; the capture keeps it when splitting. */
+const BACKTICKED = /`([^`\n]+)`/;
 
 /** Elements whose content isn't meant to be read. */
 const DROPPED = new Set(['script', 'style']);
@@ -37,6 +39,19 @@ function toNodes(parent: Node): HnNode[] {
             if (href) return [{ type: 'a', href, children }];
         }
         return children;
+    });
+}
+
+/** `` `like this` `` becomes inline code. Code blocks, code and link text stay as typed. */
+function markCode(nodes: HnNode[]): HnNode[] {
+    return nodes.flatMap((node): HnNode[] => {
+        if (node.type === 'p' || node.type === 'i') return [{ ...node, children: markCode(node.children) }];
+        if (node.type !== 'text') return [node];
+        // Splitting on a capture group puts the code at the odd positions.
+        return node.text.split(BACKTICKED).flatMap((text, i): HnNode[] => {
+            if (i % 2) return [{ type: 'code', children: [{ type: 'text', text }] }];
+            return text ? [{ type: 'text', text }] : [];
+        });
     });
 }
 
@@ -116,5 +131,5 @@ function toLists(nodes: HnNode[]): HnNode[] {
 /** `DOMParser` builds an inert document: no scripts run and nothing is loaded. */
 export function parseHnHtml(html: string): HnNode[] {
     const body = new DOMParser().parseFromString(html, 'text/html').body;
-    return toLists(wrapOpening(toNodes(body)).flatMap(splitItems).map(toneParagraph));
+    return toLists(wrapOpening(markCode(toNodes(body))).flatMap(splitItems).map(toneParagraph));
 }

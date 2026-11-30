@@ -45,7 +45,12 @@ function render(nodes: HnNode[]): ReactNode {
                     </pre>
                 );
             case 'code':
-                return <code key={i} className="font-mono">{render(node.children)}</code>;
+                // Highlighted when it sits in a sentence; a block already has its own box.
+                return (
+                    <code key={i} className="rounded-md bg-line-strong px-1.5 py-0.5 font-mono text-[0.9em] in-[pre]:bg-transparent in-[pre]:p-0 in-[pre]:text-[1em]">
+                        {render(node.children)}
+                    </code>
+                );
         }
     });
 }
