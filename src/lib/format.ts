@@ -72,6 +72,12 @@ export function tileColor(seed: string): string {
     return TILE_COLORS[Math.abs(h) % TILE_COLORS.length];
 }
 
+/** Perceived brightness of a `#RRGGBB` colour, from 0 (black) to 1 (white). */
+export function luminance(hex: string): number {
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
 /** One or two letters for an icon tile: "Azure CLI" → "A", "jq" → "jq". */
 export function tileLetters(name: string): string {
     const clean = name.trim();
