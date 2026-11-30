@@ -143,7 +143,7 @@ useNewsStory(id: string) // React Query, key ['news-story', id], 5 min stale, no
 
 ## `src/lib/hnHtml.ts` and `src/components/ui/HnText.tsx`
 
-Comment HTML is written by strangers. `parseHnHtml(html)` reads it with `DOMParser`, which runs no scripts, into a small tree: only `p`, `i`, `pre`, `code` and web links survive, without attributes; `script` and `style` are dropped and anything else becomes its text. The leading text is wrapped in a paragraph, and a paragraph starting with `>` (also inside italics) becomes a `quote`, without the `>`, or with `[1]` a `footnote`. `HnText` renders that tree as React elements: the writer's own text in `ink`, quotes muted behind an accent bar, footnotes muted and smaller. Don't render this HTML any other way.
+Comment HTML is written by strangers. `parseHnHtml(html)` reads it with `DOMParser`, which runs no scripts, into a small tree: only `p`, `i`, `pre`, `code` and web links survive, without attributes; `script` and `style` are dropped and anything else becomes its text. The leading text is wrapped in a paragraph, and a paragraph starting with `>` (also inside italics) becomes a `quote`, without the `>`, or with `[1]` a `footnote`. Paragraphs or lines starting with `-`, `*`, `•`, `1.` or `1)` become `ul` / `ol` lists. `HnText` renders that tree as React elements: the writer's own text in `ink`, quotes muted behind an accent bar, footnotes muted and smaller. Don't render this HTML any other way.
 
 ---
 

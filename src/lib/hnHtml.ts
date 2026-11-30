@@ -3,15 +3,22 @@
  * Turns the HTML of a Hacker News comment into a small tree that is safe to render.
  * Comments are written by strangers, so the HTML is never inserted into the page:
  * only the tags below survive, without attributes, and anything else is reduced to
- * its text. Quotes and footnotes, which Hacker News has no markup for, are told
- * apart by how a paragraph starts.
+ * its text. Quotes, footnotes and lists, which Hacker News has no markup for, are
+ * told apart by how a paragraph or line starts.
  */
 import { webUrl } from './format';
 
 export type HnNode =
     | { type: 'text'; text: string }
     | { type: 'p' | 'quote' | 'footnote' | 'i' | 'pre' | 'code'; children: HnNode[] }
-    | { type: 'a'; href: string; children: HnNode[] };
+    | { type: 'a'; href: string; children: HnNode[] }
+    | { type: 'ul' | 'li'; children: HnNode[] }
+    | { type: 'ol'; start: number; children: HnNode[] };
+
+/** "- ", "* ", "• ", "1. " or "1) " */
+const LIST_MARKER = /^\s*(?:[-*•]|(\d{1,2})[.)])\s+/;
+/** A line break followed by a list marker. */
+const BEFORE_ITEM = /\n(?=\s*(?:[-*•]|\d{1,2}[.)])\s)/;
 
 /** Elements whose content isn't meant to be read. */
 const DROPPED = new Set(['script', 'style']);
@@ -66,8 +73,48 @@ function toneParagraph(node: HnNode): HnNode {
     return /^\s*\[\d+\]/.test(first.text) ? { type: 'footnote', children: node.children } : node;
 }
 
+/** Lines of a paragraph that start with a list marker become paragraphs of their own. */
+function splitItems(node: HnNode): HnNode[] {
+    if (node.type !== 'p') return [node];
+    const parts: HnNode[][] = [[]];
+    for (const child of node.children) {
+        if (child.type !== 'text') {
+            parts[parts.length - 1].push(child);
+            continue;
+        }
+        child.text.split(BEFORE_ITEM).forEach((text, i) => {
+            if (i > 0) parts.push([]);
+            parts[parts.length - 1].push({ type: 'text', text });
+        });
+    }
+    return parts
+        .filter((children) => children.some((c) => c.type !== 'text' || c.text.trim()))
+        .map((children) => ({ type: 'p', children }));
+}
+
+/** Gathers paragraphs that start with a list marker into lists, without the marker. */
+function toLists(nodes: HnNode[]): HnNode[] {
+    const result: HnNode[] = [];
+    for (const node of nodes) {
+        const first = node.type === 'p' ? openingText(node.children) : undefined;
+        const marker = first?.text.match(LIST_MARKER);
+        if (node.type !== 'p' || !first || !marker) {
+            result.push(node);
+            continue;
+        }
+        first.text = first.text.slice(marker[0].length);
+        const type = marker[1] ? 'ol' : 'ul';
+        const item: HnNode = { type: 'li', children: node.children };
+        const last = result[result.length - 1];
+        if (last && last.type === type) last.children.push(item);
+        else if (type === 'ol') result.push({ type, start: Number(marker[1]), children: [item] });
+        else result.push({ type, children: [item] });
+    }
+    return result;
+}
+
 /** `DOMParser` builds an inert document: no scripts run and nothing is loaded. */
 export function parseHnHtml(html: string): HnNode[] {
     const body = new DOMParser().parseFromString(html, 'text/html').body;
-    return wrapOpening(toNodes(body)).map(toneParagraph);
+    return toLists(wrapOpening(toNodes(body)).flatMap(splitItems).map(toneParagraph));
 }

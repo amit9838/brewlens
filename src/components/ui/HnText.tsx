@@ -27,6 +27,12 @@ function render(nodes: HnNode[]): ReactNode {
                         {render(node.children)}
                     </blockquote>
                 );
+            case 'ul':
+                return <ul key={i} className="mt-2 mb-0 list-disc pl-5 marker:text-muted">{render(node.children)}</ul>;
+            case 'ol':
+                return <ol key={i} start={node.start} className="mt-2 mb-0 list-decimal pl-6 marker:text-muted">{render(node.children)}</ol>;
+            case 'li':
+                return <li key={i} className="mt-1 first:mt-0">{render(node.children)}</li>;
             case 'footnote':
                 return <p key={i} className="mt-2 mb-0 text-[13px] text-muted">{render(node.children)}</p>;
             case 'i':
