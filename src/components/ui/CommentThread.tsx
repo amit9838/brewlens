@@ -21,14 +21,14 @@ const REPLIES_AT_ONCE = 3;
 
 const countReplies = (c: NewsComment): number => c.replies.reduce((n, r) => n + 1 + countReplies(r), 0);
 
-/** A link-styled button that reveals more of the discussion. */
-function ShowMore({ count, label, onClick }: { count: number; label: string; onClick: () => void }) {
+/** The "+N show" link, for hidden replies and for a collapsed comment. */
+function ShowMore({ count, label, className, ...props }: React.ComponentPropsWithRef<'button'> & { count: number; label: string }) {
     return (
         <button
             type="button"
-            onClick={onClick}
             aria-label={`+${count} show ${label}`}
-            className="h-7 cursor-pointer self-start border-0 bg-transparent p-0 text-[13px] font-semibold text-accent-ink hover:underline"
+            {...props}
+            className={cn('h-7 cursor-pointer border-0 bg-transparent p-0 text-[13px] font-semibold text-accent-ink hover:underline', className)}
         >
             +{count} show
         </button>
@@ -48,12 +48,18 @@ export const CommentThread = memo(function CommentThread({ comment, depth = 0, r
     const [repliesShown, setRepliesShown] = useState(depth % LEVELS_AT_ONCE < LEVELS_AT_ONCE - 1);
     const [allShown, setAllShown] = useState(false);
     const listRef = useRef<HTMLUListElement>(null);
+    const toggleRef = useRef<HTMLButtonElement>(null);
     const author = comment.author ?? 'unknown';
     const published = new Date(comment.publishedAt);
     const hidden = countReplies(comment);
-    const replies = `${hidden} ${hidden === 1 ? 'reply' : 'replies'}`;
     const shown = allShown ? comment.replies : comment.replies.slice(0, REPLIES_AT_ONCE);
     const rest = comment.replies.length - shown.length;
+
+    // Collapsing swaps one button for the other, so focus follows to the new one.
+    const toggle = () => {
+        flushSync(() => setOpen((v) => !v));
+        toggleRef.current?.focus();
+    };
 
     // The pressed button disappears, so focus moves to the first comment it revealed.
     const reveal = (show: () => void, index: number) => {
@@ -63,8 +69,7 @@ export const CommentThread = memo(function CommentThread({ comment, depth = 0, r
 
     return (
         <li tabIndex={-1} className={cn('flex min-w-0 flex-col gap-1', depth === 0 && 'border-b border-line-strong py-5 last:border-b-0')}>
-            {/* One row while open. Collapsed, the button moves below the author; it stays the
-                same element either way, so keyboard focus isn't lost. */}
+            {/* One row while open. Collapsed, the "+N show" link sits below the author. */}
             <div className={cn('flex min-w-0 gap-x-2', open ? 'items-center' : 'flex-col items-start')}>
                 <div className="flex min-h-7 min-w-0 max-w-full flex-wrap items-center gap-x-2 text-[13px] text-muted">
                     <span className="truncate font-bold text-ink">{author}</span>
@@ -72,20 +77,20 @@ export const CommentThread = memo(function CommentThread({ comment, depth = 0, r
                     {depth > MAX_INDENT && replyingTo && <span className="truncate">replying to {replyingTo}</span>}
                 </div>
                 {/* Nothing sits under a comment without replies, so there is nothing to hide. */}
-                {hidden > 0 && (
+                {hidden > 0 && (open ? (
                     <button
+                        ref={toggleRef}
                         type="button"
-                        onClick={() => setOpen((v) => !v)}
-                        aria-expanded={open}
-                        aria-label={`${open ? 'Hide' : 'Show'} comment by ${author}${open ? '' : `, ${replies} hidden`}`}
-                        className={cn(
-                            'inline-flex h-7 min-w-7 shrink-0 cursor-pointer items-center justify-center rounded-full border-0 text-[13px] font-semibold',
-                            open ? 'bg-transparent px-1.5 text-muted hover:bg-chip hover:text-ink' : 'bg-accent-soft px-2.5 text-accent-ink hover:bg-accent-tint',
-                        )}
+                        onClick={toggle}
+                        aria-expanded
+                        aria-label={`Hide comment by ${author}`}
+                        className="inline-flex h-7 min-w-7 shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent px-1.5 text-[13px] font-semibold text-muted hover:bg-chip hover:text-ink"
                     >
-                        {open ? 'hide (−)' : `+${hidden} Show`}
+                        hide (−)
                     </button>
-                )}
+                ) : (
+                    <ShowMore ref={toggleRef} count={hidden} label={`comment by ${author}`} onClick={toggle} aria-expanded={false} />
+                ))}
             </div>
 
             {open && (
@@ -94,7 +99,10 @@ export const CommentThread = memo(function CommentThread({ comment, depth = 0, r
                         ? <HnText html={comment.html} />
                         : <p className="m-0 text-sm italic text-muted">Comment deleted</p>}
                     {comment.replies.length > 0 && !repliesShown && (
-                        <ShowMore count={hidden} label={`replies to ${author}`} onClick={() => reveal(() => setRepliesShown(true), 0)} />
+                        <ShowMore
+                            count={hidden} label={`replies to ${author}`} className="self-start"
+                            onClick={() => reveal(() => setRepliesShown(true), 0)}
+                        />
                     )}
                     {comment.replies.length > 0 && repliesShown && (
                         <ul ref={listRef} className={cn(
