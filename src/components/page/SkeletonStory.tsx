@@ -34,7 +34,7 @@ function Comment({ lines }: { lines: string[] }) {
 
 export default function SkeletonStory() {
     return (
-        <div role="status" aria-label="Loading story" className="overflow-hidden rounded-3xl bg-raised shadow-[0_0_0_1px_var(--line)]">
+        <div role="status" aria-label="Loading story" className="overflow-hidden rounded-3xl bg-surface/75 shadow-[0_0_0_1px_var(--line)] dark:bg-raised">
             <div className="flex flex-col gap-5 p-4 sm:p-6">
                 <div className="flex items-start gap-4">
                     <Pulse className="h-14 w-14 shrink-0 !rounded-lg" />
@@ -66,7 +66,7 @@ export default function SkeletonStory() {
                         <div key={i} className="flex flex-col gap-1 border-b border-line-strong py-5 last:border-b-0">
                             <Comment lines={thread.lines} />
                             {thread.replies.length > 0 && (
-                                <div className="mt-2 flex flex-col gap-3 border-l-2 border-line pl-3 sm:pl-4">
+                                <div className="mt-2 flex flex-col gap-3 border-l-2 border-line-strong pl-3 dark:border-line sm:pl-4">
                                     {thread.replies.map((lines, j) => <Comment key={j} lines={lines} />)}
                                 </div>
                             )}

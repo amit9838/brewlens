@@ -144,7 +144,7 @@ export default function NewsDetail() {
             </div>
 
             {story ? (
-                <article data-width={width} className="overflow-hidden rounded-3xl bg-raised shadow-[0_0_0_1px_var(--line)]">
+                <article data-width={width} className="overflow-hidden rounded-3xl bg-surface/75 shadow-[0_0_0_1px_var(--line)] dark:bg-raised">
                     <StoryHeader story={story} />
                     {story.comments !== undefined && (
                         <>

@@ -40,7 +40,7 @@ function render(nodes: HnNode[]): ReactNode {
             case 'pre':
                 // Code keeps its line breaks and scrolls sideways instead of wrapping.
                 return (
-                    <pre key={i} className="mt-3 mb-0 overflow-x-auto rounded-xl bg-chip p-3 text-[13px] [overflow-wrap:normal]">
+                    <pre key={i} className="mt-3 mb-0 overflow-x-auto rounded-xl bg-raised p-3 text-[13px] [overflow-wrap:normal] dark:bg-chip">
                         {render(node.children)}
                     </pre>
                 );

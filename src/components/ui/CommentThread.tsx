@@ -84,7 +84,7 @@ export const CommentThread = memo(function CommentThread({ comment, depth = 0, r
                         onClick={toggle}
                         aria-expanded
                         aria-label={`Hide comment by ${author}`}
-                        className="inline-flex h-7 min-w-7 shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent px-1.5 text-[13px] font-semibold text-muted hover:bg-chip hover:text-ink"
+                        className="inline-flex h-7 min-w-7 shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent px-1.5 text-[13px] font-semibold text-muted hover:bg-line-strong hover:text-ink"
                     >
                         hide (−)
                     </button>
@@ -108,7 +108,7 @@ export const CommentThread = memo(function CommentThread({ comment, depth = 0, r
                         <ul ref={listRef} className={cn(
                             'm-0 mt-2 flex list-none flex-col gap-3 p-0',
                             // The selector names this comment's own button, so parents' lines stay as they are.
-                            depth < MAX_INDENT && 'border-l-2 border-line pl-3 transition-colors sm:pl-4 [li:has(>div>button:is(:hover,:focus-visible))>&]:border-accent',
+                            depth < MAX_INDENT && 'border-l-2 border-line-strong pl-3 transition-colors dark:border-line sm:pl-4 [li:has(>div>button:is(:hover,:focus-visible))>&]:border-accent',
                         )}>
                             {shown.map((reply) => (
                                 <CommentThread key={reply.id} comment={reply} depth={depth + 1} replyingTo={author} />
