@@ -3,7 +3,8 @@
  * Rounded app tile. Shows the package's Simple Icons mark when one is known
  * (`useBrandIcon`), else its favicon. Without a usable favicon it shows the
  * fallback mark (`useFallbackIcon`), else a coloured letter tile (colour is
- * derived from the token so it is stable).
+ * derived from the token so it is stable). Y Combinator sites (Hacker News
+ * posts) always show the bundled YC logo.
  */
 import { memo, useEffect, useState } from 'react';
 import { hostName, tileColor, tileLetters } from '../../lib/format';
@@ -11,6 +12,7 @@ import { isDarkMonochrome } from '../../lib/iconTone';
 import { useIsDark } from '../../hooks/useIsDark';
 import { useBrandIcon, useFallbackIcon } from '../../hooks/useBrandIcon';
 import { BrandLogo } from './BrandLogo';
+import ycLogo from '../../assets/yc-logo.png';
 
 /**
  * For a site without a favicon, Google's service answers with a 16px globe. It
@@ -33,13 +35,15 @@ interface AppIconProps {
 }
 
 export const AppIcon = memo(({ name, homepage, size = 56, className = '', shadow = false, blend = false, radius, plate = false }: AppIconProps) => {
-    const url = homepage
+    const isYC = /(^|\.)ycombinator\.com$/.test(hostName(homepage ?? ''));
+    const url = isYC ? ycLogo : homepage
         ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(homepage)}&sz=128`
         : null;
     // The URL that failed, so a tile reused for another package tries again.
     const [failedUrl, setFailedUrl] = useState<string | null>(null);
     const isDark = useIsDark();
-    const brand = useBrandIcon(name, homepage);
+    // No lookup for YC: its logo is already here.
+    const brand = useBrandIcon(name, isYC ? undefined : homepage);
     // GitHub's favicon is a small mark on a white square, so it counts as unusable.
     const noFavicon = !url || failedUrl === url || hostName(homepage ?? '') === 'github.com';
     const fallback = useFallbackIcon(name, homepage, noFavicon && !brand);
@@ -47,11 +51,11 @@ export const AppIcon = memo(({ name, homepage, size = 56, className = '', shadow
     // Dark theme only: flag dark, near-monochrome logos (e.g. black GitHub mark) so we can lighten them.
     const [darkMark, setDarkMark] = useState(false);
     useEffect(() => {
-        if (!isDark || !url || noFavicon) return;
+        if (!isDark || !url || noFavicon || isYC) return;
         let live = true;
         isDarkMonochrome(url).then((v) => live && setDarkMark(v));
         return () => { live = false; };
-    }, [isDark, url, noFavicon]);
+    }, [isDark, url, noFavicon, isYC]);
     const base: React.CSSProperties = {
         width: size,
         height: size,
