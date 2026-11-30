@@ -25,7 +25,7 @@ function Comment({ lines }: { lines: string[] }) {
             </div>
             <div className="flex max-w-[88ch] flex-col">
                 {lines.map((width, i) => (
-                    <div key={i} className="flex h-6 items-center"><Pulse className={cn('h-3.5', width)} /></div>
+                    <div key={i} className="flex h-[27px] items-center"><Pulse className={cn('h-3.5', width)} /></div>
                 ))}
             </div>
         </div>
