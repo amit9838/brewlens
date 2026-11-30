@@ -181,7 +181,7 @@ When unsure, ask:
 | --- | --- |
 | Tag / badge | `Chip` (`tone`: neutral, raised, accent, oss, warn, danger, dark) |
 | Tabs / toggle between a few values | `Segmented` |
-| Pick one value from a menu (sort order) | `Dropdown` (`ui/Dropdown.tsx`) |
+| Pick one value from a menu (sort order, page size) | `Dropdown` (`ui/Dropdown.tsx`; `shape="box"` beside form fields) |
 | Section title with "See all" | `SectionHead` |
 | Button / link styled as a pill | `PillButton` / `PillLink` |
 | Icon-only button | `IconButton` |

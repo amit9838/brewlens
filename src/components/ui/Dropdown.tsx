@@ -1,6 +1,6 @@
 /**
  * @file Dropdown.tsx
- * Pill button (ghost by default) that opens a menu to pick one value, with an optional line of help
+ * Button (a ghost pill by default) that opens a menu to pick one value, with an optional line of help
  * under each option. Follows the listbox keyboard pattern: arrows, Home and End
  * move, Enter or Space picks, Escape or Tab closes.
  */
@@ -20,17 +20,20 @@ interface DropdownProps<T extends string> {
     className?: string;
     /** `outline` is the secondary button, for a dropdown that is a main control */
     variant?: 'ghost' | 'outline';
+    /** `box` is a rounded rectangle, to sit beside form fields */
+    shape?: 'pill' | 'box';
     /** The menu opens aligned to the button's left edge; override it for a button on the right. */
     menuClassName?: string;
 }
 
-export function Dropdown<T extends string>({ value, onChange, options, label, icon, className, variant = 'ghost', menuClassName }: DropdownProps<T>) {
+export function Dropdown<T extends string>({ value, onChange, options, label, icon, className, variant = 'ghost', shape = 'pill', menuClassName }: DropdownProps<T>) {
     const [open, setOpen] = useState(false);
     const rootRef = useRef<HTMLDivElement>(null);
     const buttonRef = useRef<HTMLButtonElement>(null);
     const listRef = useRef<HTMLUListElement>(null);
     const listId = useId();
     const selected = options.find((o) => o.value === value);
+    const box = shape === 'box';
 
     // On open, move focus to the selected option and close on a press outside.
     useEffect(() => {
@@ -89,7 +92,7 @@ export function Dropdown<T extends string>({ value, onChange, options, label, ic
                     e.preventDefault();
                     setOpen(true);
                 }}
-                className={cn('px-4', open && (variant === 'ghost' ? 'bg-chip' : 'bg-surface'))}
+                className={cn('px-4', box && 'rounded-xl text-sm', open && (variant === 'ghost' ? 'bg-chip' : 'bg-surface'))}
             >
                 {icon}
                 {selected?.label}
@@ -105,6 +108,7 @@ export function Dropdown<T extends string>({ value, onChange, options, label, ic
                     onKeyDown={onListKeyDown}
                     className={cn(
                         'absolute top-full left-0 z-20 m-0 mt-2 flex w-60 list-none flex-col gap-0.5 rounded-[20px] border border-line bg-raised p-1.5 shadow-pop',
+                        box && 'rounded-xl',
                         menuClassName,
                     )}
                 >
@@ -120,6 +124,7 @@ export function Dropdown<T extends string>({ value, onChange, options, label, ic
                                 onPointerEnter={(e) => e.currentTarget.focus()}
                                 className={cn(
                                     'flex cursor-pointer items-center gap-3 rounded-[14px] px-3 py-2.5 focus:bg-chip focus-visible:-outline-offset-2',
+                                    box && 'rounded-lg',
                                     active && 'bg-accent-soft focus:bg-accent-tint',
                                 )}
                             >
