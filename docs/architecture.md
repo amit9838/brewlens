@@ -73,6 +73,7 @@ The Stories page has its own path: `News` → `useNews` → `lib/news.ts`, which
 | Current page | `usePagination` | localStorage (`cp_cask`, `cp_formula`) |
 | Bookmarks | `BookmarksContext` via `useStorage` | localStorage |
 | Recently viewed | `RecentlyViewedContext` | localStorage (with TTL) |
+| Story text width | `NewsDetail` via `useStorage` | localStorage (`brewlens_story_width`) |
 | Theme | `useTheme` | localStorage (`theme`), falls back to the OS preference |
 | Modal state | `ModalContext` | None |
 | API data cache | React Query | In memory (10 min stale, analytics 1 h, story lists 30 min, one story 5 min); list items drop `raw` |

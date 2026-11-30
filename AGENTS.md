@@ -292,7 +292,7 @@ The app should feel:
 | Server data | React Query (`useBrewData`, `useAnalytics`, `useNews`); defaults in `App.tsx`: 10-minute `staleTime`, no refetch on focus (analytics: 1 h, story lists: 30 min, one story: 5 min, not persisted). Lists, analytics and story lists persist to IndexedDB (`lib/queryPersister.ts`); bump `CACHE_VERSION` when their shape changes |
 | Shareable view state (type, search, category, stories tab and sort) | URL search params (`useSearchParams`) |
 | Explore filters, view mode, fonts toggle, Discover tabs and Editor's Picks page | `useStorage` (sessionStorage) |
-| Bookmarks, recently viewed, theme, current page, recent curated draws | localStorage through their context / hook (`brewlens_curated_last` in `data/curated.ts`) |
+| Bookmarks, recently viewed, theme, current page, story text width, recent curated draws | localStorage through their context / hook (`brewlens_curated_last` in `data/curated.ts`) |
 | Modal content | `ModalContext` |
 | Temporary UI state | local `useState` in the component |
 

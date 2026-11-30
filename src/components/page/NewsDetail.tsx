@@ -5,21 +5,32 @@
  */
 import { useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { ArrowBigUp, ArrowUpRight, Check, MessageSquare, Newspaper, Share } from 'lucide-react';
+import {
+    ArrowBigUp, ArrowUpRight, Check, FoldHorizontal, MessageSquare, Newspaper, Share, UnfoldHorizontal,
+} from 'lucide-react';
 import { useCopy } from '../../hooks/useCopy';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
 import { useNewsStory } from '../../hooks/useNewsStory';
+import { useStorage } from '../../hooks/useStorage';
 import { hostName, timeAgo } from '../../lib/format';
 import { AppIcon } from '../ui/AppIcon';
 import { CommentThread } from '../ui/CommentThread';
 import { HnText } from '../ui/HnText';
-import { BackButton, CardTitle, EmptyState, IconButton, PillButton, PillLink } from '../ui/kit';
+import { BackButton, CardTitle, EmptyState, IconButton, PillButton, PillLink, Segmented } from '../ui/kit';
 import ErrorState from './Error';
 import SkeletonStory from './SkeletonStory';
 import type { NewsStory } from '../../types';
 
 /** Top-level threads shown at first, and added by "Show more". */
 const PAGE_SIZE = 20;
+
+/** How wide the text of the post and the comments may run inside the card. */
+const WIDTHS = [
+    { value: 'reading', label: 'Reading width text', icon: FoldHorizontal },
+    { value: 'full', label: 'Full width text', icon: UnfoldHorizontal },
+] as const;
+
+type Width = (typeof WIDTHS)[number]['value'];
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
@@ -95,6 +106,7 @@ export default function NewsDetail() {
     const { id = '' } = useParams();
     const { data: story, error, isFetching, refetch } = useNewsStory(id);
     const { copy, isCopied } = useCopy();
+    const [width, setWidth] = useStorage<Width>('brewlens_story_width', 'reading', 'local');
 
     useDocumentMeta({
         title: story ? `${story.title} | BrewLens` : 'Stories | BrewLens',
@@ -107,13 +119,32 @@ export default function NewsDetail() {
         <section aria-labelledby={story ? 'story-title' : undefined} className="flex flex-col gap-6">
             <div className="-mt-4 -mb-4 flex items-center justify-between gap-3">
                 <BackButton fallback="/stories" fallbackLabel="Back to Stories" />
-                <IconButton aria-label="Copy link to this page" title="Copy link" onClick={() => copy(window.location.href, 'link')}>
-                    {isCopied('link') ? <Check size={18} /> : <Share size={18} />}
-                </IconButton>
+                <div className="flex gap-1.5">
+                    {/* Below `md` the card is narrower than the text limit, so there is nothing to choose. */}
+                    {story && (
+                        <Segmented
+                            label="Text width" value={width} onChange={setWidth}
+                            // As tall as the button beside it.
+                            className="max-md:hidden [&>button]:h-9 [&>button]:px-3"
+                            options={WIDTHS.map((w) => ({
+                                value: w.value,
+                                label: (
+                                    <span title={w.label}>
+                                        <w.icon size={18} aria-hidden="true" />
+                                        <span className="sr-only">{w.label}</span>
+                                    </span>
+                                ),
+                            }))}
+                        />
+                    )}
+                    <IconButton aria-label="Copy link to this page" title="Copy link" onClick={() => copy(window.location.href, 'link')}>
+                        {isCopied('link') ? <Check size={18} /> : <Share size={18} />}
+                    </IconButton>
+                </div>
             </div>
 
             {story ? (
-                <article className="overflow-hidden rounded-3xl bg-raised shadow-[0_0_0_1px_var(--line)]">
+                <article data-width={width} className="overflow-hidden rounded-3xl bg-raised shadow-[0_0_0_1px_var(--line)]">
                     <StoryHeader story={story} />
                     {story.comments !== undefined && (
                         <>

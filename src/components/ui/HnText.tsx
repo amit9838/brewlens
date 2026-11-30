@@ -53,7 +53,7 @@ function render(nodes: HnNode[]): ReactNode {
 export function HnText({ html, className }: { html: string; className?: string }) {
     const nodes = useMemo(() => parseHnHtml(html), [html]);
     return (
-        <div className={cn('max-w-[80ch] text-[15px] leading-[1.6] text-ink [overflow-wrap:anywhere] [&>:first-child]:mt-0', className)}>
+        <div className={cn('max-w-[88ch] in-data-[width=full]:max-w-none text-[15px] leading-[1.6] text-ink [overflow-wrap:anywhere] [&>:first-child]:mt-0', className)}>
             {render(nodes)}
         </div>
     );
