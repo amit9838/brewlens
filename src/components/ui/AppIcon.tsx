@@ -20,9 +20,11 @@ interface AppIconProps {
     radius?: number;
     /** Let the favicon sit directly on the surrounding card (no tile fill, ring or shadow). */
     blend?: boolean;
+    /** A round tile, with more margin around the favicon. */
+    plate?: boolean;
 }
 
-export const AppIcon = memo(({ name, homepage, size = 56, className = '', shadow = false, blend = false, radius }: AppIconProps) => {
+export const AppIcon = memo(({ name, homepage, size = 56, className = '', shadow = false, blend = false, radius, plate = false }: AppIconProps) => {
     const url = homepage
         ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(homepage)}&sz=128`
         : null;
@@ -39,7 +41,7 @@ export const AppIcon = memo(({ name, homepage, size = 56, className = '', shadow
     const base: React.CSSProperties = {
         width: size,
         height: size,
-        borderRadius: radius ?? '0.5rem',
+        borderRadius: plate ? '50%' : radius ?? '0.5rem',
         boxShadow: shadow && !blend ? '0 12px 32px rgba(17,17,20,0.18)' : undefined,
     };
 
@@ -70,8 +72,9 @@ export const AppIcon = memo(({ name, homepage, size = 56, className = '', shadow
                 onError={() => setFailed(true)}
                 className="object-contain"
                 style={{
-                    width: size * 0.8,
-                    height: size * 0.8,
+                    // A circle needs more margin than a square, so corners aren't cut off.
+                    width: size * (plate ? 0.72 : 0.8),
+                    height: size * (plate ? 0.72 : 0.8),
                     borderRadius: '0.3rem',
                     filter: isDark && darkMark ? 'invert(1)' : undefined,
                 }}

@@ -227,13 +227,13 @@ Small design-system primitives used on every page: `Chip`, `Segmented` (pill tab
 
 ## `src/components/ui/AppCards.tsx`
 
-Package presentations: `AppCard` (grid), `AppRow` (list), `CompactRow` (Editor's Picks / Top Charts) and `CompactRowSkeleton`. The whole card is a link via `StretchLink`. `FaviconGlow` renders the soft favicon colour wash behind cards. Cards show a category tag coloured by the category's colour.
+Package presentations: `AppCard` (grid), `AppRow` (list), `CompactRow` (Editor's Picks / Top Charts) and `CompactRowSkeleton`. The whole card is a link via `StretchLink`. `FaviconGlow` renders the soft favicon colour wash behind cards. `AppCard` shows a round icon beside the name and tap, then the version, status and Open Source chips, then the description. List rows show a category tag coloured by the category's colour.
 
 ---
 
 ## `src/components/ui/AppIcon.tsx`
 
-Rounded app tile: favicon (Google s2) or a coloured letter tile. In dark mode dark, near-monochrome logos are inverted (see `src/lib/iconTone.ts`, which samples the icon through the wsrv.nl image proxy because Google's favicon service sends no CORS headers).
+Rounded app tile (or a round one with `plate`): favicon (Google s2) or a coloured letter tile. In dark mode dark, near-monochrome logos are inverted (see `src/lib/iconTone.ts`, which samples the icon through the wsrv.nl image proxy because Google's favicon service sends no CORS headers).
 
 ---
 

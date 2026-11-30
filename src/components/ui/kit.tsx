@@ -10,13 +10,14 @@ import { cn } from '../../lib/utils';
 
 export function Chip({
     children, tone = 'neutral', mono = false, className,
-}: { children: ReactNode; tone?: 'neutral' | 'raised' | 'accent' | 'oss' | 'warn' | 'dark'; mono?: boolean; className?: string }) {
+}: { children: ReactNode; tone?: 'neutral' | 'raised' | 'accent' | 'oss' | 'warn' | 'danger' | 'dark'; mono?: boolean; className?: string }) {
     const tones = {
         neutral: 'bg-chip text-ink-soft',
         raised: 'bg-raised text-ink-soft',
         accent: 'bg-accent-tint text-accent-tint-ink',
         oss: 'bg-accent-soft text-accent-ink',
         warn: 'bg-warn-bg text-warn-ink',
+        danger: 'bg-danger/15 text-danger',
         dark: 'bg-invert-soft text-white',
     };
     return (

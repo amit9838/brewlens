@@ -179,7 +179,7 @@ When unsure, ask:
 
 | Need | Use |
 | --- | --- |
-| Tag / badge | `Chip` (`tone`: neutral, raised, accent, oss, warn, dark) |
+| Tag / badge | `Chip` (`tone`: neutral, raised, accent, oss, warn, danger, dark) |
 | Tabs / toggle between a few values | `Segmented` |
 | Pick one value from a menu (sort order) | `Dropdown` (`ui/Dropdown.tsx`) |
 | Section title with "See all" | `SectionHead` |
