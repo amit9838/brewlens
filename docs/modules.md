@@ -233,7 +233,7 @@ Package presentations: `AppCard` (grid), `AppRow` (list), `CompactRow` (Editor's
 
 ## `src/components/ui/AppIcon.tsx`
 
-Rounded app tile (or a round one with `plate`): favicon (Google s2) or a coloured letter tile. In dark mode dark, near-monochrome logos are inverted (see `src/lib/iconTone.ts`, which samples the icon through the wsrv.nl image proxy because Google's favicon service sends no CORS headers).
+Rounded app tile (or a round one with `plate`): favicon (Google s2) or a coloured letter tile; `github.com` homepages show the inline `GitHubLogo` (Simple Icons) instead, with no request. In dark mode dark, near-monochrome logos are inverted (see `src/lib/iconTone.ts`, which samples the icon through the wsrv.nl image proxy because Google's favicon service sends no CORS headers).
 
 ---
 

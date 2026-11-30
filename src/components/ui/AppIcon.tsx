@@ -2,11 +2,13 @@
  * @file AppIcon.tsx
  * Rounded app tile. Shows the package favicon when one loads, otherwise a
  * coloured letter tile (colour is derived from the token so it is stable).
+ * GitHub homepages get the built-in GitHub mark, which follows the theme.
  */
 import { memo, useEffect, useState } from 'react';
-import { tileColor, tileLetters } from '../../lib/format';
+import { hostName, tileColor, tileLetters } from '../../lib/format';
 import { isDarkMonochrome } from '../../lib/iconTone';
 import { useIsDark } from '../../hooks/useIsDark';
+import { GitHubLogo } from './GitHubLogo';
 
 const loaded = new Map<string, boolean>();
 
@@ -25,7 +27,8 @@ interface AppIconProps {
 }
 
 export const AppIcon = memo(({ name, homepage, size = 56, className = '', shadow = false, blend = false, radius, plate = false }: AppIconProps) => {
-    const url = homepage
+    const isGitHub = !!homepage && hostName(homepage) === 'github.com';
+    const url = homepage && !isGitHub
         ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(homepage)}&sz=128`
         : null;
     const [failed, setFailed] = useState(!url);
@@ -45,6 +48,19 @@ export const AppIcon = memo(({ name, homepage, size = 56, className = '', shadow
         boxShadow: shadow && !blend ? '0 12px 32px rgba(17,17,20,0.18)' : undefined,
     };
 
+    const tile = `flex shrink-0 items-center justify-center overflow-hidden ${blend ? '' : 'bg-raised ring-1 ring-line-strong'} ${className}`;
+
+    // A circle needs more margin than a square, so corners aren't cut off.
+    const markSize = size * (plate ? 0.72 : 0.8);
+
+    if (isGitHub) {
+        return (
+            <div aria-hidden="true" className={tile} style={base}>
+                <GitHubLogo size={markSize} className="shrink-0 text-ink" />
+            </div>
+        );
+    }
+
     if (failed || !url) {
         return (
             <div
@@ -58,11 +74,7 @@ export const AppIcon = memo(({ name, homepage, size = 56, className = '', shadow
     }
 
     return (
-        <div
-            aria-hidden="true"
-            className={`flex shrink-0 items-center justify-center overflow-hidden ${blend ? '' : 'bg-raised ring-1 ring-line-strong'} ${className}`}
-            style={base}
-        >
+        <div aria-hidden="true" className={tile} style={base}>
             <img
                 src={url}
                 alt=""
@@ -72,9 +84,8 @@ export const AppIcon = memo(({ name, homepage, size = 56, className = '', shadow
                 onError={() => setFailed(true)}
                 className="object-contain"
                 style={{
-                    // A circle needs more margin than a square, so corners aren't cut off.
-                    width: size * (plate ? 0.72 : 0.8),
-                    height: size * (plate ? 0.72 : 0.8),
+                    width: markSize,
+                    height: markSize,
                     borderRadius: '0.3rem',
                     filter: isDark && darkMark ? 'invert(1)' : undefined,
                 }}
