@@ -1,16 +1,22 @@
 /**
  * @file AppIcon.tsx
- * Rounded app tile. Shows the package favicon when one loads, otherwise a
- * coloured letter tile (colour is derived from the token so it is stable).
- * GitHub homepages get the built-in GitHub mark, which follows the theme.
+ * Rounded app tile. Shows the package's Simple Icons mark when one is known
+ * (`useBrandIcon`), else its favicon. Without a usable favicon it shows the
+ * fallback mark (`useFallbackIcon`), else a coloured letter tile (colour is
+ * derived from the token so it is stable).
  */
 import { memo, useEffect, useState } from 'react';
 import { hostName, tileColor, tileLetters } from '../../lib/format';
 import { isDarkMonochrome } from '../../lib/iconTone';
 import { useIsDark } from '../../hooks/useIsDark';
-import { GitHubLogo } from './GitHubLogo';
+import { useBrandIcon, useFallbackIcon } from '../../hooks/useBrandIcon';
+import { BrandLogo } from './BrandLogo';
 
-const loaded = new Map<string, boolean>();
+/**
+ * For a site without a favicon, Google's service answers with a 16px globe. It
+ * still loads as an image, so it is told apart by size.
+ */
+const PLACEHOLDER_SIZE = 16;
 
 interface AppIconProps {
     name: string;
@@ -27,20 +33,25 @@ interface AppIconProps {
 }
 
 export const AppIcon = memo(({ name, homepage, size = 56, className = '', shadow = false, blend = false, radius, plate = false }: AppIconProps) => {
-    const isGitHub = !!homepage && hostName(homepage) === 'github.com';
-    const url = homepage && !isGitHub
+    const url = homepage
         ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(homepage)}&sz=128`
         : null;
-    const [failed, setFailed] = useState(!url);
+    // The URL that failed, so a tile reused for another package tries again.
+    const [failedUrl, setFailedUrl] = useState<string | null>(null);
     const isDark = useIsDark();
+    const brand = useBrandIcon(name, homepage);
+    // GitHub's favicon is a small mark on a white square, so it counts as unusable.
+    const noFavicon = !url || failedUrl === url || hostName(homepage ?? '') === 'github.com';
+    const fallback = useFallbackIcon(name, homepage, noFavicon && !brand);
+    const mark = brand ?? (noFavicon ? fallback : null);
     // Dark theme only: flag dark, near-monochrome logos (e.g. black GitHub mark) so we can lighten them.
     const [darkMark, setDarkMark] = useState(false);
     useEffect(() => {
-        if (!isDark || !url) return;
+        if (!isDark || !url || noFavicon) return;
         let live = true;
         isDarkMonochrome(url).then((v) => live && setDarkMark(v));
         return () => { live = false; };
-    }, [isDark, url]);
+    }, [isDark, url, noFavicon]);
     const base: React.CSSProperties = {
         width: size,
         height: size,
@@ -53,15 +64,15 @@ export const AppIcon = memo(({ name, homepage, size = 56, className = '', shadow
     // A circle needs more margin than a square, so corners aren't cut off.
     const markSize = size * (plate ? 0.72 : 0.8);
 
-    if (isGitHub) {
+    if (mark) {
         return (
             <div aria-hidden="true" className={tile} style={base}>
-                <GitHubLogo size={markSize} className="shrink-0 text-ink" />
+                <BrandLogo icon={mark} size={markSize} />
             </div>
         );
     }
 
-    if (failed || !url) {
+    if (noFavicon) {
         return (
             <div
                 aria-hidden="true"
@@ -80,8 +91,8 @@ export const AppIcon = memo(({ name, homepage, size = 56, className = '', shadow
                 alt=""
                 loading="lazy"
                 decoding="async"
-                onLoad={() => loaded.set(url, true)}
-                onError={() => setFailed(true)}
+                onLoad={(e) => { if (e.currentTarget.naturalWidth <= PLACEHOLDER_SIZE) setFailedUrl(url); }}
+                onError={() => setFailedUrl(url)}
                 className="object-contain"
                 style={{
                     width: markSize,

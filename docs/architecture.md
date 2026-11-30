@@ -45,7 +45,7 @@ BrewLens is a fully client-side React SPA hosted on GitHub Pages under `/brewlen
                   └─────────────────────────────────┘
 ```
 
-Icons for packages come from Google's favicon service; their colour is sampled through the wsrv.nl image proxy (see `src/lib/iconTone.ts`).
+Icons for packages come from Google's favicon service; their colour is sampled through the wsrv.nl image proxy (see `src/lib/iconTone.ts`). `AppIcon` also looks for a Simple Icons mark (`useBrandIcon` → `lib/simpleIcons.ts`) and shows it instead of the favicon; results are persisted.
 
 The Stories page has its own path: `News` → `useNews` → `lib/news.ts`, which reads the Hacker News search API (`hn.algolia.com`). A story page follows `NewsDetail` → `useNewsStory` → `lib/news.ts`, which also reads the official Hacker News API (`hacker-news.firebaseio.com`) for the order of the top-level comments. Comment HTML is parsed by `lib/hnHtml.ts` and rendered by `HnText`, never inserted as is. Stories pages use the same favicon service.
 

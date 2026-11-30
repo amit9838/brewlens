@@ -231,9 +231,17 @@ Package presentations: `AppCard` (grid), `AppRow` (list), `CompactRow` (Editor's
 
 ---
 
+## `src/lib/simpleIcons.ts`
+
+`fetchBrandIcon(name, homepage)` finds a package's mark on Simple Icons: the name must match a title or alias, and the icon's source must belong to the homepage (or the name is listed in `data/brandIcons.ts`). `fetchFallbackIcon` does the same against the old v3 release on jsDelivr, and gives a `github.com` homepage with no mark of its own GitHub's. Both return the brand colour and path data, or `null`. Each icon list comes from jsDelivr once per visit; upgrade SVGs come from `cdn.simpleicons.org`, fallback ones from jsDelivr.
+
+`useBrandIcon` wraps it in React Query (persisted, scope `brandIcon`). `useFallbackIcon` runs once `AppIcon` finds no usable favicon.
+
+---
+
 ## `src/components/ui/AppIcon.tsx`
 
-Rounded app tile (or a round one with `plate`): favicon (Google s2) or a coloured letter tile; `github.com` homepages show the inline `GitHubLogo` (Simple Icons) instead, with no request. In dark mode dark, near-monochrome logos are inverted (see `src/lib/iconTone.ts`, which samples the icon through the wsrv.nl image proxy because Google's favicon service sends no CORS headers).
+Rounded app tile (or a round one with `plate`): a Simple Icons mark (`useBrandIcon`, drawn by `BrandLogo`) if there is one, else a favicon (Google s2). When that is unusable (the service's 16px placeholder globe, or a `github.com` homepage) it shows the fallback mark, else a coloured letter tile. In dark mode dark, near-monochrome logos are inverted (see `src/lib/iconTone.ts`, which samples the icon through the wsrv.nl image proxy because Google's favicon service sends no CORS headers).
 
 ---
 

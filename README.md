@@ -120,6 +120,7 @@ The app is hosted under a sub-path (`/brewlens/`) with clean URLs. After the Vit
 - The Stories pages read Hacker News through its [search API](https://hn.algolia.com/api) and, for the order of comments, its [official API](https://github.com/HackerNews/API), only when you open them.
 - A few other public services are used for visuals only. They receive the app or story link being looked up (its domain or identifier) and, like any web request, your IP address — nothing about you or your bookmarks:
   - app icons from Google's favicon service (and the [wsrv.nl](https://wsrv.nl) image proxy, to adapt dark icons to dark mode)
+  - higher-quality app logos from [Simple Icons](https://simpleicons.org) (its icon lists, and stand-ins for missing favicons, are served by [jsDelivr](https://www.jsdelivr.com))
   - screenshots on package pages from Apple's [iTunes Search API](https://performance-partners.apple.com/search-api) and [Flathub](https://flathub.org)
 - Bookmarks, history, and theme preference live in **your browser's local storage**; cached package data lives in its IndexedDB. No accounts, no tracking.
 

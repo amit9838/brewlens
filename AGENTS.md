@@ -289,7 +289,7 @@ The app should feel:
 
 | State | Where |
 | --- | --- |
-| Server data | React Query (`useBrewData`, `useAnalytics`, `useNews`); defaults in `App.tsx`: 10-minute `staleTime`, no refetch on focus (analytics: 1 h, story lists: 30 min, one story: 5 min, not persisted). Lists, analytics and story lists persist to IndexedDB (`lib/queryPersister.ts`); bump `CACHE_VERSION` when their shape changes |
+| Server data | React Query (`useBrewData`, `useAnalytics`, `useNews`); defaults in `App.tsx`: 10-minute `staleTime`, no refetch on focus (analytics: 1 h, story lists: 30 min, one story: 5 min, not persisted). Lists, analytics, story lists and brand icons persist to IndexedDB (`lib/queryPersister.ts`); bump `CACHE_VERSION` when their shape changes |
 | Shareable view state (type, search, category, stories tab and sort) | URL search params (`useSearchParams`) |
 | Explore filters, view mode, fonts toggle, Discover tabs and Editor's Picks page | `useStorage` (sessionStorage) |
 | Bookmarks, recently viewed, theme, current page, story text width, recent curated draws | localStorage through their context / hook (`brewlens_curated_last` in `data/curated.ts`) |
@@ -332,6 +332,7 @@ The app should feel:
 - Casks are identified by `token`, formulae by `name`; `normalizeItem` handles this. Install commands are `brew install --cask <token>` / `brew install <name>` through `installCommand`.
 - Open-source detection is `getSourceCodeStatus` (formulae: `license`; casks: a repository homepage on GitHub, GitLab, Bitbucket or Codeberg, or the hand-picked `OPEN_SOURCE_CASKS` in `data/curated.ts`). Extend it there, not in components. To mark a cask whose homepage is its own website, add its token to `OPEN_SOURCE_CASKS`.
 - Category assignment lives in `data/categories.ts` (exact `tokens` first, then `keywords`). Curated lists (featured, Editor's Picks, open-source casks) live in `data/curated.ts`; only use tokens that exist in the API and aren't deprecated or disabled. Featured and Editor's Picks share one pool, `CURATED_POOL`, grouped by category; apps that don't suit the large featured slide go in `NOT_FEATURED`. Both lanes are drawn with `drawBalanced` (`lib/random.ts`): one category at a time, categories weighted by size, no app in both lanes, and apps from the last few visits last.
+- Brand logos (`lib/simpleIcons.ts`) are an optional upgrade over favicons, looked up by `AppIcon` through `useBrandIcon` and cached. Where a favicon is unusable, `useFallbackIcon` tries the v3 release before the letter tile. Accept an icon only when its Simple Icons source matches the package homepage; hand-picked exceptions go in `data/brandIcons.ts`.
 - Don't send anything about the user to any service. No analytics or tracking scripts without user approval.
 
 ---
