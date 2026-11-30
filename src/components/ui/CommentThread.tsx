@@ -1,9 +1,12 @@
 /**
  * @file CommentThread.tsx
- * One Hacker News comment with its replies. Each can be collapsed; pointing at or
- * focusing its button highlights the line beside the replies it would hide.
+ * One Hacker News comment with its replies. Long discussions open a piece at a
+ * time: two levels, three comments per level, and "+N show" for the rest. A
+ * comment with replies can be collapsed; pointing at or focusing its button
+ * highlights the line beside the replies it would hide.
  */
-import { memo, useState } from 'react';
+import { memo, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { timeAgo } from '../../lib/format';
 import { cn } from '../../lib/utils';
 import { HnText } from './HnText';
@@ -11,8 +14,26 @@ import type { NewsComment } from '../../types';
 
 /** Replies indent this many levels; deeper ones stay level and name who they answer. */
 const MAX_INDENT = 4;
+/** Levels that open together: a comment and its replies. */
+const LEVELS_AT_ONCE = 2;
+/** Replies shown to one comment before the rest are asked for. */
+const REPLIES_AT_ONCE = 3;
 
 const countReplies = (c: NewsComment): number => c.replies.reduce((n, r) => n + 1 + countReplies(r), 0);
+
+/** A link-styled button that reveals more of the discussion. */
+function ShowMore({ count, label, onClick }: { count: number; label: string; onClick: () => void }) {
+    return (
+        <button
+            type="button"
+            onClick={onClick}
+            aria-label={`+${count} show ${label}`}
+            className="h-7 cursor-pointer self-start border-0 bg-transparent p-0 text-[13px] font-semibold text-accent-ink hover:underline"
+        >
+            +{count} show
+        </button>
+    );
+}
 
 interface Props {
     comment: NewsComment;
@@ -23,13 +44,25 @@ interface Props {
 
 export const CommentThread = memo(function CommentThread({ comment, depth = 0, replyingTo }: Props) {
     const [open, setOpen] = useState(true);
+    // Every second level starts closed, so only two levels open at once.
+    const [repliesShown, setRepliesShown] = useState(depth % LEVELS_AT_ONCE < LEVELS_AT_ONCE - 1);
+    const [allShown, setAllShown] = useState(false);
+    const listRef = useRef<HTMLUListElement>(null);
     const author = comment.author ?? 'unknown';
     const published = new Date(comment.publishedAt);
     const hidden = countReplies(comment);
     const replies = `${hidden} ${hidden === 1 ? 'reply' : 'replies'}`;
+    const shown = allShown ? comment.replies : comment.replies.slice(0, REPLIES_AT_ONCE);
+    const rest = comment.replies.length - shown.length;
+
+    // The pressed button disappears, so focus moves to the first comment it revealed.
+    const reveal = (show: () => void, index: number) => {
+        flushSync(show);
+        (listRef.current?.children[index] as HTMLElement | undefined)?.focus();
+    };
 
     return (
-        <li className={cn('flex min-w-0 flex-col gap-1', depth === 0 && 'border-b border-line py-4 last:border-b-0')}>
+        <li tabIndex={-1} className={cn('flex min-w-0 flex-col gap-1', depth === 0 && 'border-b border-line py-4 last:border-b-0')}>
             {/* One row while open. Collapsed, the button moves below the author; it stays the
                 same element either way, so keyboard focus isn't lost. */}
             <div className={cn('flex min-w-0 gap-x-2', open ? 'items-center' : 'flex-col items-start')}>
@@ -38,18 +71,21 @@ export const CommentThread = memo(function CommentThread({ comment, depth = 0, r
                     <time dateTime={published.toISOString()} title={published.toLocaleString()}>{timeAgo(comment.publishedAt)}</time>
                     {depth > MAX_INDENT && replyingTo && <span className="truncate">replying to {replyingTo}</span>}
                 </div>
-                <button
-                    type="button"
-                    onClick={() => setOpen((v) => !v)}
-                    aria-expanded={open}
-                    aria-label={`${open ? 'Hide' : 'Show'} comment by ${author}${!open && hidden ? `, ${replies} hidden` : ''}`}
-                    className={cn(
-                        'inline-flex h-7 min-w-7 shrink-0 cursor-pointer items-center justify-center rounded-full border-0 text-[13px] font-semibold',
-                        open ? 'bg-transparent px-1.5 text-muted hover:bg-chip hover:text-ink' : 'bg-accent-soft px-2.5 text-accent-ink hover:bg-accent-tint',
-                    )}
-                >
-                    {open ? 'hide (−)' : hidden > 0 ? `+${hidden} Show` : 'Show'}
-                </button>
+                {/* Nothing sits under a comment without replies, so there is nothing to hide. */}
+                {hidden > 0 && (
+                    <button
+                        type="button"
+                        onClick={() => setOpen((v) => !v)}
+                        aria-expanded={open}
+                        aria-label={`${open ? 'Hide' : 'Show'} comment by ${author}${open ? '' : `, ${replies} hidden`}`}
+                        className={cn(
+                            'inline-flex h-7 min-w-7 shrink-0 cursor-pointer items-center justify-center rounded-full border-0 text-[13px] font-semibold',
+                            open ? 'bg-transparent px-1.5 text-muted hover:bg-chip hover:text-ink' : 'bg-accent-soft px-2.5 text-accent-ink hover:bg-accent-tint',
+                        )}
+                    >
+                        {open ? 'hide (−)' : `+${hidden} Show`}
+                    </button>
+                )}
             </div>
 
             {open && (
@@ -57,15 +93,26 @@ export const CommentThread = memo(function CommentThread({ comment, depth = 0, r
                     {comment.html
                         ? <HnText html={comment.html} />
                         : <p className="m-0 text-sm italic text-muted">Comment deleted</p>}
-                    {comment.replies.length > 0 && (
-                        <ul className={cn(
+                    {comment.replies.length > 0 && !repliesShown && (
+                        <ShowMore count={hidden} label={`replies to ${author}`} onClick={() => reveal(() => setRepliesShown(true), 0)} />
+                    )}
+                    {comment.replies.length > 0 && repliesShown && (
+                        <ul ref={listRef} className={cn(
                             'm-0 mt-2 flex list-none flex-col gap-3 p-0',
                             // The selector names this comment's own button, so parents' lines stay as they are.
                             depth < MAX_INDENT && 'border-l-2 border-line pl-3 transition-colors sm:pl-4 [li:has(>div>button:is(:hover,:focus-visible))>&]:border-accent',
                         )}>
-                            {comment.replies.map((reply) => (
+                            {shown.map((reply) => (
                                 <CommentThread key={reply.id} comment={reply} depth={depth + 1} replyingTo={author} />
                             ))}
+                            {rest > 0 && (
+                                <li className="flex">
+                                    <ShowMore
+                                        count={rest} label={`more replies to ${author}`}
+                                        onClick={() => reveal(() => setAllShown(true), REPLIES_AT_ONCE)}
+                                    />
+                                </li>
+                            )}
                         </ul>
                     )}
                 </>

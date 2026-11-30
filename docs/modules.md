@@ -312,7 +312,7 @@ The `/stories/:id` page: story card (**Read article**, **Open on Hacker News**),
 
 ## `src/components/ui/CommentThread.tsx`
 
-One comment and its replies. The button beside the author reads `hide (−)`; collapsed, it moves below as `+N Show`. Pointing at or focusing it highlights the line beside the replies. Replies indent four levels; deeper ones name who they answer.
+One comment and its replies. Two levels open at once, with at most three replies to a comment; a `+N show` link reveals the next two levels (N counts everything below) or the remaining replies (N counts those). A comment with replies has a `hide (−)` button beside the author; collapsed, it moves below as `+N Show`. Pointing at or focusing it highlights the line beside the replies. Replies indent four levels; deeper ones name who they answer. Top-level threads are paged by `NewsDetail`, 20 at a time.
 
 ---
 
