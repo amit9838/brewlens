@@ -1,5 +1,5 @@
 <div align="center">
-  <a href="https://amit9838.github.io/brewlens/" title="Visit Website" target="_blank" rel="noopener noreferrer">
+  <a href="https://brewlens.aquilox.com/" title="Visit Website" target="_blank" rel="noopener noreferrer">
     <img style="border-radius:1rem" src="docs/screenshots/banner.png" alt="BrewLens">
   </a>
 
@@ -8,9 +8,9 @@
   <p>Browse, search, and inspect every cask and formula — right in your browser, no terminal required.</p>
 
   <p>
-    <a href="https://amit9838.github.io/brewlens/">Website</a>
+    <a href="https://brewlens.aquilox.com/">Website</a>
     ·
-    <a href="https://amit9838.github.io/brewlens/installation">Installation Guide</a>
+    <a href="https://brewlens.aquilox.com/installation">Installation Guide</a>
     ·
     <a href="https://github.com/amit9838/brewlens/issues">Report Bug</a>
     ·
@@ -39,7 +39,7 @@ Homebrew is brilliant — but `brew search` and formula pages weren't built for 
 - Category browsing — dev tools, AI & LLM, design, databases, networking, and more
 - Top charts ranked by Homebrew's official 30-day install analytics
 - A Stories page with Hacker News top stories, new Mac apps, Y Combinator launches and job posts, and macOS stories, with comments in collapsible threads
-- Step-by-step [installation guide](https://amit9838.github.io/brewlens/installation) for macOS, Linux, and Windows (WSL)
+- Step-by-step [installation guide](https://brewlens.aquilox.com/installation) for macOS, Linux, and Windows (WSL)
 
 **Inspect**
 - Version, description, homepage, and the exact `brew install` command for every package, one click to copy
@@ -58,12 +58,12 @@ Homebrew is brilliant — but `brew search` and formula pages weren't built for 
 
 | Page | What you'll find |
 | --- | --- |
-| [Discover](https://amit9838.github.io/brewlens/) | Featured app, Editor's Picks, your shelf (bookmarks and recently viewed, shown once you have either), top charts, and categories |
-| [Explore](https://amit9838.github.io/brewlens/all) | Every cask and formula with search, categories, filters, grid or list view, and an A–Z jump index |
-| [Charts](https://amit9838.github.io/brewlens/analytics) | Most-installed packages over 30, 90, and 365 days |
-| [Stories](https://amit9838.github.io/brewlens/stories) | Hacker News stories (top, new apps, Launch HN, YC jobs, macOS) and their comments; voting and replying stay on Hacker News |
-| [Installation Guide](https://amit9838.github.io/brewlens/installation) | Copy-paste Homebrew setup, platform by platform |
-| [About](https://amit9838.github.io/brewlens/about) | The project, its data sources, and how to contribute |
+| [Discover](https://brewlens.aquilox.com/) | Featured app, Editor's Picks, your shelf (bookmarks and recently viewed, shown once you have either), top charts, and categories |
+| [Explore](https://brewlens.aquilox.com/all) | Every cask and formula with search, categories, filters, grid or list view, and an A–Z jump index |
+| [Charts](https://brewlens.aquilox.com/analytics) | Most-installed packages over 30, 90, and 365 days |
+| [Stories](https://brewlens.aquilox.com/stories) | Hacker News stories (top, new apps, Launch HN, YC jobs, macOS) and their comments; voting and replying stay on Hacker News |
+| [Installation Guide](https://brewlens.aquilox.com/installation) | Copy-paste Homebrew setup, platform by platform |
+| [About](https://brewlens.aquilox.com/about) | The project, its data sources, and how to contribute |
 
 ## Who it's For
 
@@ -94,7 +94,7 @@ npm install
 npm run dev
 ```
 
-Then open `http://localhost:5173/brewlens/`. For the project layout and guidelines, see [CONTRIBUTING.md](CONTRIBUTING.md) and the [docs](docs/).
+Then open `http://localhost:5173/`. For the project layout and guidelines, see [CONTRIBUTING.md](CONTRIBUTING.md) and the [docs](docs/).
 
 | Command | Description |
 | --- | --- |
@@ -112,7 +112,7 @@ BrewLens deploys to GitHub Pages from `dist/` via [`gh-pages`](https://github.co
 npm run deploy
 ```
 
-The app is hosted under a sub-path (`/brewlens/`) with clean URLs. After the Vite build, `scripts/prerender.mjs` writes a static HTML file for every page and every package (plus `sitemap.xml`), so links like `/brewlens/cask/firefox` load directly with their own title and description for search engines. Any other URL falls back to `public/404.html`, which hands the requested path back to the router — no server configuration needed.
+The app is hosted at the root of `brewlens.aquilox.com` with clean URLs. After the Vite build, `scripts/prerender.mjs` writes a static HTML file for every page and every package (plus `sitemap.xml`), so links like `/brewlens/cask/firefox` load directly with their own title and description for search engines. Any other URL falls back to `public/404.html`, which hands the requested path back to the router — no server configuration needed.
 
 ## Data & Privacy
 
