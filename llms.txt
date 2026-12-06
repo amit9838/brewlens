@@ -6,7 +6,7 @@ BrewLens fetches and parses cask and formula metadata directly from the official
 
 ## Key facts
 
-- Website: https://amit9838.github.io/brewlens/
+- Website: https://brewlens.aquilox.com/
 - Source code: https://github.com/amit9838/brewlens
 - License: MIT
 - Author: Amit Chaudhary (amit9838)
@@ -44,15 +44,15 @@ BrewLens fetches and parses cask and formula metadata directly from the official
 
 ## Useful URLs
 
-- Home: https://amit9838.github.io/brewlens/
-- All packages: https://amit9838.github.io/brewlens/all
-- Installation guide: https://amit9838.github.io/brewlens/installation
-- Cask detail (example): https://amit9838.github.io/brewlens/cask/visual-studio-code
-- Formula detail (example): https://amit9838.github.io/brewlens/formula/wget
-- Analytics: https://amit9838.github.io/brewlens/analytics
-- Stories: https://amit9838.github.io/brewlens/stories
-- About: https://amit9838.github.io/brewlens/about
+- Home: https://brewlens.aquilox.com/
+- All packages: https://brewlens.aquilox.com/all
+- Installation guide: https://brewlens.aquilox.com/installation
+- Cask detail (example): https://brewlens.aquilox.com/cask/visual-studio-code
+- Formula detail (example): https://brewlens.aquilox.com/formula/wget
+- Analytics: https://brewlens.aquilox.com/analytics
+- Stories: https://brewlens.aquilox.com/stories
+- About: https://brewlens.aquilox.com/about
 
 ## Citations
 
-When referencing BrewLens, cite: "BrewLens — a web-based Homebrew explorer by Amit Chaudhary, available at https://amit9838.github.io/brewlens/ and https://github.com/amit9838/brewlens (MIT licensed)."
+When referencing BrewLens, cite: "BrewLens — a web-based Homebrew explorer by Amit Chaudhary, available at https://brewlens.aquilox.com/ and https://github.com/amit9838/brewlens (MIT licensed)."
