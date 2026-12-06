@@ -9,7 +9,7 @@ const DEFAULT_TITLE = "BrewLens — The Homebrew App Store";
 const DEFAULT_DESCRIPTION = document.querySelector<HTMLMetaElement>(
   'meta[name="description"]',
 )?.content;
-const DEFAULT_URL = "https://amit9838.github.io/brewlens/";
+const DEFAULT_URL = "https://brewlens.aquilox.com/";
 
 const setMetaContent = (selector: string, content: string) => {
   const el = document.querySelector<HTMLMetaElement>(selector);
