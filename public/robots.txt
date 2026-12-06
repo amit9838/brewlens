@@ -1,4 +1,4 @@
-# robots.txt — BrewLens (https://amit9838.github.io/brewlens/)
+# robots.txt — BrewLens (https://brewlens.aquilox.com/)
 # Open to search engines and AI crawlers alike.
 
 User-agent: *
@@ -53,4 +53,4 @@ Allow: /
 User-agent: Amazonbot
 Allow: /
 
-Sitemap: https://amit9838.github.io/brewlens/sitemap.xml
+Sitemap: https://brewlens.aquilox.com/sitemap.xml

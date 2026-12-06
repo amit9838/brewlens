@@ -2,7 +2,7 @@
 
 ## High-Level Architecture
 
-BrewLens is a fully client-side React SPA hosted on GitHub Pages under `/brewlens/`. There is no backend: package data is fetched directly from Homebrew's public API (stories from Hacker News) and rendered in the browser. A post-build step prerenders a static HTML file for every route so pages are served with HTTP 200 and are crawlable.
+BrewLens is a fully client-side React SPA hosted on GitHub Pages at the custom domain `brewlens.aquilox.com` (root path, `public/CNAME`). There is no backend: package data is fetched directly from Homebrew's public API (stories from Hacker News) and rendered in the browser. A post-build step prerenders a static HTML file for every route so pages are served with HTTP 200 and are crawlable.
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
@@ -11,7 +11,7 @@ BrewLens is a fully client-side React SPA hosted on GitHub Pages under `/brewlen
 │  ┌───────────────┐   ┌──────────────────┐   ┌─────────────┐  │
 │  │ BrowserRouter │──▶│    App shell     │──▶│    Pages    │  │
 │  │ basename      │   │ QueryClient      │   │ Discover    │  │
-│  │ /brewlens/    │   │ Modal            │   │ BrewList    │  │
+│  │ /             │   │ Modal            │   │ BrewList    │  │
 │  └───────────────┘   │ Bookmarks        │   │ CaskDetail  │  │
 │                      │ RecentlyViewed   │   │ FormulaeDet.│  │
 │                      │ SearchPalette    │   │ Analytics   │  │
@@ -51,7 +51,7 @@ The Stories page has its own path: `News` → `useNews` → `lib/news.ts`, which
 
 ## Data Flow
 
-1. `main.tsx` mounts `App` inside `BrowserRouter` (basename `import.meta.env.BASE_URL`, i.e. `/brewlens/`).
+1. `main.tsx` mounts `App` inside `BrowserRouter` (basename `import.meta.env.BASE_URL`, i.e. `/`).
 2. `App` wraps the shell in `PersistQueryClientProvider` (React Query + the IndexedDB cache from `lib/queryPersister.ts`), `ModalProvider`, `BookmarksProvider`, `RecentlyViewedProvider` and `SearchPaletteProvider`.
 3. A page calls `useBrewData(type)` (or `useAnalytics`), which fetches through React Query. On a repeat visit the package lists and analytics are restored from IndexedDB first and refetched in the background once older than 10 minutes.
    Discover's featured carousel and Editor's Picks use `useBrewItems`, which fetches just those packages in parallel, so the home page doesn't wait for the full lists.
@@ -100,7 +100,7 @@ Routes use clean URLs (`BrowserRouter`).
 GitHub Pages has no SPA fallback, so three pieces work together:
 
 1. **Prerendered pages** — `scripts/prerender.mjs` runs after `vite build`. It writes `<route>.html` for every static page and every cask and formula (GitHub Pages serves `/cask/firefox` from `cask/firefox.html` without a redirect), each with its own title, description, social tags, canonical URL and crawlable body content. It also writes `sitemap.xml`. React mounts and replaces `#root` as usual.
-2. **404 fallback** — for any other URL, `public/404.html` stores the URL in `sessionStorage.redirect` and redirects to `/brewlens/`.
+2. **404 fallback** — for any other URL, `public/404.html` stores the URL in `sessionStorage.redirect` and redirects to `/`.
 3. **Restore** — a script in `index.html` reads `sessionStorage.redirect` and restores it with `history.replaceState` before React Router starts.
 
 `vite.config.ts` `base`, the router `basename`, `404.html` and the restore script must stay in sync.

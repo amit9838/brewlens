@@ -8,7 +8,7 @@ Think like a senior frontend engineer, but implement like someone keeping a smal
 
 ## Project Overview
 
-**BrewLens** (tagline: *The missing visual interface for Homebrew*) is a client-side web app, hosted on GitHub Pages at https://amit9838.github.io/brewlens/. See [README.md](README.md) for features and [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution process.
+**BrewLens** (tagline: *The missing visual interface for Homebrew*) is a client-side web app, hosted on GitHub Pages at https://brewlens.aquilox.com/. See [README.md](README.md) for features and [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution process.
 
 The app lets users:
 
@@ -30,7 +30,7 @@ All package data comes from the public Homebrew API at [formulae.brew.sh](https:
 
 - React 19 + TypeScript (strict) + Vite 7
 - Tailwind CSS 4 (through `@tailwindcss/vite`, configured in CSS, no `tailwind.config.js`)
-- React Router 7 (`BrowserRouter` with `basename` = `/brewlens/`)
+- React Router 7 (`BrowserRouter` with `basename` = `/`)
 - TanStack React Query 5 for every fetch, persisted to IndexedDB with `@tanstack/react-query-persist-client` + `@tanstack/query-async-storage-persister` + `idb-keyval`
 - `lucide-react` for icons, `clsx` + `tailwind-merge` (through `cn()`), `@radix-ui/react-slot`
 - ESLint 9 (flat config, `typescript-eslint`, `react-hooks`, `react-refresh`)
@@ -59,7 +59,7 @@ React 19, React Router 7, Tailwind 4 and React Query 5 all changed APIs from ear
 
 ```bash
 npm install
-npm run dev          # http://localhost:5173/brewlens/
+npm run dev          # http://localhost:5173/
 npm run lint         # eslint .
 npx tsc -b           # type check only
 npm run build        # tsc -b && vite build && prerender (fetches the Homebrew API, needs network)
@@ -159,7 +159,7 @@ Adding a page means:
 4. an entry in `STATIC_PAGES` in [scripts/prerender.mjs](scripts/prerender.mjs) with the same title and description, so it is served with HTTP 200 and is crawlable
 5. a line in [public/llms.txt](public/llms.txt) if it is a public page
 
-Links between pages use `Link` / `NavLink` from React Router with paths relative to the basename (`/cask/firefox`), never hardcoded `/brewlens/...` or `#/` URLs. State that should be shareable (type, search, category) lives in the URL search params.
+Links between pages use `Link` / `NavLink` from React Router with paths relative to the basename (`/cask/firefox`), never hardcoded base paths or `#/` URLs. State that should be shareable (type, search, category) lives in the URL search params.
 
 ### Components
 
@@ -339,7 +339,7 @@ The app should feel:
 
 ## SEO & Static Hosting Rules
 
-- The site is served from `/brewlens/` on GitHub Pages. `vite.config.ts` `base`, the router `basename`, `public/404.html` (stores the URL in `sessionStorage.redirect` and goes to the root) and the restore script in `index.html` work together; change them together.
+- The site is served from the root of `brewlens.aquilox.com` on GitHub Pages (`public/CNAME`). `vite.config.ts` `base`, the router `basename`, `public/404.html` (stores the URL in `sessionStorage.redirect` and goes to the root) and the restore script in `index.html` work together; change them together.
 - `scripts/prerender.mjs` writes `<route>.html` (not `<route>/index.html`, which would 301) for every static page and every package, plus `sitemap.xml`. Titles and descriptions there must mirror the `useDocumentMeta` calls in the pages.
 - Every page sets its own title and description with `useDocumentMeta`.
 - Keep `public/llms.txt`, `robots.txt` and `manifest.webmanifest` in sync with user-visible pages and branding.

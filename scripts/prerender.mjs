@@ -16,7 +16,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
-const SITE = "https://amit9838.github.io/brewlens";
+const SITE = "https://brewlens.aquilox.com";
 const DIST = path.resolve(import.meta.dirname, "../dist");
 
 const API = {
